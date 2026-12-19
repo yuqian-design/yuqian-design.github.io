@@ -1,0 +1,5 @@
+.case-body--v3 .ch3 .case-sub,
+.case-body--v3 .ch3__did li,
+.case-body--v3 .kd__s { text-wrap: pretty; }
+.case-body--v3 .kd__h { flex-wrap: wrap; row-gap: 4px; white-space: nowrap; }
+.case-body--v3 .kd__h span { white-space: normal; }

@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>帮你理 · AI 整理功能（Flowtica，Web / Mac / iOS）— 程雨芊作品集</title>
+<meta name="description" content="帮你理改版样张 2：封面是可点击原型，下面是一句话、三个亮点、详情和功能点。">
+<meta name="robots" content="noindex, nofollow">
+<link rel="alternate" hreflang="zh-CN" href="https://yuqian-design.github.io/work/helpyou/">
+<link rel="alternate" hreflang="en" href="https://yuqian-design.github.io/en/work/helpyou/">
+<link rel="alternate" hreflang="de" href="https://yuqian-design.github.io/de/work/helpyou/">
+<meta property="og:title" content="帮你理 · AI 整理功能（Flowtica，Web / Mac / iOS）— 程雨芊作品集"><meta property="og:description" content="帮你理改版样张 2：封面是可点击原型，下面是一句话、三个亮点、详情和功能点。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230c0c0c'/%3E%3Ctext x='32' y='42' font-size='30' text-anchor='middle' fill='%23fff' font-family='Inter,system-ui'%3E雨%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/css/tokens.css?v=a904e3cc">
+<link rel="stylesheet" href="../../assets/css/site.css?v=92253d3a">
+<link rel="stylesheet" href="../../assets/css/chrome.css?v=dc9e7d8d">
+<link rel="stylesheet" href="../../assets/css/case-v2.css?v=f62ca435">
+<link rel="stylesheet" href="../../assets/css/hy-sync.css?v=e3ec896f">
+<link rel="stylesheet" href="../../assets/css/cue.css?v=1a1c86f0">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<nav class="nav" id="nav"><div class="container nav__in">
+  <div class="nav__id"><a class="nav__back" href="../../work/" aria-label="返回上一页" title="返回上一页" data-back><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path d="M14.5 9h-11M8 4 3.5 9 8 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="nav__brand" href="../../">程雨芊</a></div>
+  <div class="nav__links">
+    <a href="../../">首页</a>
+    <a href="../../work/" class="is-active">作品</a>
+    <a href="../../#about">关于</a>
+    <a href="../../#contact">联系</a>
+  </div>
+  <div class="nav__lang"><a href="../../work/helpyou/" class="is-active">中文</a><span>｜</span><a href="../../en/">EN</a><span>｜</span><a href="../../de/">DE</a></div>
+</div></nav>
+<main>
+<div class="v2" data-app="helpyou" data-cover="full" data-lead="elbow" data-poster="../../assets/img/work/helpyou/v2/poster__01__2400.webp" data-mposter="../../assets/img/work/helpyou/v2/mposter__07d__784.webp" data-mposter-alt="结果页右边的 To check 栏：第 1 条待核的句子，下面是手写便签照片和租约条款两组证据">
+
+<section class="pcover on-night" aria-label="帮你理 · 可点击原型">
+  <div class="pslot pslot--cover" data-slot="cover">
+    <div class="pslot__screen">
+      <div class="pslot__away" hidden>
+        <img class="pslot__awayimg" alt="">
+        <div class="pslot__awayin">
+          <p>原型在下方 · <span data-away-where></span></p>
+          <button type="button" class="act" data-act="home"><span>放回这里</span></button>
+        </div>
+      </div>
+    </div>
+    <div class="pbar" id="pbar" role="group" aria-label="原型控制">
+      <div class="pbar__tabs" role="group" aria-label="三段">
+        <span class="pbar__scene">生成新纪要</span>
+        <button type="button" class="ptab" data-ch="0" aria-disabled="true"><span class="ptab__t" data-hla="统一输入框" data-hlb="统一输入框">统一输入框</span><i class="ptab__fill" aria-hidden="true"></i></button>
+        <button type="button" class="ptab" data-ch="1" aria-disabled="true"><span class="ptab__t" data-hla="结果整合页" data-hlb="为AI的技术错误兜底">为AI的技术错误兜底</span><i class="ptab__fill" aria-hidden="true"></i></button>
+        <span class="pbar__sep" aria-hidden="true"></span>
+        <span class="pbar__scene">修改旧纪要</span>
+        <button type="button" class="ptab" data-ch="2" aria-disabled="true"><span class="ptab__t" data-hla="还原现场文档" data-hlb="补全会议中缺失的信息">补全会议中缺失的信息</span><i class="ptab__fill" aria-hidden="true"></i></button>
+      </div>
+      <p class="pstat" aria-live="polite">原型载入中</p>
+      <div class="pbar__btns">
+        <button type="button" class="pstep" id="pPrev" aria-disabled="true" aria-label="上一屏"><span class="g" aria-hidden="true">‹</span><span class="t"></span></button>
+        <button type="button" class="pstep" id="pNext" aria-disabled="true" aria-label="下一屏"><span class="t"></span><span class="g" aria-hidden="true">›</span></button>
+        <a class="pstep pstep--txt" id="pEnd" href="#h-pain" hidden><span class="t"><span class="t__pre">看完了，</span>往下读</span><span class="g" aria-hidden="true">↓</span></a>
+        <button type="button" class="pstep pstep--txt pstep--full" data-act="full" hidden><span class="g" aria-hidden="true">⤢</span><span class="t">单独看</span></button>
+        <button type="button" class="act act--night" data-act="reload" hidden><span>重新载入</span></button>
+        <span class="pbar__div" aria-hidden="true" hidden></span>
+        <button type="button" class="act act--night" data-act="undock" hidden><span>− 收起原型</span></button>
+      </div>
+      <p class="pbar__stale" hidden>主线表过期</p>
+    </div>
+  </div>
+</section>
+
+<div class="pframe" id="pframe">
+  <img class="pframe__poster" alt="">
+  <iframe title="帮你理 · 可点击原型"
+    data-src="../../assets/proto/helpyou/v0/index.html?embed=1&amp;restart=0&amp;idle=1"></iframe>
+  <div class="pscene" aria-hidden="true" hidden><b></b><span></span></div>
+</div>
+
+<article class="v2body on-paper">
+  <header class="hd container">
+    <div class="hd__l">
+      <nav class="crumb hd__crumb" aria-label="面包屑"><a class="lk" href="../../work/">作品</a><span aria-hidden="true">/</span><span aria-current="page">帮你理</span></nav>
+      <h1 class="hd__h1">帮你理 <small>Flowtica · Web / Mac / iOS · 可点击原型</small></h1>
+    </div>
+    <div class="hd__r">
+      <p class="hd__lede hd__what">帮你理是 Flowtica 的 AI 整理功能：一个入口承接文字、图片、语音，生成新纪要，也能修改旧纪要。</p>
+      <p class="hd__lede">目前AI 整理的纪要有两种错：写错和漏掉，漏掉的更多。后果严重的疑似错误，先挑出来让人确认；录音里没有的材料，补回谈话里提到它的那一处。</p>
+      <p class="hd__note">演示材料为虚构，照片由 AI 生成。</p>
+    </div>
+    <ul class="hl" aria-label="亮点">
+      <li class="hl__row">
+        <div class="hl__txt"><p class="hl__t"><span class="hl__k">亮点 1</span><span class="hl__n" data-hla="统一输入框" data-hlb="统一输入框">统一输入框</span><span class="hl__tag">两个场景共用的入口</span></p>
+          <p class="hl__d">用户通过自然语言表达需求，并由多个Agent进行规划、执行、协作和交付文档。</p></div>
+        <button type="button" class="act" data-go="key" data-ch="0" data-where="亮点「统一输入框」"><span class="d">在上方看</span><span class="m">单独看</span><span class="g d" aria-hidden="true">↑</span><span class="g m" aria-hidden="true">⤢</span></button>
+      </li>
+      <li class="hl__row">
+        <div class="hl__txt"><p class="hl__t"><span class="hl__k">亮点 2</span><span class="hl__n" data-hla="结果整合页" data-hlb="为AI的技术错误兜底">为AI的技术错误兜底</span><span class="hl__tag">生成新纪要</span></p>
+          <p class="hl__d">AI把后果严重的疑似错误项先挑出来，让人审核、确认</p></div>
+        <button type="button" class="act" data-go="key" data-ch="1" data-where="亮点「为AI的技术错误兜底」" data-where-a="亮点「结果整合页」"><span class="d">在上方看</span><span class="m">单独看</span><span class="g d" aria-hidden="true">↑</span><span class="g m" aria-hidden="true">⤢</span></button>
+      </li>
+      <li class="hl__row">
+        <div class="hl__txt"><p class="hl__t"><span class="hl__k">亮点 3</span><span class="hl__n" data-hla="还原现场文档" data-hlb="补全会议中缺失的信息">补全会议中缺失的信息</span><span class="hl__tag">修改旧纪要</span></p>
+          <p class="hl__d">让人把材料补进来，另存一版，说明补了什么</p></div>
+        <button type="button" class="act" data-go="key" data-ch="2" data-where="亮点「补全会议中缺失的信息」" data-where-a="亮点「还原现场文档」"><span class="d">在上方看</span><span class="m">单独看</span><span class="g d" aria-hidden="true">↑</span><span class="g m" aria-hidden="true">⤢</span></button>
+      </li>
+    </ul>
+  </header>
+
+  <section class="facts container" aria-labelledby="facts-h">
+    <p class="facts__k" id="facts-h">详情</p>
+    <dl>
+      <div><dt>角色</dt><dd>UI/UX 设计师（产品设计师）</dd></div>
+      <div><dt>平台</dt><dd>Web / Mac / iOS</dd></div>
+      <div><dt>时间</dt><dd>2026.08 – 2026.11</dd></div>
+      <div><dt>地点</dt><dd>深圳 · Flowtica</dd></div>
+      <div><dt>官网</dt><dd><a class="lk" href="https://www.flowtica.ai/" target="_blank" rel="noopener">flowtica.ai ↗</a></dd></div>
+      <div class="facts__wide"><dt>负责</dt><dd>主链路与全部边缘场景设计（85 块画板），上线后两端验收</dd></div>
+    </dl>
+  </section>
+
+  <div class="case-layout container">
+    <nav class="toc" aria-label="目录"><p>目录</p>
+      <a href="#h-pain">01 痛点</a><a href="#h-m">02 多端同步</a><a href="#h-in">03 统一输入框</a><a href="#h-res">04 结果整合页</a><a href="#h-doc">05 还原现场文档</a><a href="#h-five">06 过程</a></nav>
+    <div class="case-content">
+
+      <section class="csec csec--first" id="h-pain">
+        <p class="csec__eyebrow">01 痛点</p>
+        <h2>为什么有了通用Agent还需要帮你理？</h2>
+        <p>目前Agent产品整理后的纪要有两种错：写错和漏掉。漏掉的又分两种：会上说过、纪要没写的；录音里本来就没有的，比如白板、屏幕和会后才拿到的文档。</p>
+        <p>帮你理解决的其中一个问题就是<b>为AI的技术错误兜底</b>，解决的另一个问题是<b>补全会议中缺失的信息</b>，以保证AI 笔记的严谨性从而增加用户对产品中的AI技术的信任，也想让主动智能给日常工作更严谨的Flowtica用户带来便利。</p>
+      </section>
+
+      <section class="csec sync" id="h-m" aria-labelledby="h-m-t">
+        <div class="sync__text">
+          <p class="gal__head"><span class="gal__no">02</span><span class="csec__eyebrow">多端同步</span></p>
+          <h2 id="h-m-t">在手机上依然可以轻松整理</h2>
+          <p><span>手机上也是同一个入口：放材料、看整理进度、先读摘要、点引用小标看来源。点手机原型里的界面，Mac 窗口跟着换到同一步。</span></p>
+        </div>
+        <div class="sync__stage" data-cue-zone>
+          <figure class="sync__phone">
+            <div class="sync__dev"><iframe src="../../assets/proto/helpyou-m/v0/index.html?embed=1&amp;restart=0&amp;idle=1" loading="lazy" title="帮你理 · 手机原型（可点击）"></iframe></div>
+            <div class="sync__ctl" data-cue="" role="group" aria-label="手机原型 · 换屏">
+              <button type="button" class="sync__b" data-d="-1" aria-label="上一屏" aria-disabled="true"><span aria-hidden="true">‹</span></button>
+              <span class="sync__n" aria-hidden="true"><b>1</b> / 6</span>
+              <button type="button" class="sync__b" data-d="1" aria-label="下一屏" aria-disabled="true"><span aria-hidden="true">›</span></button>
+            </div>
+            <figcaption class="sync__lab">手机 · 可点击原型</figcaption>
+          </figure>
+          <figure class="sync__mac">
+            <div class="sync__win">
+              <img class="sync__img is-on" src="../../assets/img/work/helpyou/v2/sync/01__40000772-237418__1200.webp" srcset="../../assets/img/work/helpyou/v2/sync/01__40000772-237418__1200.webp 1200w, ../../assets/img/work/helpyou/v2/sync/01__40000772-237418__2400.webp 2400w" sizes="(max-width:767px) 100vw, 560px" alt="Mac 上同一步：首页，纪要列表" decoding="async">
+              <img class="sync__img" alt="" aria-hidden="true" decoding="async">
+            </div>
+            <figcaption class="sync__lab"><span>Mac 上同一步 · </span><b class="sync__cap">首页：纪要列表</b></figcaption>
+          </figure>
+          <ol class="sync__map" hidden>
+            <li data-a="m20" data-img="../../assets/img/work/helpyou/v2/sync/01__40000772-237418">首页：纪要列表</li>
+            <li data-a="m21" data-img="../../assets/img/work/helpyou/kp/01b__40000772-239649">第一次放材料前：说明材料去向</li>
+            <li data-a="m23" data-img="../../assets/img/work/helpyou/kp/03__40000772-214559">统一输入框：一句话、文件、照片放在一起</li>
+            <li data-a="m23i" data-img="../../assets/img/work/helpyou/kp/03__40000775-301703">点 ＋：更多放材料的方式</li>
+            <li data-a="m25" data-img="../../assets/img/work/helpyou/kp/06__40000772-161618">整理中：每份材料的进度</li>
+            <li data-a="m26" data-img="../../assets/img/work/helpyou/kp/07__40000763-136571">结果页：先读摘要</li>
+            <li data-a="m27" data-img="../../assets/img/work/helpyou/kp/07b__40000772-241965">点引用：看来源</li>
+          </ol>
+          <p class="sync__sr gsr" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <section class="csec gal" id="h-in" data-gal="2" aria-labelledby="h-in-t">
+        <div class="gal__text">
+          <p class="gal__head"><span class="gal__no">03</span><span class="csec__eyebrow">两个场景共用的入口</span></p>
+          <h2 id="h-in-t">统一输入框</h2>
+          <p><b>功能点一</b>: 用户通过自然语言表达需求，并由多个Agent进行<a class="gkw" href="#s24" data-gk="4">规划、执行、协作</a>和<a class="gkw" href="#s25" data-gk="5">交付文档</a>。</p>
+          <p>在这的难点是，我应如何在设置这个交互框架的过程中<a class="gkw" href="#s21" data-gk="1">组织信息</a>，<a class="gkw" href="#s22" data-gk="2">呈现过程</a>，<a class="gkw" href="#s23" data-gk="3">与用户建立信任</a>，并让用户始终拥有<a class="gkw" href="#s22" data-gk="2">清晰的控制感</a>。经过少量的阅读和操作，便可让他得到预期中的结果。把帮你理这个复杂状态极多的功能打造成真正自然、顺畅、可信赖的AI native多智能体、多模态产品体验。</p>
+        </div>
+        <div class="sc" data-sc>
+          <div class="sc__stage"></div>
+          <article class="st pfig" id="s21" data-step="1" data-to="03a" data-n="21" data-label="统一输入框 · 图 1" data-img="03a__40000772-218977" data-h="982" data-th="1200x779" data-r="344,196,832,446" data-mk="875,633">
+            <p class="st__h">图 1 · <b class="st__dp">组织信息</b></p>
+            <p class="st__say"><span>一句话、一摞照片、三份文件、一段对话，放进同一只文件夹。</span></p>
+            <div class="st__fig">
+              <div class="pslot" data-slot="s21"><div class="pslot__screen pslot__screen--img">
+                <span class="crop" style="--cx:364;--cy:192;--cw:800;--ch:448"><img
+                  src="../../assets/img/work/helpyou/kp/03a__40000772-218977__2400.webp"
+                  srcset="../../assets/img/work/helpyou/kp/03a__40000772-218977__1200.webp 1200w, ../../assets/img/work/helpyou/kp/03a__40000772-218977__2400.webp 2400w, ../../assets/img/work/helpyou/v2/kp/03a__40000772-218977__3024.webp 3024w"
+                  sizes="(min-width:768px) 1436px, 189vw" width="2400" height="1559" loading="lazy" decoding="async"
+                  alt="统一输入框里的文件夹「Ms. Alvarez」：一句需求、一摞手写笔记照片、三份 PDF 和一段 Claude 对话，四份材料都已就绪"></span>
+              </div></div>
+            </div>
+            <button type="button" class="act" data-dock="s21" aria-expanded="false"><span class="d">＋ 在这里打开原型</span><span class="m">单独看</span><span class="g m" aria-hidden="true">⤢</span></button>
+          </article>
+          <article class="st pfig" id="s22" data-step="2" data-to="03" data-n="22" data-label="统一输入框 · 图 2" data-img="03__40000772-214559" data-h="982" data-th="1200x779" data-r="364,484,516,123" data-mk="352,506">
+            <p class="st__h">图 2 · <b class="st__dp">呈现过程</b></p>
+            <p class="st__say"><span>没传完的标出进度，没传上的就地给 Retry；底栏写清还差什么。</span></p>
+            <div class="st__fig">
+              <div class="pslot" data-slot="s22"><div class="pslot__screen pslot__screen--img">
+                <span class="crop" style="--cx:356;--cy:476;--cw:532;--ch:139"><img
+                  src="../../assets/img/work/helpyou/kp/03__40000772-214559__2400.webp"
+                  srcset="../../assets/img/work/helpyou/kp/03__40000772-214559__1200.webp 1200w, ../../assets/img/work/helpyou/kp/03__40000772-214559__2400.webp 2400w, ../../assets/img/work/helpyou/v2/kp/03__40000772-214559__3024.webp 3024w"
+                  sizes="(min-width:768px) 2160px, 284vw" width="2400" height="1559" loading="lazy" decoding="async"
+                  alt="上传中的输入框：一份文件传到 64%，一份没传上、旁边有 Retry；底栏写 1 uploading · 1 didn't upload"></span>
+              </div></div>
+            </div>
+            <button type="button" class="act" data-dock="s22" aria-expanded="false"><span class="d">＋ 在这里打开原型</span><span class="m">单独看</span><span class="g m" aria-hidden="true">⤢</span></button>
+          </article>
+          <article class="st pfig" id="s23" data-step="3" data-to="03h" data-n="23" data-label="统一输入框 · 图 3" data-img="03h__40000772-256170" data-h="982" data-th="1200x779" data-r="656,744,408,216" data-mk="689,833">
+            <p class="st__h">图 3 · <b class="st__dp">与用户建立信任</b></p>
+            <p class="st__say"><span>先认出这是一段 Claude 对话、共 8 条，看过再加。</span></p>
+            <div class="st__fig">
+              <div class="pslot" data-slot="s23"><div class="pslot__screen pslot__screen--img">
+                <span class="crop" style="--cx:664;--cy:745;--cw:388;--ch:212"><img
+                  src="../../assets/img/work/helpyou/kp/03h__40000772-256170__2400.webp"
+                  srcset="../../assets/img/work/helpyou/kp/03h__40000772-256170__1200.webp 1200w, ../../assets/img/work/helpyou/kp/03h__40000772-256170__2400.webp 2400w, ../../assets/img/work/helpyou/v2/kp/03h__40000772-256170__3024.webp 3024w"
+                  sizes="(min-width:768px) 2962px, 390vw" width="2400" height="1559" loading="lazy" decoding="async"
+                  alt="Bring in context 浮层：认出一段 Claude 对话，8 条消息，按钮是 Add to Ms. Alvarez"></span>
+              </div></div>
+            </div>
+            <button type="button" class="act" data-dock="s23" aria-expanded="false"><span class="d">＋ 在这里打开原型</span><span class="m">单独看</span><span class="g m" aria-hidden="true">⤢</span></button>
+          </article>
+          <article class="st pfig" id="s24" data-step="4" data-to="06" data-n="24" data-label="统一输入框 · 图 4" data-img="06__40000772-161618" data-h="982" data-th="1200x779" data-r="500,120,510,350" data-mk="521,190">
+            <p class="st__h">图 4 · <b class="st__dp">规划、执行、协作</b></p>
+            <p class="st__say"><span>发出去以后，每份材料各有进度：读完、正在读、排队。</span></p>
+            <div class="st__fig">
+              <div class="pslot" data-slot="s24"><div class="pslot__screen pslot__screen--img">
+                <span class="crop" style="--cx:496;--cy:52;--cw:522;--ch:420"><img
+                  src="../../assets/img/work/helpyou/kp/06__40000772-161618__2400.webp"
+                  srcset="../../assets/img/work/helpyou/kp/06__40000772-161618__1200.webp 1200w, ../../assets/img/work/helpyou/kp/06__40000772-161618__2400.webp 2400w"
+                  sizes="(min-width:768px) 2201px, 290vw" width="2400" height="1559" loading="lazy" decoding="async"
+                  alt="整理中：每份材料各有进度，照片和租约已读完，维修估价正在读"></span>
+              </div></div>
+            </div>
+            <button type="button" class="act" data-dock="s24" aria-expanded="false"><span class="d">＋ 在这里打开原型</span><span class="m">单独看</span><span class="g m" aria-hidden="true">⤢</span></button>
+          </article>
+          <article class="st pfig" id="s25" data-step="5" data-to="06-done" data-n="25" data-label="统一输入框 · 图 5" data-img="06__40000772-182560" data-h="982" data-th="1200x779" data-r="500,120,510,350" data-mk="521,190">
+            <p class="st__h">图 5 · <b class="st__dp">交付文档</b></p>
+            <p class="st__say"><span>材料全部读完，接着生成纪要。</span></p>
+            <div class="st__fig">
+              <div class="pslot" data-slot="s25"><div class="pslot__screen pslot__screen--img">
+                <span class="crop" style="--cx:496;--cy:52;--cw:522;--ch:420"><img
+                  src="../../assets/img/work/helpyou/kp/06__40000772-182560__2400.webp"
+                  srcset="../../assets/img/work/helpyou/kp/06__40000772-182560__1200.webp 1200w, ../../assets/img/work/helpyou/kp/06__40000772-182560__2400.webp 2400w"
+                  sizes="(min-width:768px) 2201px, 290vw" width="2400" height="1559" loading="lazy" decoding="async"
+                  alt="整理中：每份材料都已读完"></span>
+              </div></div>
+            </div>
+            <button type="button" class="act" data-dock="s25" aria-expanded="false"><span class="d">＋ 在这里打开原型</span><span class="m">单独看</span><span class="g m" aria-hidden="true">⤢</span></button>
+          </article>
+        </div>
+        <div class="idx" data-idx tabindex="0" role="region" aria-label="其他情况（15），可左右滑"><p class="idx__h">其他情况（15）</p><ul class="idx__row">
+          <li class="idx__it" data-id="m02" data-to="02" data-img="02__40000775-301568" data-h="982" data-step="1" data-r="360,330,560,120"><img src="../../assets/img/work/helpyou/kp/02__40000775-301568__1200.webp" width="1200" height="779" alt="" loading="lazy" decoding="async"><p class="idx__t">还没放材料</p><p class="idx__s"><span>空着时，一行提示写明能放照片、文件，或从别的 App 粘贴。</span></p></li>
+          <li class="idx__it" data-id="m03p" data-to="03-plus" data-img="03__40000775-301703" data-h="982" data-step="1" data-r="994,696,211,190"><img src="../../assets/img/work/helpyou/kp/03__40000775-301703__1200.webp" width="1200" height="779" alt="" loading="lazy" decoding="async"><p class="idx__t">点加号</p><p class="idx__s"><span>点 ＋ 只有三项：照片、文件、从别的 App 粘贴。</span></p></li>
+          <li class="idx__it" data-id="b02c" data-to="02c" data-img="02c__40000772-228473" data-h="982" data-step="1" data-r="340,195,830,485" data-br="1"><img src="../../assets/img/work/helpyou/kp/02c__40000772-228473__1200.webp" width="1200" height="779" alt="" loading="lazy" decoding="async"><p class="idx__t">只有一句话</p><p class="idx__s"><span>只写一句话、不放文件，也照样能整理。</span></p></li>
+          <li class="idx__it" data-id="b02d" data-to="02d" data-img="02d__40000772-232941" data-h="982" data-step="1" data-r="340,195,830,325" data-br="1"><img src="../../assets/img/work/helpyou/kp/02d__40000772-232941__1200.webp" width="1200" height="779" alt="" loading="lazy" decoding="async"><p class="idx__t">只有照片</p><p class="idx__s"><span>只放照片不写字：照片叠进口袋，文件夹是 Untitled。</span></p></li>
+          <li class="idx__it" data-id="b03b" data-to="03b" data-img="03b__40000772-224006" data-h="982" data-step="5" data-r="816,696,342,246" data-br="1"><img src="../../assets/img/work/helpyou/kp/03b__40000772-224006__1200.webp" width="1200" height="779" alt="" loading="lazy" decoding="async"><p class="idx__t">Organize as：先选类型，再选模板</p><p class="idx__s"><span>默认 Auto 替你挑；每项下面一行写清会整理成什么。</span></p></li>
+          <li class="idx__it" data-id="b04" data-to="04" data-img="04__40000772-247179" data-h="982" data-step="2" data-br="1"><img src="../../assets/img/work/helpyou/kp/04__40000772-247179__1200.webp" width="1200" height="779" alt="" loading="lazy" decoding="async"><p class="idx__t">整窗拖入</p><p class="idx__s"><span>拖进窗口任何地方都行：整窗蒙一层，文件夹张开接住。</span></p></li>
+          <li class="idx__it" data-id="b03c" data-to="03c" data-img="03c__40000772-203399" data-h="982" data-step="2" data-r="378,576,490,88" data-br="1"><img src="../../assets/img/work/helpyou/kp/03c__40000772-203399__1200.webp" width="1200" height="779" alt="" loading="lazy" decoding="async"><p class="idx__t">读不了的文件、超出大小</p><p class="idx__s"><span>读不了、太大的文件就在那一行写原因，点 Remove 移走。</span></p></li>
+          <li class="idx__it" data-id="b03d" data-to="03d" data-img="03d__40000772-210069" data-h="982" data-step="2" data-r="378,326,490,160" data-br="1"><img src="../../assets/img/work/helpyou/kp/03d__40000772-210069__1200.webp" width="1200" height="779" alt="" loading="lazy" decoding="async"><p class="idx__t">文字太长</p><p class="idx__s"><span>超过 5,000 字符的部分不丢，自动转成附件。</span></p></li>
+          <li class="idx__it" data-id="b02b" data-to="02b" data-img="02b__40000772-235174" data-h="982" data-step="2" data-r="370,430,452,320" data-br="1"><img src="../../assets/img/work/helpyou/kp/02b__40000772-235174__1200.webp" width="1200" height="779" alt="" loading="lazy" decoding="async"><p class="idx__t">关掉再打开，草稿还在</p><p class="idx__s"><span>上次放的都还在，底栏提示 Draft restored。</span></p></li>
+          <li class="idx__it" data-id="m03q" data-to="03-pasted" data-img="03__40000775-301837" data-h="982" data-step="3" data-r="380,572,486,46"><img src="../../assets/img/work/helpyou/kp/03__40000775-301837__1200.webp" width="1200" height="779" alt="" loading="lazy" decoding="async"><p class="idx__t">粘贴了一段 Claude 对话</p><p class="idx__s"><span>从 Claude 贴来的对话变成一行，标着来源和标题。</span></p></li>
+          <li class="idx__it" data-id="b03e" data-to="03e" data-img="03e__40000772-212308" data-h="982" data-step="3" data-r="622,404,268,224" data-br="1"><img src="../../assets/img/work/helpyou/kp/03e__40000772-212308__1200.webp" width="1200" height="779" alt="" loading="lazy" decoding="async"><p class="idx__t">说需求 · 系统问能不能用麦克风</p><p class="idx__s"><span>系统问麦克风权限时，写明用途：说出需求，不用打字。</span></p></li>
+          <li class="idx__it" data-id="b03f" data-to="03f" data-img="03f__40000772-226235" data-h="982" data-step="3" data-r="365,320,790,430" data-br="1"><img src="../../assets/img/work/helpyou/kp/03f__40000772-226235__1200.webp" width="1200" height="779" alt="" loading="lazy" decoding="async"><p class="idx__t">说需求 · 聆听中</p><p class="idx__s"><span>边说边出字，还没说定的几个字是浅色的。</span></p></li>
+          <li class="idx__it" data-id="b03g" data-to="03g" data-img="03g__40000772-230702" data-h="982" data-step="3" data-r="375,320,770,135" data-br="1"><img src="../../assets/img/work/helpyou/kp/03g__40000772-230702__1200.webp" width="1200" height="779" alt="" loading="lazy" decoding="async"><p class="idx__t">说需求 · 改写前后都看得见</p><p class="idx__s"><span>口语被整成一句需求，原话留在下面，点 Undo 可退回。</span></p></li>
+          <li class="idx__it" data-id="b05e" data-to="05e" data-img="05e__40000772-249418" data-h="982" data-step="4" data-r="380,430,486,188" data-br="1"><img src="../../assets/img/work/helpyou/kp/05e__40000772-249418__1200.webp" width="1200" height="779" alt="" loading="lazy" decoding="async"><p class="idx__t">录音和别的文件一起放时分流去转写</p><p class="idx__s"><span>录音混在文件里也认得出，那一行写明先转写。</span></p></li>
+          <li class="idx__it" data-id="b01b" data-to="01b" data-img="01b__40000772-239649" data-h="982" data-step="4" data-r="540,345,435,295" data-br="1"><img src="../../assets/img/work/helpyou/kp/01b__40000772-239649__1200.webp" width="1200" height="779" alt="" loading="lazy" decoding="async"><p class="idx__t">第一次用 · 数据去向说明</p><p class="idx__s"><span>第一次放材料前，先说清材料会发给 AI 服务商、随时能删。</span></p></li>
+        </ul></div>
+        <div class="ixdock pfig" id="b02" data-to="" data-label="" hidden><span class="brc__t gsr"></span><button type="button" class="act" data-dock="b02" aria-expanded="false"><span class="d">＋ 在这里打开原型</span><span class="m">单独看</span><span class="g m" aria-hidden="true">⤢</span></button><div class="pslot ixdock__slot" data-slot="b02"><div class="pslot__screen"></div></div></div>
+      </section>
+
+      <section class="csec gal" id="h-res" data-gal="3" aria-labelledby="h-res-t">
+        <div class="gal__text">
+          <p class="gal__head"><span class="gal__no">04</span><span class="csec__eyebrow">生成新纪要</span></p>
+          <h2 id="h-res-t">结果整合页</h2>
+          <p>更侧重Resource对应AI Summary的观点的确认，所以信息结构最好是无需交互便可<a class="gkw" href="#s31" data-gk="1">左右扫视去确认</a>的。</p>
+          <ul><li>功能1. Resource有两种查看模式: <a class="gkw" href="#s32" data-gk="2">Hover引证模式</a>和<a class="gkw" href="#s33" data-gk="3">证据查看模式</a></li><li>Generate成不同的模板(会议文档、电子病历)来应对不同职业身份下(律师、医生、学生、常开会的白领/高管)，整理成在工作流中的所需的文件呈现形式。</li></ul>
+        </div>
+        <div class="sc" data-sc>
+          <div class="sc__stage"></div>
+          <article class="st pfig" id="s31" data-step="1" data-to="07d" data-n="31" data-label="结果整合页 · 图 1" data-img="07d__40000772-179097" data-h="2167" data-th="1200x1720" data-r="0,0,1512,982" data-mk="1367,111">
+            <p class="st__h">图 1 · <b class="st__dp">左右扫视去确认</b></p>
+            <p class="st__say"><span>左边读 Summary，右栏 To check 列出 AI 挑出的待核项，每条附证据。</span></p>
+            <div class="st__fig">
+              <div class="pslot" data-slot="s31"><div class="pslot__screen pslot__screen--img">
+                <span class="crop" style="--cx:0;--cy:0;--cw:1512;--ch:982"><img
+                  src="../../assets/img/work/helpyou/kp/07d__40000772-179097__2400.webp"
+                  srcset="../../assets/img/work/helpyou/kp/07d__40000772-179097__1200.webp 1200w, ../../assets/img/work/helpyou/kp/07d__40000772-179097__2400.webp 2400w"
+                  sizes="(min-width:768px) 760px, 100vw" width="2400" height="3440" loading="lazy" decoding="async"
+                  alt="结果页：左边是 Summary 正文，右栏 To check 展开，列出 AI 挑出的待核项，每条附证据"></span>
+              </div></div>
+            </div>
+            <button type="button" class="act" data-dock="s31" aria-expanded="false"><span class="d">＋ 在这里打开原型</span><span class="m">单独看</span><span class="g m" aria-hidden="true">⤢</span></button>
+          </article>
+          <article class="st pfig" id="s32" data-step="2" data-to="07b" data-n="32" data-label="结果整合页 · 图 2" data-img="07b__40000772-241965" data-h="1835" data-th="1200x1456" data-r="440,560,1040,100" data-mk="1320,579">
+            <p class="st__h">图 2 · <b class="st__dp">Hover引证模式</b></p>
+            <p class="st__say"><span>鼠标停在句末的来源上，就地浮出出处。</span></p>
+            <div class="st__fig">
+              <div class="pslot" data-slot="s32"><div class="pslot__screen pslot__screen--img">
+                <span class="crop" style="--cx:432;--cy:552;--cw:1056;--ch:116"><img
+                  src="../../assets/img/work/helpyou/kp/07b__40000772-241965__2400.webp"
+                  srcset="../../assets/img/work/helpyou/kp/07b__40000772-241965__1200.webp 1200w, ../../assets/img/work/helpyou/kp/07b__40000772-241965__2400.webp 2400w"
+                  sizes="(min-width:768px) 1088px, 143vw" width="2400" height="2913" loading="lazy" decoding="async"
+                  alt="结果页：鼠标停在句末的来源上，就地浮出出处 Handwritten note · Apr 2"></span>
+              </div></div>
+            </div>
+            <button type="button" class="act" data-dock="s32" aria-expanded="false"><span class="d">＋ 在这里打开原型</span><span class="m">单独看</span><span class="g m" aria-hidden="true">⤢</span></button>
+          </article>
+          <article class="st pfig" id="s33" data-step="3" data-to="07g" data-n="33" data-label="结果整合页 · 图 3" data-img="07g__40000793-555394" data-h="1013" data-th="1200x804" data-r="445,105,1055,291" data-mk="916,206">
+            <p class="st__h">图 3 · <b class="st__dp">证据查看模式</b></p>
+            <p class="st__say"><span>左边换成原件，被引的那行标黄；待核清单不收起。</span></p>
+            <div class="st__fig">
+              <div class="pslot" data-slot="s33"><div class="pslot__screen pslot__screen--img">
+                <span class="crop" style="--cx:437;--cy:97;--cw:1071;--ch:316"><img
+                  src="../../assets/img/work/helpyou/kp/07g__40000793-555394__2400.webp"
+                  srcset="../../assets/img/work/helpyou/kp/07g__40000793-555394__1200.webp 1200w, ../../assets/img/work/helpyou/kp/07g__40000793-555394__2400.webp 2400w"
+                  sizes="(min-width:768px) 1073px, 141vw" width="2400" height="1608" loading="lazy" decoding="async"
+                  alt="结果页：左边换成原件，照片旁是读出的时间线，被引的那行标黄；右栏待核清单还在"></span>
+              </div></div>
+            </div>
+            <button type="button" class="act" data-dock="s33" aria-expanded="false"><span class="d">＋ 在这里打开原型</span><span class="m">单独看</span><span class="g m" aria-hidden="true">⤢</span></button>
+          </article>
+        </div>
+        <div class="idx" data-idx tabindex="0" role="region" aria-label="其他情况（10），可左右滑"><p class="idx__h">其他情况（10）</p><ul class="idx__row">
+          <li class="idx__it" data-id="m07" data-to="07" data-img="07__40000763-136571" data-h="1835" data-step="1"><img src="../../assets/img/work/helpyou/kp/07__40000763-136571__1200.webp" width="1200" height="1456" alt="" loading="lazy" decoding="async"><p class="idx__t">Summary</p><p class="idx__s"><span>要核的 3 句是紫字，标题下写着 3 to check。</span></p></li>
+          <li class="idx__it" data-id="m07h" data-to="07h" data-img="07h__40000772-186995" data-h="2155" data-step="1"><img src="../../assets/img/work/helpyou/kp/07h__40000772-186995__1200.webp" width="1200" height="1710" alt="" loading="lazy" decoding="async"><p class="idx__t">核完 1 条</p><p class="idx__s"><span>核完一条，计数变 2 to check，栏里自动展开下一条。</span></p></li>
+          <li class="idx__it" data-id="m07h2" data-to="07h2" data-img="07h2__40000793-558798" data-h="2177" data-step="1"><img src="../../assets/img/work/helpyou/kp/07h2__40000793-558798__1200.webp" width="1200" height="1728" alt="" loading="lazy" decoding="async"><p class="idx__t">核完 2 条</p><p class="idx__s"><span>还剩最后一条，栏底写着 Last one to check。</span></p></li>
+          <li class="idx__it" data-id="m07k" data-to="07k" data-img="07k__40000772-189691" data-h="2198" data-step="1"><img src="../../assets/img/work/helpyou/kp/07k__40000772-189691__1200.webp" width="1200" height="1744" alt="" loading="lazy" decoding="async"><p class="idx__t">全部核完</p><p class="idx__s"><span>全部核完，AI draft 标签换成审核人的名字。</span></p></li>
+          <li class="idx__it" data-id="b07o" data-to="07o" data-img="07o__40000772-271033" data-h="1835" data-step="2" data-br="1"><img src="../../assets/img/work/helpyou/kp/07o__40000772-271033__1200.webp" width="1200" height="1456" alt="" loading="lazy" decoding="async"><p class="idx__t">换一种写法</p><p class="idx__s"><span>结果页沿用输入框的 Organize as，可随时换类型。</span></p></li>
+          <li class="idx__it" data-id="b07r" data-to="07r" data-img="07r__40000793-545429" data-h="1801" data-step="3" data-br="1"><img src="../../assets/img/work/helpyou/kp/07r__40000793-545429__1200.webp" width="1200" height="1429" alt="" loading="lazy" decoding="async"><p class="idx__t">编辑模式 · 全文可改</p><p class="idx__s"><span>进入编辑后整篇可改，顶栏换成 Cancel 和 Save。</span></p></li>
+          <li class="idx__it" data-id="b07n" data-to="07n" data-img="07n__40000772-258417" data-h="2167" data-step="2" data-br="1"><img src="../../assets/img/work/helpyou/kp/07n__40000772-258417__1200.webp" width="1200" height="1720" alt="" loading="lazy" decoding="async"><p class="idx__t">全部来源</p><p class="idx__s"><span>来源栏里每份材料写明引用几次、哪部分没用上。</span></p></li>
+          <li class="idx__it" data-id="b07i2" data-to="07i2" data-img="07i2__40000793-542534" data-h="1877" data-r="440,870,1040,210" data-step="2" data-br="1"><img src="../../assets/img/work/helpyou/kp/07i2__40000793-542534__1200.webp" width="1200" height="1490" alt="" loading="lazy" decoding="async"><p class="idx__t">改这一句 · 在正文里原地改</p><p class="idx__s"><span>只改这一句：那句就地变成输入框，回车保存、Esc 取消。</span></p></li>
+          <li class="idx__it" data-id="b07f" data-to="07f" data-img="07f__40000793-548137" data-h="1454" data-step="3" data-br="1"><img src="../../assets/img/work/helpyou/kp/07f__40000793-548137__1200.webp" width="1200" height="1154" alt="" loading="lazy" decoding="async"><p class="idx__t">从来源打开原件，待核清单不收起</p><p class="idx__s"><span>从来源打开原件，认不准的字下面画虚线，待核清单不收起。</span></p></li>
+          <li class="idx__it" data-id="b07f2" data-to="07f2" data-img="07f2__40000793-551991" data-h="1454" data-step="3" data-br="1"><img src="../../assets/img/work/helpyou/kp/07f2__40000793-551991__1200.webp" width="1200" height="1154" alt="" loading="lazy" decoding="async"><p class="idx__t">点 Review 打开原件，只看这一条的证据</p><p class="idx__s"><span>只列这一条的两组证据，并记下已经看了几组。</span></p></li>
+        </ul></div>
+        <div class="ixdock pfig" id="b03" data-to="" data-label="" hidden><span class="brc__t gsr"></span><button type="button" class="act" data-dock="b03" aria-expanded="false"><span class="d">＋ 在这里打开原型</span><span class="m">单独看</span><span class="g m" aria-hidden="true">⤢</span></button><div class="pslot ixdock__slot" data-slot="b03"><div class="pslot__screen"></div></div></div>
+      </section>
+
+      <section class="csec gal" id="h-doc" data-gal="4" aria-labelledby="h-doc-t">
+        <div class="gal__text">
+          <p class="gal__head"><span class="gal__no">05</span><span class="csec__eyebrow">修改旧纪要</span></p>
+          <h2 id="h-doc-t">还原现场文档（在已有的Summary进行二次编辑）</h2>
+          <ul><li>功能1. AI对证据时段 &amp; <a class="gkw" href="#s41" data-gk="1">材料对应观点的推测</a></li><li>疑点确认</li><li><a class="gkw" href="#s42" data-gk="2">Preview原证据</a>，并可跳转到时间线里。</li><li>有编辑模式：若有“不准确或丢失细微含义”，可以打开编辑模式打字或者用语音结构化去快速修正。</li></ul>
+        </div>
+        <div class="sc" data-sc>
+          <div class="sc__stage"></div>
+          <article class="st pfig" id="s41" data-step="1" data-to="10a" data-n="41" data-label="还原现场文档 · 图 1" data-img="10a__40000772-192443" data-h="1785" data-th="1200x1417" data-r="0,0,1512,982" data-mk="428,218">
+            <p class="st__h">图 1 · <b class="st__dp">材料对应观点的推测</b></p>
+            <p class="st__say"><span>会后补进来的 4 条标成 New，落在谈话里提到它们的位置。</span></p>
+            <div class="st__fig">
+              <div class="pslot" data-slot="s41"><div class="pslot__screen pslot__screen--img">
+                <span class="crop" style="--cx:0;--cy:0;--cw:1512;--ch:982"><img
+                  src="../../assets/img/work/helpyou/kp/10a__40000772-192443__2400.webp"
+                  srcset="../../assets/img/work/helpyou/kp/10a__40000772-192443__1200.webp 1200w, ../../assets/img/work/helpyou/kp/10a__40000772-192443__2400.webp 2400w"
+                  sizes="(min-width:768px) 760px, 100vw" width="2400" height="2833" loading="lazy" decoding="async"
+                  alt="还原现场文档：会后补进来的 4 条内容在纪要里高亮，落在谈话里提到它们的位置"></span>
+              </div></div>
+            </div>
+            <button type="button" class="act" data-dock="s41" aria-expanded="false"><span class="d">＋ 在这里打开原型</span><span class="m">单独看</span><span class="g m" aria-hidden="true">⤢</span></button>
+          </article>
+          <article class="st pfig" id="s42" data-step="2" data-to="10e" data-n="42" data-label="还原现场文档 · 图 2" data-img="10e__40000773-289612" data-h="1785" data-th="1200x1417" data-r="440,708,670,387" data-mk="1112,781">
+            <p class="st__h">图 2 · <b class="st__dp">Preview原证据</b></p>
+            <p class="st__say"><span>点来源号，就地弹出原件那一页，并给录音时间点。</span></p>
+            <div class="st__fig">
+              <div class="pslot" data-slot="s42"><div class="pslot__screen pslot__screen--img">
+                <span class="crop" style="--cx:432;--cy:742;--cw:712;--ch:360"><img
+                  src="../../assets/img/work/helpyou/kp/10e__40000773-289612__2400.webp"
+                  srcset="../../assets/img/work/helpyou/kp/10e__40000773-289612__1200.webp 1200w, ../../assets/img/work/helpyou/kp/10e__40000773-289612__2400.webp 2400w"
+                  sizes="(min-width:768px) 1614px, 212vw" width="2400" height="2833" loading="lazy" decoding="async"
+                  alt="还原现场文档：一条 New 的来源旁弹出原件那一页（短信），要紧那句标黄，下面有录音时间点"></span>
+              </div></div>
+            </div>
+            <button type="button" class="act" data-dock="s42" aria-expanded="false"><span class="d">＋ 在这里打开原型</span><span class="m">单独看</span><span class="g m" aria-hidden="true">⤢</span></button>
+          </article>
+          <article class="st pfig" id="s43" data-step="3" data-to="10f" data-n="43" data-label="还原现场文档 · 图 3" data-img="10f__40000773-292438" data-h="1725" data-th="1200x1369" data-r="440,282,670,228" data-mk="892,306">
+            <p class="st__h">图 3 · <b class="st__dp">补全会议中缺失的信息</b></p>
+            <p class="st__say"><span>录音里说过、纪要没写的那段标成灰色，一键补进纪要。</span></p>
+            <div class="st__fig">
+              <div class="pslot" data-slot="s43"><div class="pslot__screen pslot__screen--img">
+                <span class="crop" style="--cx:432;--cy:274;--cw:686;--ch:244"><img
+                  src="../../assets/img/work/helpyou/kp/10f__40000773-292438__2400.webp"
+                  srcset="../../assets/img/work/helpyou/kp/10f__40000773-292438__1200.webp 1200w, ../../assets/img/work/helpyou/kp/10f__40000773-292438__2400.webp 2400w"
+                  sizes="(min-width:768px) 1675px, 220vw" width="2400" height="2738" loading="lazy" decoding="async"
+                  alt="还原现场文档：录音条上标出一段灰色，浮层写 Said in the recording, not in the summary，按钮 Add to summary"></span>
+              </div></div>
+            </div>
+            <button type="button" class="act" data-dock="s43" aria-expanded="false"><span class="d">＋ 在这里打开原型</span><span class="m">单独看</span><span class="g m" aria-hidden="true">⤢</span></button>
+          </article>
+        </div>
+        <div class="idx" data-idx tabindex="0" role="region" aria-label="其他情况（11），可左右滑"><p class="idx__h">其他情况（11）</p><ul class="idx__row">
+          <li class="idx__it" data-id="m09" data-to="09" data-img="09__40000772-265065" data-h="1386" data-step="1"><img src="../../assets/img/work/helpyou/kp/09__40000772-265065__1200.webp" width="1200" height="1100" alt="" loading="lazy" decoding="async"><p class="idx__t">补材料之前</p><p class="idx__s"><span>补材料前：只有 1 份录音，版本 1/1，每句标着时间点。</span></p></li>
+          <li class="idx__it" data-id="m09b" data-to="09b" data-img="09b__40000776-530285" data-h="1666" data-step="2"><img src="../../assets/img/work/helpyou/kp/09b__40000776-530285__1200.webp" width="1200" height="1322" alt="" loading="lazy" decoding="async"><p class="idx__t">录音转写</p><p class="idx__s"><span>左边按说话人分段的转写，右边纪要；同一时间点两边一起亮。</span></p></li>
+          <li class="idx__it" data-id="m09c" data-to="09c" data-img="09c__40000772-278848" data-h="982" data-step="1"><img src="../../assets/img/work/helpyou/kp/09c__40000772-278848__1200.webp" width="1200" height="779" alt="" loading="lazy" decoding="async"><p class="idx__t">把会后拿到的材料放进来</p><p class="idx__s"><span>会后的材料用同一个输入框放进来：1 张照片、5 份文件。</span></p></li>
+          <li class="idx__it" data-id="m09d" data-to="09d" data-img="09d__40000772-268186" data-h="1666" data-step="1"><img src="../../assets/img/work/helpyou/kp/09d__40000772-268186__1200.webp" width="1200" height="1322" alt="" loading="lazy" decoding="async"><p class="idx__t">这些属于哪一场</p><p class="idx__s"><span>AI 认出该加到哪一场，可改选，点 Add here 才加。</span></p></li>
+          <li class="idx__it" data-id="m09e" data-to="09e" data-img="09e__40000772-261992" data-h="1666" data-step="1"><img src="../../assets/img/work/helpyou/kp/09e__40000772-261992__1200.webp" width="1200" height="1322" alt="" loading="lazy" decoding="async"><p class="idx__t">整理中 · 把材料对回谈话里的位置</p><p class="idx__s"><span>每份材料标出落在录音哪一段，对不上的写明没对上。</span></p></li>
+          <li class="idx__it" data-id="m10" data-to="10" data-img="10__40000772-168555" data-h="1785" data-step="3"><img src="../../assets/img/work/helpyou/kp/10__40000772-168555__1200.webp" width="1200" height="1417" alt="" loading="lazy" decoding="async"><p class="idx__t">版本二</p><p class="idx__s"><span>补完另存为版本 2/2，顶上写明加了几份材料、几条新内容。</span></p></li>
+          <li class="idx__it" data-id="m10d" data-to="10d" data-img="10d__40000772-221220" data-h="1524" data-step="3"><img src="../../assets/img/work/helpyou/kp/10d__40000772-221220__1200.webp" width="1200" height="1210" alt="" loading="lazy" decoding="async"><p class="idx__t">翻回版本一</p><p class="idx__s"><span>点 ‹ 翻回补材料前的版本 1/2，新补的内容都不在。</span></p></li>
+          <li class="idx__it" data-id="b10b" data-to="10b" data-img="10b__40000773-283966" data-h="1785" data-r="440,820,670,580" data-step="2" data-br="1"><img src="../../assets/img/work/helpyou/kp/10b__40000773-283966__1200.webp" width="1200" height="1417" alt="" loading="lazy" decoding="async"><p class="idx__t">对上了、AI 推测、没对上</p><p class="idx__s"><span>对上了标 Matched，AI 猜的标 AI guess。</span></p></li>
+          <li class="idx__it" data-id="b10c" data-to="10c" data-img="10c__40000773-286756" data-h="1793" data-r="440,890,670,390" data-step="2" data-br="1"><img src="../../assets/img/work/helpyou/kp/10c__40000773-286756__1200.webp" width="1200" height="1423" alt="" loading="lazy" decoding="async"><p class="idx__t">材料对错了位置，挪到另一段</p><p class="idx__s"><span>放错段了就用 Move to，按时段挪到对的那一节。</span></p></li>
+          <li class="idx__it" data-id="b10g" data-to="10g" data-img="10g__40000773-295235" data-h="1907" data-r="440,890,670,210" data-step="3" data-br="1"><img src="../../assets/img/work/helpyou/kp/10g__40000773-295235__1200.webp" width="1200" height="1513" alt="" loading="lazy" decoding="async"><p class="idx__t">编辑 · 打字</p><p class="idx__s"><span>点 Edit 就地改这一句，原句留在下面对照。</span></p></li>
+          <li class="idx__it" data-id="b10h" data-to="10h" data-img="10h__40000773-298068" data-h="1967" data-r="440,890,670,250" data-step="3" data-br="1"><img src="../../assets/img/work/helpyou/kp/10h__40000773-298068__1200.webp" width="1200" height="1561" alt="" loading="lazy" decoding="async"><p class="idx__t">编辑 · 说出来改</p><p class="idx__s"><span>用说的来改：口语整成书面句，原话和原句都留着。</span></p></li>
+        </ul></div>
+        <div class="ixdock pfig" id="b04" data-to="" data-label="" hidden><span class="brc__t gsr"></span><button type="button" class="act" data-dock="b04" aria-expanded="false"><span class="d">＋ 在这里打开原型</span><span class="m">单独看</span><span class="g m" aria-hidden="true">⤢</span></button><div class="pslot ixdock__slot" data-slot="b04"><div class="pslot__screen"></div></div></div>
+      </section>
+
+<section class="csec five" id="h-five">
+        <p class="csec__eyebrow">06 过程</p>
+        <div class="five__bar">
+          <h2 class="five__h" id="h-five-t"><span>第一版，和一个没做的方案</span></h2>
+          <details class="five__fold">
+            <summary class="five__sum">
+              <span class="five__what"><span>已上线的第一版、谁定了什么、状态和出错、设计稿与现网逐帧对照，和原型里为什么没做 Connector。</span></span>
+              <span class="five__btn"><span class="five__btn-o">看过程</span><span class="five__btn-c">收起</span></span>
+            </summary>
+            <div class="five__body">
+
+              <article class="fv" aria-labelledby="fv2">
+                <div class="fv__txt">
+                  <p class="fv__k">1 · 第一版</p>
+                  <h3 class="fv__t" id="fv2">第一版：Quick Input（已上线）</h3>
+                  <p class="fv__s">一个入口承接多种输入，丢进去就整理好，不用先分类。Web、Mac 已上线；可核验数据，可核验的使用数据需保密。</p>
+                </div>
+                <figure class="fv__fig">
+                  <img src="../../assets/img/work/helpyou/five/five-2-quick-input.webp" width="1125" height="830" loading="lazy" decoding="async" alt="设计稿：Quick Input 弹窗，图片单行横滑排在输入区上方，Organize as 默认 Auto">
+                  <figcaption>设计稿 · 图片区方案 E：单行横滑缩略条，输入区始终可见。</figcaption>
+                </figure>
+              </article>
+
+              <article class="fv" aria-labelledby="fv1">
+                <div class="fv__txt">
+                  <p class="fv__k">2 · 第一版</p>
+                  <h3 class="fv__t" id="fv1">谁定了什么</h3>
+                  <p class="fv__s">这个案例不写「被改掉的方案」，写「我提出、我取舍、哪些进了现网」。</p>
+                  <p class="fv__s fv__s--link"><a class="pvlink" href="../../#ai-workflow" data-aiwf="帮你理" data-pv-img="../../assets/img/site/ai-workflow-pvw.webp" data-pv-t="My AI Workflows · 首页" data-pv-s="点开去首页看完整一节">My AI Workflows<span aria-hidden="true"> →</span></a></p>
+                </div>
+                <figure class="fv__fig">
+                  <img src="../../assets/img/work/helpyou/five/five-1-overview.webp" width="1600" height="1070" loading="lazy" decoding="async" alt="帮你理交付区 85 块画板总览">
+                  <figcaption>交付区总览：主链路 + 边缘场景，85 块画板（1512×982）。</figcaption>
+                </figure>
+                <div class="fv__tbw">
+                  <table class="fv__tb fv__tb--who fv__tb--stack">
+                    <colgroup><col class="c1"><col class="c2"><col class="c3"></colgroup>
+                    <thead><tr><th scope="col">谁</th><th scope="col">定了什么</th><th scope="col">现网</th></tr></thead>
+                    <tbody>
+                      <tr><th scope="row">PM</th><td>需求与范围：PRD 08-13 → v6 08-20（通道选择 + 双弹窗架构）</td><td data-k="现网">通道菜单与音频支线 11-03 上线</td></tr>
+                      <tr class="is-me"><th scope="row">我 · 入口</th><td>08-11 提出「统一输入框」主案：用户要的是「丢进去」，不是「先分类」</td><td data-k="现网">通道菜单 + 音频支线</td></tr>
+                      <tr class="is-me"><th scope="row">我 · 图片区</th><td>09-04 方案 E，推翻四个 AI 评审一致推荐的网格 A：缩略条不撑高弹窗，输入区始终可见</td><td data-k="现网">进了现网：两端缩略条形态与 E 一致</td></tr>
+                      <tr class="is-me"><th scope="row">我 · 减法</th><td>评审会上自己提出不加动效；「视觉提升」三项全部否决</td><td data-k="现网">进了现网</td></tr>
+                      <tr><th scope="row">评审会 8/19</th><td>砍掉 Quick Input 内图片下载与编辑；要求 Memo 详情加标题 / 时间</td><td data-k="现网">下载、编辑没有补回</td></tr>
+                      <tr><th scope="row">开发</th><td>实现时的简化：任务条变小胶囊、多图整宽竖排、徽标到时间消失</td><td data-k="现网">—</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </article>
+
+              <article class="fv" aria-labelledby="fv3">
+                <div class="fv__txt">
+                  <p class="fv__k">3 · 第一版</p>
+                  <h3 class="fv__t" id="fv3">同一个入口，不同状态各有去处</h3>
+                  <p class="fv__s">异常恢复的三条底线：同一次提交不重复建任务；失败保留原文与选择，重试不限次；用户总能从任务条或列表找回结果。</p>
+                </div>
+                <figure class="fv__fig">
+                  <img src="../../assets/img/work/helpyou/five/five-3-draft-conflict.webp" width="1060" height="840" loading="lazy" decoding="async" alt="设计稿：草稿冲突弹窗 Discard this draft?，按钮 Save Draft 和 Discard">
+                  <figcaption>设计稿 · Finder 带入时草稿冲突：Save draft / Discard。</figcaption>
+                </figure>
+                <div class="fv__tbw">
+                  <table class="fv__tb fv__tb--state fv__tb--stack">
+                    <caption>状态矩阵：设计稿覆盖 vs 验收时现网</caption>
+                    <colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"></colgroup>
+                    <thead><tr><th scope="col">环节</th><th scope="col">默认态</th><th scope="col">边缘 / 异常（设计稿）</th><th scope="col">现网（验收时）</th></tr></thead>
+                    <tbody>
+                      <tr><th scope="row">入口</th><td data-k="默认">Add</td><td data-k="设计稿">通道菜单两项悬停 / 激活</td><td data-k="现网">直接进 Quick Input（11-03 后通道菜单回来）</td></tr>
+                      <tr><th scope="row">输入</th><td data-k="默认">文字 / 图片 / 话筒</td><td data-k="设计稿">4000 起计数器三态；10 张上限气泡 + Toast；录音中话筒置灰；权限被拒引导</td><td data-k="现网">计数器一打开就显示；超限提示在页顶 3 秒</td></tr>
+                      <tr><th scope="row">发送</th><td data-k="默认">空态灰 / 有字黑</td><td data-k="设计稿">额度不足：提示盖弹窗、保留草稿</td><td data-k="现网">Mac 符合；Web 两套形态</td></tr>
+                      <tr><th scope="row">处理中</th><td data-k="默认">任务条彩条</td><td data-k="设计稿">堆叠；失败态常驻 + Retry；无网等待</td><td data-k="现网">一闪而过的小胶囊；失败在列表卡</td></tr>
+                      <tr><th scope="row">结果</th><td data-k="默认">+1 徽标累计</td><td data-k="设计稿">进入列表清除</td><td data-k="现网">到时间自己消失（Web 4–6 秒 / Mac 25 秒）</td></tr>
+                      <tr><th scope="row">详情</th><td data-k="默认">Original / Content</td><td data-k="设计稿">处理中详情三步进度；Meeting 多图</td><td data-k="现网">顶部无标题时间（Web）</td></tr>
+                      <tr><th scope="row">大图</th><td data-k="默认">缩略条 + 底部胶囊</td><td data-k="设计稿">删除确认两版；下载 Saved；加载失败</td><td data-k="现网">无删除 / 箭头；Mac 从 Memo 打开无底栏</td></tr>
+                      <tr><th scope="row">旁路</th><td data-k="默认">草稿自动保存</td><td data-k="设计稿">拖拽整窗蒙层「Release to organize」；拖入音频询问切换；草稿冲突 Discard / Save draft</td><td data-k="现网">无蒙层；Web 重开拼接</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </article>
+
+              <article class="fv" aria-labelledby="fv4">
+                <div class="fv__txt">
+                  <p class="fv__k">4 · 第一版</p>
+                  <h3 class="fv__t" id="fv4">PRD、设计稿、现网三方逐帧对照</h3>
+                  <p class="fv__s">每条写「位置 + 错的属性 + 设计稿参数」，不写「现测 / 通过」；开发拿到就能打勾。</p>
+                  <table class="fv__tb fv__tb--num">
+                    <thead><tr><th scope="col">验收</th><th scope="col">UI 差异</th><th scope="col">体验疑点</th><th scope="col">未验状态</th></tr></thead>
+                    <tbody>
+                      <tr><th scope="row">Web（10-15）</th><td>27</td><td>15</td><td>11</td></tr>
+                      <tr><th scope="row">Mac（10-19）</th><td>32</td><td>15</td><td>15</td></tr>
+                    </tbody>
+                  </table>
+                  <p class="fv__note">两端分叉至少 6 处；5 条疑点引 PRD 原句，开发修了；30 条体验疑点的复验没有书面记录。</p>
+                </div>
+                <figure class="fv__fig">
+                  <img src="../../assets/img/work/helpyou/five/five-4-counter.webp" width="1100" height="860" loading="lazy" decoding="async" alt="设计稿：Quick Input 里一段长文，右下角计数器显示 4000/5000">
+                  <figcaption><span>PRD：4000 起显示计数器 → 设计稿：4000 起出现 → 现网（验收时）：一打开就显示。</span></figcaption>
+                </figure>
+              </article>
+
+              <article class="fv fv--wide" aria-labelledby="fv5">
+                <div class="fv__txt">
+                  <p class="fv__k">5 · 原型</p>
+                  <h3 class="fv__t" id="fv5">为什么只做粘贴，没做通用 AI 的 Connector</h3>
+                  <p class="fv__s"><span>目标没变：让 Agent 读到用户在别的通用 AI 里聊过的上下文，整理得更准。连接器只是手段之一。</span></p>
+                </div>
+                <figure class="fv__fig">
+                  <div class="fv__opts">
+                    <div class="fv__opt">
+                      <img src="../../assets/img/work/helpyou/five/five-5-a.webp" width="765" height="567" loading="lazy" decoding="async" alt="甲：Bring in context 浮层，Notion 点 Connect，Claude、Grok、ChatGPT 各有 Set up">
+                      <p class="fv__ol"><b>甲 · 四家并排</b><span>Notion 点 Connect；另外三家各去那边加一次连接器。</span></p>
+                    </div>
+                    <div class="fv__opt">
+                      <img src="../../assets/img/work/helpyou/five/five-5-b.webp" width="664" height="362" loading="lazy" decoding="async" alt="乙：浮层只讲一种做法，在 Claude、ChatGPT 或 Grok 里说一句 send this to Flowtica，另有 Connect Notion">
+                      <p class="fv__ol"><b>乙 · 只讲一种</b><span>在 Claude、ChatGPT 或 Grok 里说一句「发到 Flowtica」。</span></p>
+                    </div>
+                    <div class="fv__opt is-pick">
+                      <img src="../../assets/img/work/helpyou/five/five-5-c.webp" width="619" height="312" loading="lazy" decoding="async" alt="丙：浮层只做粘贴，按钮 Paste a conversation">
+                      <p class="fv__ol"><b>丙 · 只做粘贴<span class="fv__tag">选了这个</span></b><span>在那边复制，回来粘贴；Flowtica 认出是哪家的对话，标上来源。最弱，但今天就是真的。</span></p>
+                    </div>
+                  </div>
+                  <figcaption><span>2026-12-13 查官方文档：Claude、ChatGPT、Grok 没找到让第三方产品读取用户对话的接口（是「没找到」，不是官方明说「没有」）。</span>ChatGPT 个人用户用不了。</figcaption>
+                </figure>
+              </article>
+
+            </div>
+          </details>
+        </div>
+        <div class="aiwf-cta"><span class="aiwf-go__k">我和 AI 怎么分工</span><a class="aiwf-go" href="../../#ai-workflow" data-aiwf="帮你理" data-pv-img="../../assets/img/site/ai-workflow-pvw.webp" data-pv-t="My AI Workflows · 首页" data-pv-s="点开去首页看完整一节">My AI Workflows <i aria-hidden="true">→</i></a></div>
+      </section>
+
+    </div>
+  </div>
+
+  <section class="more-works"><div class="container">
+    <div class="section-head"><h2>更多作品</h2></div>
+    <div class="cards cards--2">
+      <a class="card" href="../../work/financial-forms/"><img src="../../assets/img/financial-forms/cover.webp?v=4" alt="I Love Financial Forms" loading="lazy"><div class="card__overlay"></div><div class="card__fade"></div><div class="card__text"><div><h3>I Love Financial Forms</h3></div><span class="card__cta">查看作品</span></div></a>
+      <a class="card" href="../../work/deepchat-bi/"><img src="../../assets/img/deepchat/hero.webp" alt="DeepChat BI" loading="lazy"><div class="card__overlay"></div><div class="card__fade"></div><div class="card__text"><div><h3>DeepChat BI · Agent SaaS</h3></div><span class="card__cta">查看作品</span></div></a>
+    </div>
+  </div></section>
+</article>
+
+<div class="ret on-night" hidden><button type="button" class="ret__go"></button><button type="button" class="ret__x" aria-label="关闭">✕</button></div>
+<div class="pfull on-night" hidden role="dialog" aria-modal="true" aria-label="单独看原型">
+  <div class="pfull__top"><button type="button" class="act act--night" data-act="close"><span>✕ 关闭</span></button><p class="pfull__hint">横过来看更大，或双指放大</p></div>
+  <div class="pslot pslot--full" data-slot="full"><div class="pslot__screen"></div></div>
+</div>
+<div class="pvw on-night" role="tooltip" id="pvw" hidden></div>
+</div>
+
+</main>
+<footer class="footer"><div class="container">
+  <div class="footer__grid">
+    <div class="footer__col footer__star"><svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 0L24.8 19.2L48 24L24.8 28.8L24 48L23.2 28.8L0 24L23.2 19.2L24 0Z" fill="currentColor"/></svg></div>
+    <div class="footer__col"><h4>导航</h4><ul class="footer__list"><li><a href="../../">首页</a></li><li><a href="../../work/">作品</a></li><li><a href="../../#about">关于</a></li><li><a href="../../#contact">联系</a></li></ul></div>
+    <div class="footer__col"><h4>联系</h4><ul class="footer__list footer__list--ruled"><li><a href="mailto:yuqiancheng818@gmail.com" title="yuqiancheng818@gmail.com">电子邮箱</a></li></ul></div>
+  </div>
+  <div class="footer__name"><h2>程雨芊</h2><div class="row"><span>AI 产品设计师</span><span>等你来…</span></div></div>
+</div></footer>
+<button class="totop" type="button" aria-label="回到顶部" title="回到顶部" data-totop><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path d="M9 14.5v-11M4 8l5-4.5L14 8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<script src="../../assets/js/site.js?v=7150d675"></script>
+<script src="../../assets/js/chrome.js?v=6555a5d2"></script>
+<script src="../../assets/js/case-v2.js?v=7c2ab703"></script>
+<script src="../../assets/js/hy-sync.js?v=a263def2"></script>
+<script src="../../assets/js/cue.js?v=16c4d003"></script>
+</body>
+</html>

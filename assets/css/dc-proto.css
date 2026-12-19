@@ -1,0 +1,53 @@
+.dcp { position: relative; }
+.dcp__stage { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--surface-3); border-radius: var(--r-card); border: 1px solid var(--b10); }
+.dcp__poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.dcp__live { position: absolute; left: 0; top: 0; width: 1440px; height: 900px; border: 0; transform-origin: 0 0; visibility: hidden; background: transparent; }
+.dcp.is-ready .dcp__live { visibility: visible; }
+.dcp__veil { position: absolute; inset: 0; z-index: 2; display: flex; align-items: flex-end; justify-content: center; padding: 0 16px 20px; border: 0; background: transparent; cursor: pointer; transition: background var(--ease); }
+.dcp__veil:hover { background: rgba(12,12,12,.06); }
+.dcp__veil:focus-visible { outline: 2px solid var(--teal); outline-offset: -4px; }
+.dcp__hint { padding: 6px 14px; border-radius: 9999px; background: rgba(12,12,12,.8); color: var(--t100); font-size: var(--fs-small); line-height: 1.5; }
+.dcp.is-live .dcp__veil { display: none; }
+.dcp.is-live .dcp__stage { border-color: var(--teal-35); }
+.dcp__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-top: 12px; }
+.dcp__bar p { flex: 1 1 240px; max-width: none; margin: 0; font-size: var(--fs-small); line-height: 1.6; color: var(--t55); }
+.dcp__acts { display: flex; flex-wrap: wrap; gap: 8px; }
+.dcp__act { display: inline-flex; align-items: center; padding: 6px 14px; border-radius: 9999px; border: 1px solid var(--b20); background: transparent; font: inherit; font-size: var(--fs-small); line-height: 1.5; color: var(--t80); cursor: pointer; transition: background var(--ease), color var(--ease), border-color var(--ease); }
+.dcp__act:hover { background: var(--t100); color: #000; border-color: var(--t100); }
+.dcp--hero { padding-bottom: 8px; }
+.dcp--hero .dcp__band { background: var(--surface-2); }
+.dcp--hero .dcp__stage { width: min(100%, calc((100svh - 96px - 64px) * 1.6)); margin: 0 auto; border-radius: 0; border-width: 0; }
+.dcp--hero.is-live .dcp__stage { box-shadow: 0 0 0 1px var(--teal-35); }
+.dcp--hero .dcp__bar { max-width: var(--container); margin: 12px auto 0; padding: 0 var(--pad-x); }
+.case-content--ff .csec > .dcp { margin-top: 16px; }
+.case-content--ff .csec > .dcp + h3 { margin-top: 48px; }
+.case-content--ff .csec > p.dcp-k { margin-top: 40px; font-size: var(--fs-body); font-weight: 600; line-height: 1.6; color: var(--teal); }
+.case-content--ff .csec > p.dcp-k + p { margin-top: 4px; }
+@media (max-width: 720px) {
+  .dcp__veil, .dcp__live, .dcp [data-dcp-reset] { display: none !important; }
+  .dcp--hero .dcp__stage { width: 100%; }
+}
+.dcp__also { margin-left: 14px; color: var(--t40); }
+.dcp__also a { color: var(--t70); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--b20); }
+.dcp__also a:hover { color: var(--t100); text-decoration-color: currentColor; }
+@media (max-width: 600px) { .dcp__also { display: block; margin-left: 0; } }
+.case-content--ff .csec > h2 + .dcp { margin-top: 24px; }
+.case-content--ff .csec > .dcp + p { margin-top: 20px; }
+.dct { margin-top: 24px; }
+.dct__tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.dct__tab { display: inline-flex; align-items: baseline; gap: 8px; padding: 8px 16px; border-radius: 9999px; border: 1px solid var(--b15); background: transparent; font: inherit; font-size: var(--fs-small); line-height: 1.5; color: var(--t55); cursor: pointer; transition: background var(--ease), color var(--ease), border-color var(--ease); }
+.dct__tab b { font-weight: 600; color: var(--t85); transition: color var(--ease); }
+.dct__tab:hover { border-color: var(--t40); color: var(--t80); }
+.dct__tab.is-on { background: var(--t100); border-color: var(--t100); color: rgba(0,0,0,.62); }
+.dct__tab.is-on b { color: #000; }
+.dct__tab:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+.dct__pane { margin-top: 16px; }
+.dct__pane[hidden] { display: none; }
+.case-content--ff .csec .dct__say { max-width: 720px; color: var(--t80); }
+.dct__pane > .dcp { margin-top: 8px; }
+.case-content--ff .csec > .dct + p { margin-top: 20px; }
+@media (max-width: 600px) {   
+  .dct__tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .dct__tab { flex-direction: column; align-items: flex-start; gap: 0; padding: 8px 10px; border-radius: 12px; font-size: 12px; text-align: left; }
+  .dct__tab b { font-size: var(--fs-small); }
+}

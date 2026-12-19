@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+  <rect width="1200" height="800" fill="#0c0c0c"/>
+  <defs>
+    <marker id="ah" markerWidth="10" markerHeight="10" refX="5" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#A99DF7"/>
+    </marker>
+    <marker id="ah2" markerWidth="10" markerHeight="10" refX="5" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#37D7A6"/>
+    </marker>
+  </defs>
+  <path d="M 600 300 A 150 150 0 0 1 600 500" fill="none" stroke="#37D7A6" stroke-width="3" marker-end="url(#ah2)"/>
+  <path d="M 600 500 A 150 150 0 0 1 600 300" fill="none" stroke="#A99DF7" stroke-width="3" marker-end="url(#ah)"/>
+  <circle cx="600" cy="300" r="9" fill="#37D7A6"/>
+  <circle cx="600" cy="500" r="9" fill="#A99DF7"/>
+  <text x="600" y="395" text-anchor="middle" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="92" font-weight="600" letter-spacing="-2">Brandloop</text>
+  <text x="600" y="445" text-anchor="middle" fill="rgba(255,255,255,0.45)" font-family="Inter, Arial, sans-serif" font-size="26" letter-spacing="1">Create solo, compound as brand.</text>
+  <text x="455" y="306" text-anchor="end" fill="#37D7A6" font-family="Inter, Arial, sans-serif" font-size="22">C</text>
+  <text x="745" y="506" text-anchor="start" fill="#A99DF7" font-family="Inter, Arial, sans-serif" font-size="22">B</text>
+  <text x="600" y="640" text-anchor="middle" fill="rgba(255,255,255,0.3)" font-family="Inter, Arial, sans-serif" font-size="22" letter-spacing="3">B2B &#8596; B2C · AIGC FLYWHEEL</text>
+</svg>
