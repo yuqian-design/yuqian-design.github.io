@@ -75,9 +75,9 @@
     }, { rootMargin: '-20% 0px -70% 0px' });
     Object.keys(map).forEach(function (id) { var s = document.getElementById(id); if (s) io.observe(s); });
   }
-  var skin2 = document.querySelector('.theme-skin2');
+  var verso = document.querySelector('.theme-verso');
   var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (skin2 && !calm && 'IntersectionObserver' in window) {
+  if (verso && !calm && 'IntersectionObserver' in window) {
     var ro = new IntersectionObserver(function (es) {
       var k = 0;
       es.forEach(function (e) {
@@ -91,7 +91,7 @@
       el.classList.add('rv'); if (d === 'left') el.classList.add('rv--l'); if (d === 'right') el.classList.add('rv--r');
       ro.observe(el);
     };
-    skin2.querySelectorAll('.csec').forEach(function (sec) {
+    verso.querySelectorAll('.csec').forEach(function (sec) {
       var units = sec.classList.contains('csec--first') ? sec.querySelectorAll('.overview > *') : sec.children;
       Array.prototype.forEach.call(units, function (el) {
         if (el.classList.contains('phones')) Array.prototype.forEach.call(el.children, reveal);

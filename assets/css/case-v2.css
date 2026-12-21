@@ -409,11 +409,33 @@ html.v2-full .nav{ visibility:hidden; }
 @media (min-width:768px){
   .v2 .gcount{ position:sticky; right:0; align-self:stretch; display:flex; flex-wrap:wrap; align-content:center; align-items:baseline; column-gap:.28em; background:linear-gradient(90deg, rgba(236,231,224,0), var(--g-plate) 8px); }
 }
-.v2 .gplate__hint{ z-index:2; }
+.v2 .gplate__hint{ z-index:2; }   
+.v2 .gal--phone .gcam{ width:402px; }
+.v2 .gal--phone .gcam img{ border-radius:40px; box-shadow:0 0 0 1px var(--g-rule); }
+.v2 .gal--phone .gstage{ background:var(--g-plate); }
+.v2 .gal--phone .gth{ width:80px; }
+.v2 .gal--phone .gth__i{ aspect-ratio:402 / 440; }
+.v2 .gal--phone .crop img{ width:calc(402 / var(--cw) * 100%); }
+.v2 .gal--phone .crop, .v2 .gal--phone .crop::after{ border-radius:9.95% / 4.58%; }   
+.v2 .gal--phone .st__fig:has(> .pslot:not(.is-docked)) .crop{ width:clamp(220px, calc((100vh - 80px) * 0.46), 402px); }
+.v2 .gal--phone .idx__it{ width:80px; }
+.v2 .gal--phone .idx__it img{ aspect-ratio:402 / 440; }
+.v2 .gal--phone .ixdock__slot .pslot__screen{ aspect-ratio:1512 / 982; }
+@media (max-width:767px){
+  .v2[data-app="verso"] .pslot--cover > .pslot__screen{ aspect-ratio:402 / 600; }
+}
+@media (orientation:portrait){
+  .v2[data-app="verso"] .pslot--full > .pslot__screen{ width:min(100vw, calc((100vh - 144px) * 0.4836)); aspect-ratio:442 / 914; margin:0 auto; }
+  @supports (height:100dvh){ .v2[data-app="verso"] .pslot--full > .pslot__screen{ width:min(100vw, calc((100dvh - 144px) * 0.4836)); } }
+}
 .v2 .gplate__row{ scroll-padding-right:64px; }
 .v2 .v2skip{ position:fixed; left:16px; top:calc(var(--v2-navh, 60px) + 12px); z-index:200; padding:8px 14px; border-radius:6px; background:#F6F3EF; color:#171717; font:500 14px/20px var(--sans); text-decoration:none; box-shadow:0 2px 12px rgba(0,0,0,.3); transform:translateY(-400%); }
 .v2 .v2skip:focus{ transform:none; outline:2px solid #D4A92C; outline-offset:2px; }
-.v2 .gth__t{ text-wrap:balance; }   
+.v2 .gth__t{ text-wrap:balance; }
+.v2[data-app="verso"] .gcam img[src*="/kp/V"]{ border-radius:0; box-shadow:none; }
+.v2[data-app="verso"] .crop:has(> img[src*="/kp/V"]){ border-radius:0; }
+.v2[data-app="verso"] .crop:has(> img[src*="/kp/V"])::after{ border-color:transparent; }
+.v2[data-app="verso"] .st__fig:has(.crop > img[src*="/kp/V"]){ border-radius:0; box-shadow:none; }   
 .v2 .pvlink{ color:inherit; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:4px; text-decoration-color:var(--g-ink2); }
 .v2 .pvlink:hover{ text-decoration-color:currentColor; }
 .hd__what{ margin-bottom:8px; }

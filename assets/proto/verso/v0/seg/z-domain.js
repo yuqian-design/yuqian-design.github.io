@@ -1,0 +1,56 @@
+(function () {
+  var MAP = {
+  "img/40000277-65471.webp": "img/R3D_40000277-65471.webp",
+  "img/40000277-65970.jpg": "img/R3D_40000277-65970.webp",
+  "img/40000277-66006.jpg": "img/R3D_40000277-66006.webp",
+  "img/40000277-66027.jpg": "img/R3D_40000277-66027.webp",
+  "img/40000277-66045.jpg": "img/R3D_40000277-66045.webp",
+  "img/40000277-66064.jpg": "img/R3D_40000277-66064.webp",
+  "img/40000277-66083.jpg": "img/R3D_40000277-66083.webp",
+  "img/40000277-66102.jpg": "img/R3D_40000277-66102.webp",
+  "img/40000277-66122.jpg": "img/R3D_40000277-66122.webp",
+  "img/40000277-66145.jpg": "img/R3D_40000277-66145.webp",
+  "img/40000277-66172.webp": "img/R3D_40000277-66172.webp",
+  "img/40000277-66259.jpg": "img/R3D_40000277-66259.webp",
+  "img/40000277-66286.jpg": "img/R3D_40000277-66286.webp",
+  "img/40000277-66313.jpg": "img/R3D_40000277-66313.webp",
+  "img/40000277-66342.jpg": "img/R3D_40000277-66342.webp",
+  "img/40000277-66370.jpg": "img/R3D_40000277-66370.webp",
+  "img/40000277-66822.webp": "img/R3D_40000277-66822.webp",
+  "img/40000277-66826.webp": "img/R3D_40000277-66826.webp",
+  "img/40000277-66830.webp": "img/R3D_40000277-66830.webp",
+  "img/40000277-66838.webp": "img/R3D_40000277-66838.webp",
+  "img/40000277-66862.webp": "img/R3D_40000277-66862.webp",
+  "img/40000277-67058.webp": "img/R3D_40000277-67058.webp",
+  "img/40000277-67078.webp": "img/R3D_40000277-67078.webp",
+  "img/40000277-67127.webp": "img/R3D_40000277-67127.webp",
+  "img/40000277-67252.webp": "img/R3D_40000277-67252.webp",
+  "img/40000277-67281.jpg": "img/R3D_40000277-67281.webp",
+  "img/40000277-67300.jpg": "img/R3D_40000277-67300.webp",
+  "img/40000277-67352.webp": "img/R3D_40000277-67352.webp",
+  "img/40000287-69500.jpg": "img/R3D_40000287-69500.webp",
+  "img/40000287-69599.jpg": "img/R3D_40000287-69599.webp",
+  "img/40000299-74362.jpg": "img/R3D_40000299-74362.webp",
+  "img/40000299-74400.jpg": "img/R3D_40000299-74400.webp",
+  "img/40000334-73025.webp": "img/R3D_40000334-73025.webp",
+  "img/40000772-161302.jpg": "img/R3D_40000772-161302.webp",
+  "img/40000772-161413.jpg": "img/R3D_40000772-161413.webp",
+  "img/40000772-161514.jpg": "img/R3D_40000772-161514.webp",
+  "img/40000772-168381.jpg": "img/R3D_40000772-168381.webp",
+  "img/40000772-168468.jpg": "img/R3D_40000772-168468.webp",
+  "img/40000772-192413.webp": "img/R3D_40000772-192413.webp",
+  "img/40000772-278587.jpg": "img/R3D_40000772-278587.webp",
+  "img/40000775-319726.jpg": "img/R3D_40000775-319726.webp",
+  "img/40000793-541647.jpg": "img/R3D_40000793-541647.webp",
+  "img/40000793-542046.jpg": "img/R3D_40000793-542046.webp",
+  "img/40000817-422239.webp": "img/R3D_40000817-422239.webp",
+  "img/40000817-422499.webp": "img/R3D_40000817-422499.webp",
+  "img/R2V_03_滚动内容.webp": "img/R3D_R2V_03_滚动内容.webp",
+  "img/VB_L1_网页还没画出来.webp": "img/R3D_VB_L1_网页还没画出来.webp"
+};
+  function sw(o) { if (o && o.img && MAP[o.img]) o.img = MAP[o.img]; }
+  (window.FLOW_SEGMENTS || []).forEach(function (seg) {
+    (seg.screens || []).forEach(function (s) { sw(s); (s.regions || []).forEach(sw); (s.layers || []).forEach(sw); });
+  });
+  window.VERSO_DOMAIN = {"domain": "yuqian-design.github.io", "url": "https://yuqian-design.github.io/work/verso"};
+})();
