@@ -13,8 +13,9 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230c0c0c'/%3E%3Ctext x='32' y='42' font-size='30' text-anchor='middle' fill='%23fff' font-family='Inter,system-ui'%3E雨%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="./assets/css/tokens.css?v=a904e3cc">
 <link rel="stylesheet" href="./assets/css/site.css?v=92253d3a">
-<link rel="stylesheet" href="./assets/css/chrome.css?v=dc9e7d8d">
+<link rel="stylesheet" href="./assets/css/chrome.css?v=0981684d">
 <link rel="stylesheet" href="./assets/css/cue.css?v=1a1c86f0">
+<link rel="stylesheet" href="./assets/css/lb.css?v=c28ac257">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -152,6 +153,37 @@
       <li class="aiw__s"><div class="aiw__cell aiw__cell--me" data-l="我" aria-hidden="true"><i class="aiw__off"></i></div><div class="aiw__cell aiw__cell--ai" data-l="AI" aria-hidden="true"><img src="./assets/img/site/aiwf/ic-claude.webp" width="30" height="30" alt=""></div><p class="aiw__no">04<span class="sr-only">（AI）</span></p><p class="aiw__c">UI验收：检查视觉还原度，并交付验收清单给开发。</p><p class="aiw__then" aria-hidden="true">↓</p><p class="aiw__c">将UI页面转化为可持续维护的Design System。</p></li>
     </ol>
   </div>
+    <style>/* === 1221 补充条开始 · 首页 === */
+.x21h{margin-top:56px;max-width:760px;border-top:1px solid var(--b10);border-bottom:1px solid var(--b10)}
+.x21h>summary{list-style:none;display:block;padding:18px 0;cursor:pointer}
+.x21h>summary::-webkit-details-marker{display:none}
+.x21h__row{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:40px;row-gap:2px;align-items:start}
+.x21h__t{grid-column:1;grid-row:1;font-size:17px;line-height:28px;font-weight:500;color:var(--t90)}
+.x21h__s{grid-column:1;grid-row:2;font-size:14px;line-height:24px;color:var(--t50);text-wrap:balance;transition:color 160ms}
+.x21h__c{display:inline-block}
+.x21h__x{grid-column:2;grid-row:1/span 2;display:inline-flex;align-items:center;gap:8px;height:28px;font-size:12px;letter-spacing:.14em;color:var(--t40);white-space:nowrap;transition:color 160ms}
+.x21h__x::before{content:"展开全文"}
+.x21h__x::after{content:"+";font-size:18px;line-height:1;letter-spacing:0;transition:transform 160ms}
+.x21h[open] .x21h__x::before{content:"收起"}
+.x21h[open] .x21h__x::after{transform:rotate(45deg)}
+.x21h>summary:hover .x21h__s{color:var(--t70)}
+.x21h>summary:hover .x21h__x{color:var(--t90)}
+.x21h>summary:focus-visible{outline:2px solid var(--teal);outline-offset:4px}
+.x21h__body{padding:0 0 28px}
+.x21h__body p{font-size:15px;line-height:1.9;color:var(--t70);text-wrap:pretty}
+.x21h__body p+p{margin-top:10px}
+.x21h__dl{display:grid;grid-template-columns:5em minmax(0,1fr);gap:10px 24px;margin:0}
+.x21h__dl dt,.x21h__dl dd{margin:0;font-size:15px;line-height:1.9;text-wrap:pretty}
+.x21h__dl dt{font-weight:500;color:var(--t90)}
+.x21h__dl dd{color:var(--t70)}
+@media (min-width:900px){.x21h{margin-left:76px}}
+@media (max-width:767px){.x21h__row{column-gap:16px}.x21h__s{text-wrap:wrap}.x21h__x::before,.x21h[open] .x21h__x::before{content:none}.x21h__dl{grid-template-columns:minmax(0,1fr);gap:0}.x21h__dl dd+dt{margin-top:12px}}
+@media (prefers-reduced-motion:reduce){.x21h__s,.x21h__x,.x21h__x::after{transition:none}}
+/* === 结束 === */</style>
+  <details class="x21h" id="x-wf-case" data-x1221>
+    <summary><span class="x21h__row"><span class="x21h__t" role="heading" aria-level="3">例子：帮你理上线后的两端验收</span><span class="x21h__s"><span class="x21h__c">AI 逐组比对，</span><span class="x21h__c">我逐条过，</span><span class="x21h__c">开发逐条修</span></span><span class="x21h__x" aria-hidden="true"></span></span></summary>
+    <div class="x21h__body"><dl class="x21h__dl"><dt>手里三样</dt><dd>PRD · 设计稿 · 上线后的 Web 和 Mac</dd><dt>AI 做</dt><dd>设计稿和现网逐组比对，列出两类：长得不一样的，用起来不对的</dd><dt>我做</dt><dd>逐条过。哪条算问题、找谁改，我定。能对上 PRD 原句的 5 条单独标出来</dd><dt>交出去</dt><dd>Web 27 + 15，Mac 32 + 15（UI 差异 + 体验疑点）。每条写成「位置 + 错的属性 + 设计稿参数」</dd><dt>收口</dt><dd>疑点进任务文档，开发逐条修完，这个需求才算做完</dd></dl></div>
+  </details>
   <p class="aiwf__note">我最初专注于撰写Prompt，现在则采用“可复用上下文资产 + 可打分验收 + 可追溯决策”的逻辑。这样，即使模型和工具更新，我只需调整 <code>model_routing.yml</code> 和 <code>tool_manifest.md</code>，核心资产如<code>brief</code>、<code>metrics</code>、<code>decision_log</code>和<code>DoD</code>只需改动10%。唯一的重大变化会是当Agent能 从“需要我喂上下文”进化到“自主维护项目状态”时，那时我的产品验收标准、功能证据要求、决策日志将更具价值。</p>
 </div></section>
 
@@ -229,7 +261,31 @@
   <div class="timeline-item"><span class="when">Jun, 2025 · 硅谷</span><span class="what">我受 Alex 博士邀请加入 DeepChatBI Inc. 担任 UI/UX 设计师，参与 AI 驱动分析平台的 0–1 开发与早期产品策略。团队成员来自亚马逊、字节跳动等头部科技公司，以及多伦多大学、印第安纳大学、纽约大学等顶尖院校。</span></div>
   <div class="timeline-item"><span class="when">Oct, 2025 · 芬兰 · 坦佩雷大学</span><span class="what"><a class="link-u" href="https://luoshan-home.vercel.app/detail.html?ProjectId=14" target="_blank" rel="noopener">在坦佩雷大学 Gameful Future Lab 协助 Shan Luo 完成 [Asking Water with Stones] 项目工作坊。</a></span></div>
   <div class="timeline-item"><span class="when">Oct, 2025 · 荷兰 · 埃因霍温</span><span class="what">担任 2025 荷兰设计周展览的设计与制作助理。</span></div>
-  <div class="friends"><img src="./assets/img/site/friends/f01.webp" alt="" loading="lazy" decoding="async"><img src="./assets/img/site/friends/f02.webp" alt="" loading="lazy" decoding="async"><img src="./assets/img/site/friends/f03.webp" alt="" loading="lazy" decoding="async"><img src="./assets/img/site/friends/f04.webp" alt="" loading="lazy" decoding="async"><img src="./assets/img/site/friends/f05.webp" alt="" loading="lazy" decoding="async"><img src="./assets/img/site/friends/f06.webp" alt="" loading="lazy" decoding="async"><img src="./assets/img/site/friends/f07.webp" alt="" loading="lazy" decoding="async"><img src="./assets/img/site/friends/f08.webp" alt="" loading="lazy" decoding="async"><img src="./assets/img/site/friends/f09.webp" alt="" loading="lazy" decoding="async"><img src="./assets/img/site/friends/f10.webp" alt="" loading="lazy" decoding="async"></div>
+  <div class="friends" data-lb-group>
+    <a href="./assets/img/site/friends/f01.webp" data-lb data-cue="点开看大图"><img src="./assets/img/site/friends/f01.webp" alt="「Water's Echo」装置的说明海报（Asking Water with Stones 工作坊）" loading="lazy" decoding="async"></a>
+    <a href="./assets/img/site/friends/f02.webp" data-lb data-cue="点开看大图"><img src="./assets/img/site/friends/f02.webp" alt="Re-Craft 展墙前的参观者" loading="lazy" decoding="async"></a>
+    <a href="./assets/img/site/friends/f03.webp" data-lb data-cue="点开看大图"><img src="./assets/img/site/friends/f03.webp" alt="HBK Essen 2025 毕业展海报" loading="lazy" decoding="async"></a>
+    <a href="./assets/img/site/friends/f04.webp" data-lb data-cue="点开看大图"><img src="./assets/img/site/friends/f04.webp" alt="布展中查看一件展品" loading="lazy" decoding="async"></a>
+    <a href="./assets/img/site/friends/f05.webp" data-lb data-cue="点开看大图"><img src="./assets/img/site/friends/f05.webp" alt="参观者在 Re-Craft 展墙前拍照" loading="lazy" decoding="async"></a>
+    <a href="./assets/img/site/friends/f06.webp" data-lb data-cue="点开看大图"><img src="./assets/img/site/friends/f06.webp" alt="第 25 届荷兰设计周的导览地图" loading="lazy" decoding="async"></a>
+    <a href="./assets/img/site/friends/f07.webp" data-lb data-cue="点开看大图"><img src="./assets/img/site/friends/f07.webp" alt="HBK Essen 的艺术家对谈" loading="lazy" decoding="async"></a>
+    <a href="./assets/img/site/friends/f08.webp" data-lb data-cue="点开看大图"><img src="./assets/img/site/friends/f08.webp" alt="HBK Essen 的展位" loading="lazy" decoding="async"></a>
+    <a href="./assets/img/site/friends/f09.webp" data-lb data-cue="点开看大图"><img src="./assets/img/site/friends/f09.webp" alt="观众在展厅里试玩屏幕上的作品" loading="lazy" decoding="async"></a>
+    <a href="./assets/img/site/friends/f10.webp" data-lb data-cue="点开看大图"><img src="./assets/img/site/friends/f10.webp" alt="埃因霍温的户外展区" loading="lazy" decoding="async"></a>
+  </div>
+  <div class="friends-ev" id="ddw-2024">
+    <div class="timeline-item"><span class="when">Oct, 2024 · 荷兰 · 埃因霍温</span><span class="what">担任 2024 荷兰设计周展览的设计与制作助理。</span></div>
+    <div class="friends" data-lb-group>
+      <a href="./assets/img/site/friends/d24-01.webp" data-lb data-cue="点开看大图"><img src="./assets/img/site/friends/d24-01-t.webp" alt="在展台前摆放展品" loading="lazy" decoding="async"></a>
+      <a href="./assets/img/site/friends/d24-02.webp" data-lb data-cue="点开看大图"><img src="./assets/img/site/friends/d24-02-t.webp" alt="参观者在看展品（三张拼图）" loading="lazy" decoding="async"></a>
+      <a href="./assets/img/site/friends/d24-03.webp" data-lb data-cue="点开看大图"><img src="./assets/img/site/friends/d24-03-t.webp" alt="DDW 官网的 Re-Craft 页：作品在 Piet Hein Eek 展出，署名栏里有我（其他名字已打码）" loading="lazy" decoding="async" style="object-position:0 50%"></a>
+      <a href="./assets/img/site/friends/d24-04.webp" data-lb data-cue="点开看大图"><img src="./assets/img/site/friends/d24-04-t.webp" alt="DDW24 官网上的 Re-Craft 项目页" loading="lazy" decoding="async" style="object-position:0 50%"></a>
+      <a href="./assets/img/site/friends/d24-05.webp" data-lb data-cue="点开看大图"><img src="./assets/img/site/friends/d24-05-t.webp" alt="展场里的灯具和织物作品（两张拼图）" loading="lazy" decoding="async"></a>
+      <a href="./assets/img/site/friends/d24-06.webp" data-lb data-cue="点开看大图"><img src="./assets/img/site/friends/d24-06-t.webp" alt="展场里的植物和陈列架（三张拼图）" loading="lazy" decoding="async"></a>
+      <a href="./assets/img/site/friends/d24-07.webp" data-lb data-cue="点开看大图"><img src="./assets/img/site/friends/d24-07-t.webp" alt="DDW24「Real Unreal」的台上讲话" loading="lazy" decoding="async"></a>
+      <a href="./assets/img/site/friends/d24-08.webp" data-lb data-cue="点开看大图"><img src="./assets/img/site/friends/d24-08-t.webp" alt="在教堂里的自拍" loading="lazy" decoding="async"></a>
+    </div>
+  </div>
 </div></section>
 
 <section class="section"><div class="container">
@@ -255,5 +311,6 @@
 <script src="./assets/js/pv.js?v=ddd39e27"></script>
 <script src="./assets/js/cue.js?v=16c4d003"></script>
 <script src="./assets/js/home.js?v=4c2ccdf9"></script>
+<script src="./assets/js/lb.js?v=dd42e3c5"></script>
 </body>
 </html>

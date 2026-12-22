@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>原型试用</title>
+<link rel="stylesheet" href="study.css?v=20261221-5">
+</head>
+<body>
+<noscript>这个页面需要打开 JavaScript 才能用。</noscript>
+<main id="app" aria-live="polite"></main>
+
+<section id="run" hidden>
+  <header class="bar">
+    <div class="bar__task">
+      <span class="bar__step" id="runStep"></span>
+      <span class="bar__goal" id="runGoal"></span>
+    </div>
+    <div class="bar__acts">
+      <button type="button" class="btn btn--ghost" id="btnBrief"></button>
+      <button type="button" class="btn btn--ghost" id="btnGloss" aria-expanded="false"></button>
+      <button type="button" class="btn btn--ghost" id="btnRestart"></button>
+      <button type="button" class="btn btn--ghost" id="btnGiveup"></button>
+      <button type="button" class="btn btn--primary" id="btnDone"></button>
+    </div>
+    <div class="bar__note" id="runNote" hidden></div>
+  </header>
+  <div class="pop" id="popBrief" hidden></div>
+  <div class="pop" id="popGloss" hidden></div>
+  <div class="stage" id="stage">
+    <div class="stage__cover" id="stageCover"></div>
+    <iframe id="proto" title="原型" allow="clipboard-read 'none'; microphone 'none'; camera 'none'"></iframe>
+  </div>
+</section>
+
+<script src="study.js?v=20261221-5"></script>
+</body>
+</html>

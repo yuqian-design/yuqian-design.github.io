@@ -1,0 +1,413 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>帮你理 · 我怎么核实痛点（证据页）</title><style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#5c5c5c;--line:#e3e3e3;--soft:#f6f6f6;--link:#1a56db}
+*{box-sizing:border-box}
+html,body{background:#fff}
+body{margin:0;color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",Helvetica,Arial,sans-serif}
+main{max-width:1080px;margin:0 auto;padding:40px 16px 80px}
+h1{font-size:30px;line-height:1.3;margin:0 0 8px}
+h2{font-size:22px;margin:56px 0 12px;padding-top:16px;border-top:1px solid var(--line)}
+h3{font-size:18px;margin:32px 0 12px}
+.sub{font-size:18px;margin:0 0 12px}
+.meta,.aside{color:var(--muted);font-size:14px}
+.claim{margin:0 0 16px;padding:12px 16px;border-left:3px solid var(--fg);background:var(--soft);border-radius:0 8px 8px 0}
+.claim span{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
+.card{border:1px solid var(--line);border-radius:8px;padding:16px;margin:0 0 16px}
+.cid{font-weight:600;font-size:14px;color:var(--muted);margin-bottom:8px}
+.shotwrap{position:relative}
+.shot{margin:0;max-width:100%;overflow-x:auto}
+.shot img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:4px}
+.shot .close{display:none}
+.shot:target{position:fixed;inset:0;z-index:10;background:#fff;overflow:auto;padding:48px 16px 16px}
+.shot:target img{width:auto!important;max-width:none;margin:0 auto}
+.shot:target .close{display:block;position:fixed;top:12px;right:16px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:2px 10px;text-decoration:none}
+.zoom{font-size:13px}
+.shotnote{margin:4px 0 0;font-size:13px;color:var(--muted)}
+.miss{border:1px dashed #bbb;border-radius:4px;padding:16px;font-size:14px;color:var(--muted);background:var(--soft)}
+.miss code{word-break:break-all}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:8px 24px;margin-top:12px}
+dt{font-size:13px;color:var(--muted)}
+dd{margin:0}
+.g{display:inline-block;min-width:24px;text-align:center;font-weight:600;border:1px solid var(--line);border-radius:4px;padding:0 6px}
+.gA{color:#0b6b3a}.gB{color:#8a5a00}.gC{color:#b42318}
+.open{margin:8px 0 0;font-size:14px}
+a{color:var(--link)}
+.back{margin:0 0 24px;font-size:15px}
+.back a{text-decoration:none}
+.back a:hover{text-decoration:underline}
+@media (max-width:760px){.info{grid-template-columns:1fr}}
+</style></head><body><main>
+<p class="back"><a href="../">← 回到帮你理</a></p>
+<header>
+  <h1>我怎么核实痛点</h1>
+  <p class="sub">每条依据过三关：<b>在不在</b>（亲自打开原文读到）· <b>新不新</b> · <b>够不够硬</b></p>
+  <p class="meta">每张卡上面是原文截图，红框圈出被引用的那一句；下面是这句话能撑什么、不能撑什么。等级：A = 同行评审论文、官方文档、规则或准则原文；B = 厂商自述、行业媒体或可靠转述；C = 个人说法、营销型或自选样本的调查。本页 33 条依据，截到 32 条。截图取于 2026-11-21。点截图下方的「看大图」可按原始大小查看。</p>
+</header>
+
+<section>
+  <h2>一　三类人，都要自己再核一遍</h2>
+  <h3>开会多的职场人（调查 C 级，两篇论文 A 级）</h3>
+  <blockquote class="claim"><span>能下的结论</span>软件比价网站 Software Finder 的一份自报调查（1,000 名全职从业者；2025 年 10 月发布，2026 年 9 月更新；抽样方式和调查时间没写）里，48% 把「不准确或丢失细微含义」、32% 把「误读语气或意图」列为 AI 会议纪要工具的缺点，排在两者之间的是隐私（46%）和数据安全（42%）；87% 说如果工具今天停用，自己的工作会变多（这一题的分母页面没写，同一调查里 40% 的人从不用这类工具）。同行评审的研究方向一致：让 GPT-3.5 给 35 场会议分段写短摘要，经人工标注，35 份里有 34 份被判为漏掉要点或要点写得不够细（Findings of EMNLP 2024）；市议会会议片段的主话题摘要里，五个模型（四个开源模型加 GPT-3.5）平均有 30.4% 至少有一句和原文对不上，其中 GPT-3.5 是 10.9%（NAACL 2024）。两篇测的都是 GPT-3.5 那一代的模型，比现在的旧。</blockquote>
+  <article class="card" id="card-01">
+  <div class="shotwrap"><figure class="shot" id="shot-01"><a class="close" href="#card-01">关闭大图 ✕</a><img src="img/01.webp" alt="原文截图，红框圈出被引用的那一句" width="900" height="381" loading="lazy" decoding="async" style="width:900px"></figure><a class="zoom" href="#shot-01">看大图</a></div>
+  <dl class="info">
+    <div><dt>支撑什么</dt><dd>48% 把「不准确或丢失细微含义」列为 AI 会议纪要工具的缺点；同一句里隐私 46%、数据安全 42% 紧随其后。</dd></div>
+    <div><dt>出处和日期</dt><dd>软件比价网站 Software Finder 的自报调查，1,000 名全职从业者；2025 年 10 月发布，2026 年 9 月更新；抽样方式和调查时间没写。</dd></div>
+    <div><dt>等级</dt><dd><span class="g gC">C</span></dd></div>
+    <div><dt>不能用它说</dt><dd>不能写成「丢细节」：这一项是「不准确或丢失细微含义」合在一起，页面没给 nuance 下定义；同一张图把「误读语气或意图」另列一项。不能只引 48% 让人以为准确性是头号问题。</dd></div>
+  </dl>
+  <p class="open"><a href="https://softwarefinder.com/resources/ai-note-taking-tools" target="_blank" rel="noopener">打开原文 ↗</a></p>
+</article><article class="card" id="card-02">
+  <div class="shotwrap"><figure class="shot" id="shot-02"><a class="close" href="#card-02">关闭大图 ✕</a><img src="img/02.webp" alt="原文截图，红框圈出被引用的那一句" width="810" height="580" loading="lazy" decoding="async" style="width:810px"></figure><a class="zoom" href="#shot-02">看大图</a></div><p class="shotnote">这张是页面里的官方信息图原件（不是网页截图），红框是后加的。</p>
+  <dl class="info">
+    <div><dt>支撑什么</dt><dd>32% 把「误读语气或意图」列为缺点。这个数字只在页面的信息图里，正文没有。</dd></div>
+    <div><dt>出处和日期</dt><dd>同一份调查页面里的信息图（官方图片原件）。</dd></div>
+    <div><dt>等级</dt><dd><span class="g gC">C</span></dd></div>
+    <div><dt>不能用它说</dt><dd>不能拿它单列「语气或意图」一类：预印本里这类只占 4.0%，这里的 32% 是 C 级。</dd></div>
+  </dl>
+  <p class="open"><a href="https://software-finder-prod.blr1.digitaloceanspaces.com/asset_2_AI_drawbacks_3aeae21b95.png" target="_blank" rel="noopener">打开原文 ↗</a></p>
+</article><article class="card" id="card-03">
+  <div class="shotwrap"><figure class="shot" id="shot-03"><a class="close" href="#card-03">关闭大图 ✕</a><img src="img/03.webp" alt="原文截图，红框圈出被引用的那一句" width="900" height="381" loading="lazy" decoding="async" style="width:900px"></figure><a class="zoom" href="#shot-03">看大图</a></div>
+  <dl class="info">
+    <div><dt>支撑什么</dt><dd>87% 说如果工具今天停用，自己的工作会变多。</dd></div>
+    <div><dt>出处和日期</dt><dd>同上，Software Finder 自报调查。</dd></div>
+    <div><dt>等级</dt><dd><span class="g gC">C</span></dd></div>
+    <div><dt>不能用它说</dt><dd>这一题的分母页面没写；同一份调查里 40% 的人从不用这类工具，不能说成「87% 的职场人离不开」。</dd></div>
+  </dl>
+  <p class="open"><a href="https://softwarefinder.com/resources/ai-note-taking-tools" target="_blank" rel="noopener">打开原文 ↗</a></p>
+</article>
+  <p class="aside">这两篇论文的截图：会议摘要人工标注那篇<a href="#card-11">在第二节</a>，会议话题摘要评测那篇<a href="#card-13">在第三节</a>。</p>
+
+  <h3>医生（A 级）</h3>
+  <blockquote class="claim"><span>能下的结论</span>加州大学戴维斯分校医疗系统 2024 年 7–8 月做过一次质量改进试点（论文 2026 年 4 月发表于 JMIR Medical Informatics）：31 位自愿参加的医生用 AI 生成了 7,545 份门诊病历草稿，并给其中 356 份自己的草稿打了分。18% 有遗漏，11.5% 有「幻觉」（写进了没发生的内容），5.3% 含不改正就可能造成严重或紧迫风险的错误。作者的结论是：草稿总体质量高，94.7% 没有重大错误，但医生仔细审阅仍然必不可少。</blockquote>
+  <article class="card" id="card-04">
+  <div class="shotwrap"><figure class="shot" id="shot-04"><a class="close" href="#card-04">关闭大图 ✕</a><img src="img/04.webp" alt="原文截图，红框圈出被引用的那一句" width="900" height="300" loading="lazy" decoding="async" style="width:900px"></figure><a class="zoom" href="#shot-04">看大图</a></div><p class="shotnote">截图来自第一次访问时的真实页面；红框是在截图上后画的。之后再访问该站出现安全验证页，没有绕过。</p>
+  <dl class="info">
+    <div><dt>支撑什么</dt><dd>356 份打过分的草稿里，遗漏最多（18%），其次是幻觉（11.5%，写进了没发生的内容）；5.3% 含被评为严重或紧迫风险的错误（严重度 4–5，在红框下面两行）。</dd></div>
+    <div><dt>出处和日期</dt><dd>加州大学戴维斯分校医疗系统的质量改进试点：数据 2024 年 7–8 月，31 位自愿参加的医生、7,545 份门诊病历草稿；论文 2026 年 4 月发表于 JMIR Medical Informatics。截图来自 Europe PMC 摘要页。</dd></div>
+    <div><dt>等级</dt><dd><span class="g gA">A</span></dd></div>
+    <div><dt>不能用它说</dt><dd>356 份不是随机抽的，是医生给自己的草稿打分；有 1 位医生一份没评，每人评分份数的中位数是 11。2024 是数据年份，不是发表年份。</dd></div>
+  </dl>
+  <p class="open"><a href="https://europepmc.org/article/MED/41996389" target="_blank" rel="noopener">打开原文 ↗</a></p>
+</article><article class="card" id="card-05">
+  <div class="shotwrap"><figure class="shot" id="shot-05"><a class="close" href="#card-05">关闭大图 ✕</a><img src="img/05.webp" alt="原文截图，红框圈出被引用的那一句" width="900" height="225" loading="lazy" decoding="async" style="width:900px"></figure><a class="zoom" href="#shot-05">看大图</a></div><p class="shotnote">截图来自第一次访问时的真实页面；红框是在截图上后画的，圈住了 94.7% 那一句和「仔细审阅仍然必不可少」那一句。</p>
+  <dl class="info">
+    <div><dt>支撑什么</dt><dd>作者结论：草稿总体质量高，94.7% 没有重大错误，但医生仔细审阅仍然必不可少。</dd></div>
+    <div><dt>出处和日期</dt><dd>同上，论文摘要的 Conclusions。</dd></div>
+    <div><dt>等级</dt><dd><span class="g gA">A</span></dd></div>
+    <div><dt>不能用它说</dt><dd>不能写「每份草稿都必须由医生核对」：「每份」原文没有。不能只引后半句、丢掉「94.7% 没有重大错误」，那是选择性引用。</dd></div>
+  </dl>
+  <p class="open"><a href="https://europepmc.org/article/MED/41996389" target="_blank" rel="noopener">打开原文 ↗</a></p>
+</article>
+
+  <h3>律师（规范 A 级，手写调查 C 级）</h3>
+  <blockquote class="claim"><span>能下的结论</span>纽约市律师协会职业道德委员会 2025 年 12 月的正式意见 2025-6（指导性意见，讨论律师与客户的音视频通话）写明：律师可以选择不用 AI 录音；要用，应先征得客户同意，考虑在具体情形下这样做是否明智（包括保密和特权），并在转写或摘要可能被保存、日后被依赖时核对其准确性，不应未经独立核实就依赖 AI 的成品。2026 年 8 月同一委员会的意见 2026-2 把范围扩到与非客户的通话，并建议默认不录音，除非有正当理由。</blockquote>
+  <article class="card" id="card-06">
+  <div class="shotwrap"><figure class="shot" id="shot-06"><a class="close" href="#card-06">关闭大图 ✕</a><img src="img/06.webp" alt="原文截图，红框圈出被引用的那一句" width="900" height="349" loading="lazy" decoding="async" style="width:900px"></figure><a class="zoom" href="#shot-06">看大图</a></div><p class="shotnote">同一段开头写有委员会主席姓名的那一行已裁掉。</p>
+  <dl class="info">
+    <div><dt>支撑什么</dt><dd>律师可以选择不用 AI 录音；要用，就带来职业道德上的义务。</dd></div>
+    <div><dt>出处和日期</dt><dd>纽约市律师协会职业道德委员会正式意见 2025-6，2025 年 12 月；指导性意见，讨论律师与客户的音视频通话。</dd></div>
+    <div><dt>等级</dt><dd><span class="g gA">A</span></dd></div>
+    <div><dt>不能用它说</dt><dd>意见用的是 should（应当），不能写成「得先」「必须」。要用时的三项是：先征得客户同意、考虑在具体情形下是否明智（包括保密和特权）、在可能被保存和依赖时核对准确性。这三项在红框后面紧接着的那一句里。</dd></div>
+  </dl>
+  <p class="open"><a href="https://www.nycbar.org/reports/formal-opinion-2025-6-ethical-issues-affecting-use-of-ai-to-record-transcribe-and-summarize-conversations-with-clients/" target="_blank" rel="noopener">打开原文 ↗</a></p>
+</article><article class="card" id="card-07">
+  <div class="shotwrap"><figure class="shot" id="shot-07"><a class="close" href="#card-07">关闭大图 ✕</a><img src="img/07.webp" alt="原文截图，红框圈出被引用的那一句" width="900" height="658" loading="lazy" decoding="async" style="width:900px"></figure><a class="zoom" href="#shot-07">看大图</a></div>
+  <dl class="info">
+    <div><dt>支撑什么</dt><dd>不应未经独立核实就依赖 AI 的成品。</dd></div>
+    <div><dt>出处和日期</dt><dd>同上，意见 2025-6 正文「称职义务」一节。</dd></div>
+    <div><dt>等级</dt><dd><span class="g gA">A</span></dd></div>
+    <div><dt>不能用它说</dt><dd>这一句本身没有前提；意见开头的摘要段把核对写成「转写或摘要可能被保存、日后被依赖时」。两处都不是「逐字核对所有结果」。</dd></div>
+  </dl>
+  <p class="open"><a href="https://www.nycbar.org/reports/formal-opinion-2025-6-ethical-issues-affecting-use-of-ai-to-record-transcribe-and-summarize-conversations-with-clients/" target="_blank" rel="noopener">打开原文 ↗</a></p>
+</article><article class="card" id="card-08">
+  <div class="shotwrap"><figure class="shot" id="shot-08"><a class="close" href="#card-08">关闭大图 ✕</a><img src="img/08.webp" alt="原文截图，红框圈出被引用的那一句" width="900" height="379" loading="lazy" decoding="async" style="width:900px"></figure><a class="zoom" href="#shot-08">看大图</a></div>
+  <dl class="info">
+    <div><dt>支撑什么</dt><dd>同一委员会把范围扩到与非客户的通话，并建议默认不录音，除非有正当理由。</dd></div>
+    <div><dt>出处和日期</dt><dd>纽约市律师协会职业道德委员会正式意见 2026-2，2026 年 8 月 5 日。</dd></div>
+    <div><dt>等级</dt><dd><span class="g gA">A</span></dd></div>
+    <div><dt>不能用它说</dt><dd>这是建议（默认做法），不是禁止。它只说明「有不能录音的场合」，不能说明这种场合有多普遍。</dd></div>
+  </dl>
+  <p class="open"><a href="https://www.nycbar.org/reports/formal-opinion-2026-2-ethical-use-of-ai-for-recording-transcribing-and-summarizing-non-client-conversations/" target="_blank" rel="noopener">打开原文 ↗</a></p>
+</article>
+  <blockquote class="claim"><span>能下的结论</span>旁证：法律实务网站 Attorney at Work 2024 年春做的一次小调查里（120 多名律师和法律从业人员，多在 1–5 人的小所；文章自己说，调查的名字可能让爱用纸笔的人更愿意来答），84% 说自己「一直在」或「每天多次」手写笔记；问到最可能在什么时候写，47% 答一般情况，31% 答客户会面。</blockquote>
+  <article class="card" id="card-09">
+  <div class="shotwrap"><figure class="shot" id="shot-09"><a class="close" href="#card-09">关闭大图 ✕</a><img src="img/09.webp" alt="原文截图，红框圈出被引用的那一句" width="770" height="396" loading="lazy" decoding="async" style="width:770px"></figure><a class="zoom" href="#shot-09">看大图</a></div><p class="shotnote">右侧的页面广告栏已裁掉。</p>
+  <dl class="info">
+    <div><dt>支撑什么</dt><dd>84% 说自己「一直在」或「每天多次」手写笔记。</dd></div>
+    <div><dt>出处和日期</dt><dd>法律实务网站 Attorney at Work 2024 年春的读者小调查：120 多名律师和法律从业人员，多为小所，自选样本。</dd></div>
+    <div><dt>等级</dt><dd><span class="g gC">C</span></dd></div>
+    <div><dt>不能用它说</dt><dd>不能写「受访律师」：样本里有非律师的法律从业人员。自选样本，只能当旁证。</dd></div>
+  </dl>
+  <p class="open"><a href="https://www.attorneyatwork.com/analog-attorney-survey-results/" target="_blank" rel="noopener">打开原文 ↗</a></p>
+</article><article class="card" id="card-10">
+  <div class="shotwrap"><figure class="shot" id="shot-10"><a class="close" href="#card-10">关闭大图 ✕</a><img src="img/10.webp" alt="原文截图，红框圈出被引用的那一句" width="770" height="508" loading="lazy" decoding="async" style="width:770px"></figure><a class="zoom" href="#shot-10">看大图</a></div><p class="shotnote">这张是文章里的官方饼图原件（不是网页截图），放大了 2 倍，红框是后加的。</p>
+  <dl class="info">
+    <div><dt>支撑什么</dt><dd>问到最可能在什么时候写：客户会面 31%（上框；排第一的「一般情况」47% 在它上面一行）。管案件 3%、取证 2%（下框）。</dd></div>
+    <div><dt>出处和日期</dt><dd>同一篇文章自带的饼图（官方图片原件）。</dd></div>
+    <div><dt>等级</dt><dd><span class="g gC">C</span></dd></div>
+    <div><dt>不能用它说</dt><dd>「客户会面、管案件、取证是最常见的场合」站不住：正文说的「前四项」是去掉「一般情况」后的排名。只有「客户会面 31%」能用。</dd></div>
+  </dl>
+  <p class="open"><a href="https://www.attorneyatwork.com/wp-content/uploads/2024/08/Analog-Survey-NoteTaking-Situations-1300x-770x508.jpg" target="_blank" rel="noopener">打开原文 ↗</a></p>
+</article>
+</section>
+
+<section>
+  <blockquote class="claim"><span>能下的结论</span>取证之后审阅证词，厂商是这样描述的：证词管理软件厂商 Nextpoint 在产品页里列了四条。① 复杂案件的证词笔录有数千页，没法逐行读，关键证词被埋掉，计费工时耗在人工审阅上；② 光看笔录看不到证人的神态和迟疑，而这些会影响交叉询问，手动把录像对到「页:行」，要花好几个小时找上下文；③ 证词和证物、案件文档分开放，团队成员没法共享见解、协调准备，造成重复劳动、漏掉关联；④ 跨多场证词用邮件协调指定片段和异议，版本混乱；为开庭手动剪录像片段，挤占庭审准备的时间。这四条是厂商销售页上的说法，页面没有数据。</blockquote>
+<p class="aside">厂商页面的截图和规则原文<a href="#card-22">在第四节</a>。</p>
+
+<h2>二　几项研究里，遗漏都是最多的一类</h2>
+  <p>三项研究里，遗漏都是最多的一类：让 GPT-3.5 给会议写短摘要，35 份里有 34 份漏掉要点或写得不够细；医生自评的 356 份病历草稿里 18% 有遗漏，多于幻觉；一项同行评审研究让七款商用 AI 病历工具处理 8 个演员扮演的模拟问诊，遗漏占错误条数的 83.8%，高严重度的错误里六成是遗漏（这一项本页没有截图，<a href="https://europepmc.org/articles/PMC13528381" target="_blank" rel="noopener">原文 ↗</a>）。三个数口径不同，不能互相比。另一份模拟问诊的预印本里，遗漏只占 23.1%。</p>
+  <article class="card" id="card-11">
+  <div class="shotwrap"><figure class="shot" id="shot-11"><a class="close" href="#card-11">关闭大图 ✕</a><img src="img/11.webp" alt="原文截图，红框圈出被引用的那一句" width="900" height="464" loading="lazy" decoding="async" style="width:900px"></figure><a class="zoom" href="#shot-11">看大图</a></div>
+  <dl class="info">
+    <div><dt>支撑什么</dt><dd>让 GPT-3.5 给 35 场会议分段写短摘要，经人工标注：35 份里 34 份被标为「缺失信息」，含完全漏掉要点和要点写得不够细（表 8 第一列）。</dd></div>
+    <div><dt>出处和日期</dt><dd>Findings of EMNLP 2024 同行评审论文，arXiv 2404.11124，附录表 8。</dd></div>
+    <div><dt>等级</dt><dd><span class="g gA">A</span></dd></div>
+    <div><dt>不能用它说</dt><dd>测的是 GPT-3.5 那一代的模型，写的是很短的摘要；不能说成「现在的 AI 摘要 97% 会漏」。</dd></div>
+  </dl>
+  <p class="open"><a href="https://arxiv.org/html/2404.11124v2" target="_blank" rel="noopener">打开原文 ↗</a></p>
+</article>
+  <article class="card" id="card-12">
+  <div class="shotwrap"><figure class="shot" id="shot-12"><a class="close" href="#card-12">关闭大图 ✕</a><img src="img/04.webp" alt="原文截图，红框圈出被引用的那一句" width="900" height="300" loading="lazy" decoding="async" style="width:900px"></figure><a class="zoom" href="#shot-12">看大图</a></div><p class="shotnote">截图来自第一次访问时的真实页面；红框是在截图上后画的。之后再访问该站出现安全验证页，没有绕过。</p>
+  <dl class="info">
+    <div><dt>支撑什么</dt><dd>医生试点里遗漏排第一：356 份打过分的草稿里，遗漏 18%，多于幻觉 11.5%。</dd></div>
+    <div><dt>出处和日期</dt><dd>加州大学戴维斯分校医疗系统的质量改进试点：数据 2024 年 7–8 月，31 位自愿参加的医生、7,545 份门诊病历草稿；论文 2026 年 4 月发表于 JMIR Medical Informatics。截图来自 Europe PMC 摘要页。</dd></div>
+    <div><dt>等级</dt><dd><span class="g gA">A</span></dd></div>
+    <div><dt>不能用它说</dt><dd>356 份不是随机抽的，是医生给自己的草稿打分；有 1 位医生一份没评，每人评分份数的中位数是 11。2024 是数据年份，不是发表年份。</dd></div>
+  </dl>
+  <p class="open"><a href="https://europepmc.org/article/MED/41996389" target="_blank" rel="noopener">打开原文 ↗</a></p>
+</article>
+  <p class="sub"><strong>论点</strong>　AI 整理的纪要，只看内容对不对，主要有两种问题：写错了，和漏掉了。几项研究里，漏掉的都比写错的多。漏掉的又分两种：会上说过、纪要没写的；录音里本来就没有的，比如屏幕上、白板上、会后才拿到的文档里的内容。</p>
+<p class="sub">这个功能对着其中三处各做一件事。写错的：把后果直接的几类先挑出来，让人先看这几处。录音里没有的：让人把材料补进来，另存一版，并说明这一版补了什么。没有录音的场合：只有用户给的字和照片，让人分得清哪句来自用户的材料、哪句是 AI 补的。</p>
+<p class="sub">对律师，补进来的材料还要对回谈话里提到它的那一处。诉讼这一行已经这样做了：取证笔录上的「页:行」能跳到录像的那一刻，证物连到证词，案件大事记里每条事实连到出处。</p>
+<p class="aside">事实：几项研究里遗漏都是最多的一类；录音里没有的内容 AI 纪要拿不到，有用户向一家录音笔厂商要过用照片配合总结（857 票）；有用户抱怨重新生成会把原来的摘要盖掉。设计假设，没有证据说明有效：挑出几类能让人更容易发现错；没有录音时把来源分开标有用。推断：从取证笔录推到律师和客户谈话的笔记，取证有逐字稿，客户谈话没有。</p>
+</section>
+
+<section>
+  <h2>三　不同的人，先核哪几类</h2>
+  <p>这几套清单只能叫「错了后果直接的几类」：没有任何来源测过真实使用里哪一类最容易错，「错了代价大」也没有量化数据。</p>
+  <h3>开会多的职场人</h3>
+  <article class="card" id="card-13">
+  <div class="shotwrap"><figure class="shot" id="shot-13"><a class="close" href="#card-13">关闭大图 ✕</a><img src="img/13.webp" alt="原文截图，红框圈出被引用的那一句" width="989" height="359" loading="lazy" decoding="async" style="width:989px"></figure><a class="zoom" href="#shot-13">看大图</a></div><p class="shotnote">论文作者名单那几行已裁掉。</p>
+  <dl class="info">
+    <div><dt>支撑什么</dt><dd>这是一份针对「对话（含会议）话题摘要」的事实一致性评测。</dd></div>
+    <div><dt>出处和日期</dt><dd>TofuEval，NAACL 2024 同行评审论文，arXiv 2402.13249，摘要。</dd></div>
+    <div><dt>等级</dt><dd><span class="g gA">A</span></dd></div>
+    <div><dt>不能用它说</dt><dd>摘要只说明这是什么评测，具体数字在表 2（下一张）。</dd></div>
+  </dl>
+  <p class="open"><a href="https://arxiv.org/abs/2402.13249" target="_blank" rel="noopener">打开原文 ↗</a></p>
+</article><article class="card" id="card-14">
+  <div class="shotwrap"><figure class="shot" id="shot-14"><a class="close" href="#card-14">关闭大图 ✕</a><img src="img/14.webp" alt="原文截图，红框圈出被引用的那一句" width="900" height="573" loading="lazy" decoding="async" style="width:900px"></figure><a class="zoom" href="#shot-14">看大图</a></div>
+  <dl class="info">
+    <div><dt>支撑什么</dt><dd>市议会会议片段的主话题摘要，五个模型（四个开源模型加 GPT-3.5）平均 30.4% 至少有一句和原文对不上，其中 GPT-3.5 是 10.9%。红框是表 2 的平均行，30.4 是其中「摘要级 · Meetingbank · Main」那一格。</dd></div>
+    <div><dt>出处和日期</dt><dd>同上，表 2。</dd></div>
+    <div><dt>等级</dt><dd><span class="g gA">A</span></dd></div>
+    <div><dt>不能用它说</dt><dd>按公开标注数据数，「时态或情态错误」只占对不上的句子的约 3.6%，其中有把「还没投票」写成「已投票通过」这类例子。只能说存在、后果直接，不能说常见。</dd></div>
+  </dl>
+  <p class="open"><a href="https://arxiv.org/html/2402.13249" target="_blank" rel="noopener">打开原文 ↗</a></p>
+</article><article class="card" id="card-15">
+  <div class="shotwrap"><figure class="shot" id="shot-15"><a class="close" href="#card-15">关闭大图 ✕</a><img src="img/15.webp" alt="原文截图，红框圈出被引用的那一句" width="900" height="420" loading="lazy" decoding="async" style="width:900px"></figure><a class="zoom" href="#shot-15">看大图</a></div><p class="shotnote">这句在页面的折叠栏「Optional customizable settings」里，截图前点开了它。</p>
+  <dl class="info">
+    <div><dt>支撑什么</dt><dd>职场人清单第 2 类「决定状态」的设计先例：Google Meet 已经把决定分成四种状态。</dd></div>
+    <div><dt>出处和日期</dt><dd>Google Meet 帮助中心「Take notes for me」说明页。</dd></div>
+    <div><dt>等级</dt><dd><span class="g gB">B</span></dd></div>
+    <div><dt>不能用它说</dt><dd>这是产品功能说明，是设计先例，不是出错比例。</dd></div>
+  </dl>
+  <p class="open"><a href="https://support.google.com/meet/answer/14754931?hl=en" target="_blank" rel="noopener">打开原文 ↗</a></p>
+</article><article class="card" id="card-16">
+  <div class="shotwrap"><figure class="shot" id="shot-16"><a class="close" href="#card-16">关闭大图 ✕</a><img src="img/16.webp" alt="原文截图，红框圈出被引用的那一句" width="1046" height="294" loading="lazy" decoding="async" style="width:1046px"></figure><a class="zoom" href="#shot-16">看大图</a></div><p class="shotnote">截图上方的发帖人账号那一行已裁掉（发帖日期 2025-04-23 记在出处里）。</p>
+  <dl class="info">
+    <div><dt>支撑什么</dt><dd>一位用户自述：每次拿自己的笔记和 AI 笔记对比，AI 笔记会漏掉 0–2 件关键的事，或者抓错重点。</dd></div>
+    <div><dt>出处和日期</dt><dd>Hacker News 论坛的一条个人评论，2025 年 4 月。</dd></div>
+    <div><dt>等级</dt><dd><span class="g gC">C</span></dd></div>
+    <div><dt>不能用它说</dt><dd>个人说法，只能当旁证，不能当比例。</dd></div>
+  </dl>
+  <p class="open"><a href="https://news.ycombinator.com/item?id=43775373" target="_blank" rel="noopener">打开原文 ↗</a></p>
+</article>
+  <h3>医生</h3>
+  <article class="card" id="card-17">
+  <div class="miss"><b>没截到。</b>原因：该站返回的是空白的拦截页（HTTP 202，页面没有正文，像是反爬验证），按规矩没有绕过。<br>定位短语：<code>hypothetical</code></div>
+  <dl class="info">
+    <div><dt>支撑什么</dt><dd>医生清单第 2 类「没发生的事被写成发生了」：指引点名「把病人的假设性说法当成确诊」。</dd></div>
+    <div><dt>出处和日期</dt><dd>英格兰国民医疗服务体系（NHS England）关于 AI 环境听写产品的使用指引。</dd></div>
+    <div><dt>等级</dt><dd><span class="g gA">A</span></dd></div>
+    <div><dt>不能用它说</dt><dd>指引点名不等于计数。按内容类别计数的数据全部来自演员或模拟问诊。</dd></div>
+  </dl>
+  <p class="open"><a href="https://www.england.nhs.uk/long-read/guidance-on-the-use-of-ai-enabled-ambient-scribing-products-in-health-and-care-settings/" target="_blank" rel="noopener">打开原文 ↗</a></p>
+</article><article class="card" id="card-18">
+  <div class="shotwrap"><figure class="shot" id="shot-18"><a class="close" href="#card-18">关闭大图 ✕</a><img src="img/18.webp" alt="原文截图，红框圈出被引用的那一句" width="1011" height="374" loading="lazy" decoding="async" style="width:1011px"></figure><a class="zoom" href="#shot-18">看大图</a></div><p class="shotnote">这句在页面的折叠栏「What are potential problems… → Clinical issues」里，截图前点开了这两个折叠栏。</p>
+  <dl class="info">
+    <div><dt>支撑什么</dt><dd>医生清单第 1 类「用药和过敏」：澳大利亚全科医师学会点名 AI 会因为口音或俚语，把症状、药物、疾病的名称听错。</dd></div>
+    <div><dt>出处和日期</dt><dd>澳大利亚皇家全科医师学会（RACGP）AI 听写工具说明页。</dd></div>
+    <div><dt>等级</dt><dd><span class="g gA">A</span></dd></div>
+    <div><dt>不能用它说</dt><dd>这一类证据最多但都不硬；说明页点名不是出错比例。</dd></div>
+  </dl>
+  <p class="open"><a href="https://www.racgp.org.au/running-a-practice/technology/business-technology/artificial-intelligence-ai-scribes-fact-sheet" target="_blank" rel="noopener">打开原文 ↗</a></p>
+</article>
+  <h3>学生</h3>
+  <article class="card" id="card-19">
+  <div class="shotwrap"><figure class="shot" id="shot-19"><a class="close" href="#card-19">关闭大图 ✕</a><img src="img/19.webp" alt="原文截图，红框圈出被引用的那一句" width="989" height="399" loading="lazy" decoding="async" style="width:989px"></figure><a class="zoom" href="#shot-19">看大图</a></div><p class="shotnote">论文作者名单那一行已裁掉。</p>
+  <dl class="info">
+    <div><dt>支撑什么</dt><dd>学生清单第 1 类「公式和符号」：念公式时，语音识别常常给出冗长、易错的文字描述。</dd></div>
+    <div><dt>出处和日期</dt><dd>AAAI 2025 论文，arXiv 2412.15655v2，摘要。</dd></div>
+    <div><dt>等级</dt><dd><span class="g gA">A</span></dd></div>
+    <div><dt>不能用它说</dt><dd>摘要里没有错误率数字，数字在表 2（下一张）。</dd></div>
+  </dl>
+  <p class="open"><a href="https://arxiv.org/abs/2412.15655v2" target="_blank" rel="noopener">打开原文 ↗</a></p>
+</article><article class="card" id="card-20">
+  <div class="shotwrap"><figure class="shot" id="shot-20"><a class="close" href="#card-20">关闭大图 ✕</a><img src="img/20.webp" alt="原文截图，红框圈出被引用的那一句" width="900" height="531" loading="lazy" decoding="async" style="width:900px"></figure><a class="zoom" href="#shot-20">看大图</a></div>
+  <dl class="info">
+    <div><dt>支撑什么</dt><dd>数学讲座里念公式的片段，4 个 Whisper 模型的词错误率 29.5%–34.7%（另一个模型 35.2%）；同一批模型在公开测评榜上是 6.5%–10.3%。</dd></div>
+    <div><dt>出处和日期</dt><dd>同上，表 2（HTML 版）。</dd></div>
+    <div><dt>等级</dt><dd><span class="g gA">A</span></dd></div>
+    <div><dt>不能用它说</dt><dd>只测了数学，样本是几秒钟的念公式片段。两组数字不是同一批数据，不能当同条件对比；作者自己说这个错误率偏高（比如「1」转成「one」也算错）。</dd></div>
+  </dl>
+  <p class="open"><a href="https://arxiv.org/html/2412.15655v2" target="_blank" rel="noopener">打开原文 ↗</a></p>
+</article><article class="card" id="card-21">
+  <div class="shotwrap"><figure class="shot" id="shot-21"><a class="close" href="#card-21">关闭大图 ✕</a><img src="img/21.webp" alt="原文截图，红框圈出被引用的那一句" width="900" height="361" loading="lazy" decoding="async" style="width:900px"></figure><a class="zoom" href="#shot-21">看大图</a></div>
+  <dl class="info">
+    <div><dt>支撑什么</dt><dd>学生清单第 2 类：一门 MIT 本科公开课 17 小时录音，人名、机构、地名这类专有名词的转写错误率 32.3%，其余词 7.0%。</dd></div>
+    <div><dt>出处和日期</dt><dd>教育数据挖掘会议（EDM）2026 短论文，arXiv 2506.10779，表 2（表中写作 Whisper-la 的一行，「改写前」两列）。</dd></div>
+    <div><dt>等级</dt><dd><span class="g gA">A</span></dd></div>
+    <div><dt>不能用它说</dt><dd>只有一门课、约 1,200 个专有名词，专有名词是自动工具标的。专业术语和缩写没有单独测。这条出处是后来补的，只核对过一遍。</dd></div>
+  </dl>
+  <p class="open"><a href="https://arxiv.org/html/2506.10779" target="_blank" rel="noopener">打开原文 ↗</a></p>
+</article>
+</section>
+
+<section>
+  <h2>四　取证四条：厂商怎么说，规则原文怎么写</h2>
+  <p>按三关，这四条的痛点说法过不了「够不够硬」：痛点的说法只有厂商在说，唯一有样本的独立数字方向相反。有独立出处的是流程和成熟做法，只能当先例。所以这四条只当参考：是厂商的说法，没有数据。</p>
+  <article class="card" id="card-22">
+  <div class="shotwrap"><figure class="shot" id="shot-22"><a class="close" href="#card-22">关闭大图 ✕</a><img src="img/22.webp" alt="原文截图，红框圈出被引用的那一句" width="630" height="759" loading="lazy" decoding="async" style="width:630px"></figure><a class="zoom" href="#shot-22">看大图</a></div>
+  <dl class="info">
+    <div><dt>支撑什么</dt><dd>厂商把取证（笔录）管理的痛点写成四条：笔录太多、录像和笔录要手动对齐、证词和证物分开、指定和异议靠邮件。</dd></div>
+    <div><dt>出处和日期</dt><dd>Nextpoint 产品落地页，带「Request a demo」表单；厂商销售页的文案，没有数据、调查或内容日期。</dd></div>
+    <div><dt>等级</dt><dd><span class="g gB">B</span></dd></div>
+    <div><dt>不能用它说</dt><dd>四条痛点的说法都只有厂商在说，过不了「够不够硬」。唯一有样本的独立数字方向相反：联邦司法中心 1997 年对 1,000 件案件的调查，每案取证总时长中位数 10 小时。</dd></div>
+  </dl>
+  <p class="open"><a href="https://www.nextpoint.com/landing-pages/deposition-transcript-software" target="_blank" rel="noopener">打开原文 ↗</a></p>
+</article><article class="card" id="card-23">
+  <div class="shotwrap"><figure class="shot" id="shot-23"><a class="close" href="#card-23">关闭大图 ✕</a><img src="img/23.webp" alt="原文截图，红框圈出被引用的那一句" width="900" height="416" loading="lazy" decoding="async" style="width:900px"></figure><a class="zoom" href="#shot-23">看大图</a></div><p class="shotnote">原文现在写作「1 day of 7 hours」（数字 1），不是「one day」。</p>
+  <dl class="info">
+    <div><dt>支撑什么</dt><dd>联邦民事诉讼规则 30：除双方另有约定或法院另有命令外，一场取证以 1 天 7 小时为限；需要时法院须准许加时。</dd></div>
+    <div><dt>出处和日期</dt><dd>美国联邦民事诉讼规则第 30 条原文（康奈尔法学院法律信息研究所转载）。</dd></div>
+    <div><dt>等级</dt><dd><span class="g gA">A</span></dd></div>
+    <div><dt>不能用它说</dt><dd>这是规则上限，是流程上的独立出处，不是「笔录太长读不完」的痛点证据。</dd></div>
+  </dl>
+  <p class="open"><a href="https://www.law.cornell.edu/rules/frcp/rule_30" target="_blank" rel="noopener">打开原文 ↗</a></p>
+</article>
+</section>
+
+<section>
+  <h2>五　律师：把材料对回证词的具体位置，诉讼这一行怎么做</h2>
+  <p>在诉讼这一行，「把材料对回证词的具体位置」「把事实按时间排并连到出处」是有人花钱买的成熟功能，这个场景是在的。痛点有多大没有数据，痛点的说法仍然只有厂商在说。这些工具处理的是取证笔录，有法庭记录员出的逐字稿，常常还有录像；从取证笔录推到律师和客户谈话的笔记，是推断。</p>
+  <article class="card" id="card-24">
+  <div class="shotwrap"><figure class="shot" id="shot-24"><a class="close" href="#card-24">关闭大图 ✕</a><img src="img/24.webp" alt="原文截图，红框圈出被引用的那一句" width="560" height="440" loading="lazy" decoding="async" style="width:560px"></figure><a class="zoom" href="#shot-24">看大图</a></div><p class="shotnote">右侧产品示意图（里面有演示用的人名）已裁掉。</p>
+  <dl class="info">
+    <div><dt>支撑什么</dt><dd>录像和笔录自动同步：点笔录上的「页:行」引用，直接跳到录像里的那一刻。</dd></div>
+    <div><dt>出处和日期</dt><dd>Nextpoint 证词管理软件的产品页（厂商官网，页面没有内容日期）。</dd></div>
+    <div><dt>等级</dt><dd><span class="g gB">B</span></dd></div>
+    <div><dt>不能用它说</dt><dd>厂商官网只能说明功能存在，不能说明痛点多大。</dd></div>
+  </dl>
+  <p class="open"><a href="https://www.nextpoint.com/landing-pages/deposition-transcript-software" target="_blank" rel="noopener">打开原文 ↗</a></p>
+</article><article class="card" id="card-25">
+  <div class="shotwrap"><figure class="shot" id="shot-25"><a class="close" href="#card-25">关闭大图 ✕</a><img src="img/25.webp" alt="原文截图，红框圈出被引用的那一句" width="560" height="440" loading="lazy" decoding="async" style="width:560px"></figure><a class="zoom" href="#shot-25">看大图</a></div><p class="shotnote">右侧产品示意图（里面有演示用的人名）已裁掉。</p>
+  <dl class="info">
+    <div><dt>支撑什么</dt><dd>把取证的笔录和证物、案件大事记、案件文档连起来，不用换平台。</dd></div>
+    <div><dt>出处和日期</dt><dd>同上，Nextpoint 产品页。</dd></div>
+    <div><dt>等级</dt><dd><span class="g gB">B</span></dd></div>
+    <div><dt>不能用它说</dt><dd>厂商官网只能说明功能存在，不能说明痛点多大。</dd></div>
+  </dl>
+  <p class="open"><a href="https://www.nextpoint.com/landing-pages/deposition-transcript-software" target="_blank" rel="noopener">打开原文 ↗</a></p>
+</article><article class="card" id="card-26">
+  <div class="shotwrap"><figure class="shot" id="shot-26"><a class="close" href="#card-26">关闭大图 ✕</a><img src="img/26.webp" alt="原文截图，红框圈出被引用的那一句" width="900" height="286" loading="lazy" decoding="async" style="width:900px"></figure><a class="zoom" href="#shot-26">看大图</a></div><p class="shotnote">这句在首页顶部「Features」下拉菜单里，截图前把鼠标移到菜单上展开了它。</p>
+  <dl class="info">
+    <div><dt>支撑什么</dt><dd>CaseFleet 给诉讼律师做案件大事记，「每条事实都连到它的出处」。</dd></div>
+    <div><dt>出处和日期</dt><dd>CaseFleet 官网首页的产品菜单（厂商官网）。</dd></div>
+    <div><dt>等级</dt><dd><span class="g gB">B</span></dd></div>
+    <div><dt>不能用它说</dt><dd>厂商官网只能说明功能存在，不能说明痛点多大。</dd></div>
+  </dl>
+  <p class="open"><a href="https://www.casefleet.com/" target="_blank" rel="noopener">打开原文 ↗</a></p>
+</article><article class="card" id="card-27">
+  <div class="shotwrap"><figure class="shot" id="shot-27"><a class="close" href="#card-27">关闭大图 ✕</a><img src="img/27.webp" alt="原文截图，红框圈出被引用的那一句" width="900" height="406" loading="lazy" decoding="async" style="width:900px"></figure><a class="zoom" href="#shot-27">看大图</a></div>
+  <dl class="info">
+    <div><dt>支撑什么</dt><dd>法律工具里，AI 提出的事实要人逐条看过、改过、批准，才进大事记，是「待确认」的先例。</dd></div>
+    <div><dt>出处和日期</dt><dd>CaseFleet 官网首页（厂商官网）。</dd></div>
+    <div><dt>等级</dt><dd><span class="g gB">B</span></dd></div>
+    <div><dt>不能用它说</dt><dd>厂商官网只能说明功能存在，不能说明痛点多大。</dd></div>
+  </dl>
+  <p class="open"><a href="https://www.casefleet.com/" target="_blank" rel="noopener">打开原文 ↗</a></p>
+</article><article class="card" id="card-28">
+  <div class="shotwrap"><figure class="shot" id="shot-28"><a class="close" href="#card-28">关闭大图 ✕</a><img src="img/28.webp" alt="原文截图，红框圈出被引用的那一句" width="505" height="430" loading="lazy" decoding="async" style="width:505px"></figure><a class="zoom" href="#shot-28">看大图</a></div><p class="shotnote">右侧产品示意图（里面有人物头像）已裁掉。</p>
+  <dl class="info">
+    <div><dt>支撑什么</dt><dd>Everchron 把关键文件、事实、证人连进一份大事记。</dd></div>
+    <div><dt>出处和日期</dt><dd>Everchron 官网「Chronology」产品页（厂商官网）。</dd></div>
+    <div><dt>等级</dt><dd><span class="g gB">B</span></dd></div>
+    <div><dt>不能用它说</dt><dd>厂商官网只能说明功能存在，不能说明痛点多大。</dd></div>
+  </dl>
+  <p class="open"><a href="https://everchron.com/chronology/" target="_blank" rel="noopener">打开原文 ↗</a></p>
+</article><article class="card" id="card-29">
+  <div class="shotwrap"><figure class="shot" id="shot-29"><a class="close" href="#card-29">关闭大图 ✕</a><img src="img/29.webp" alt="原文截图，红框圈出被引用的那一句" width="900" height="376" loading="lazy" decoding="async" style="width:900px"></figure><a class="zoom" href="#shot-29">看大图</a></div>
+  <dl class="info">
+    <div><dt>支撑什么</dt><dd>美国联邦民事诉讼规则 30(f)(2)：取证中出示的文件和物件，一方要求时要编号标识并附在证词后。</dd></div>
+    <div><dt>出处和日期</dt><dd>美国联邦民事诉讼规则第 30 条原文（康奈尔法学院法律信息研究所转载）。</dd></div>
+    <div><dt>等级</dt><dd><span class="g gA">A</span></dd></div>
+    <div><dt>不能用它说</dt><dd>这是规则要求，不是使用数据。</dd></div>
+  </dl>
+  <p class="open"><a href="https://www.law.cornell.edu/rules/frcp/rule_30" target="_blank" rel="noopener">打开原文 ↗</a></p>
+</article>
+</section>
+
+<section>
+  <h2>六　补进来、重新生成：用户提过，几家在做</h2>
+  <p>这件事拆成两半看，证据不一样。前一半，谈完之后把材料补进来、重新生成纪要：有用户在反馈板上提过（C 级），有几家产品在做，有多常见没有数据。后一半，把后补的材料对到谈话的某一刻：是用户想要的方向，不是验证过的效果，还有几条相反的迹象；读过的几家文档里没看到自动做这件事的。</p>
+  <p class="aside">能说：录音里没有的内容（屏幕上、白板上、文档里的）AI 纪要拿不到，有人会手动补，也有用户向一家录音笔厂商要过用照片配合总结；补充之后重新生成，已经有几家在做。不能说：用户需要把事后补的材料对回现场的某一刻；对到那一刻能让人更好地查找或回忆；事后补材料是常见的做法；857 人想要事后补材料；没有任何产品做到（只能说读过的文档里没看到）。</p>
+  <article class="card" id="card-30">
+  <div class="shotwrap"><figure class="shot" id="shot-30"><a class="close" href="#card-30">关闭大图 ✕</a><img src="img/30.webp" alt="原文截图，红框圈出被引用的那一句" width="585" height="131" loading="lazy" decoding="async" style="width:585px"></figure><a class="zoom" href="#shot-30">看大图</a></div><p class="shotnote">上下两段来自同一张网页截图，中间含发帖人姓名和帖子正文的几行已裁掉（虚线处）；标题的红框是截图时加的，票数和状态的红框是之后画的。</p>
+  <dl class="info">
+    <div><dt>支撑什么</dt><dd>Plaud 官方反馈板上的一条请求：希望上传带时间戳的照片，让 AI 结合幻灯片或现场环境来总结谈话。2024-08-07 提出，857 票；2025-08-26 官方把状态改为「开发中」，至今没上线。</dd></div>
+    <div><dt>出处和日期</dt><dd>Plaud 官方用户反馈板（用户请求）。</dd></div>
+    <div><dt>等级</dt><dd><span class="g gC">C</span></dd></div>
+    <div><dt>不能用它说</dt><dd>票是对整条请求投的，不能算成 857 人要事后补；原帖没写是不是录完以后再传。</dd></div>
+  </dl>
+  <p class="open"><a href="https://feedback.plaud.ai/b/nvk7pg0r/feature-ideas/import-photos-for-better-summarize-conversation-with-presented-slides" target="_blank" rel="noopener">打开原文 ↗</a></p>
+</article><article class="card" id="card-31">
+  <div class="shotwrap"><figure class="shot" id="shot-31"><a class="close" href="#card-31">关闭大图 ✕</a><img src="img/31.webp" alt="原文截图，红框圈出被引用的那一句" width="900" height="416" loading="lazy" decoding="async" style="width:900px"></figure><a class="zoom" href="#shot-31">看大图</a></div>
+  <dl class="info">
+    <div><dt>支撑什么</dt><dd>一家录音笔厂商 2026-10-20 上线了从摘要回查到转写：摘要里带编号的引用标记，指向支撑这一条的转写片段，文档说用来核对一个决定、一个数字或一句原话。</dd></div>
+    <div><dt>出处和日期</dt><dd>Plaud 帮助中心「Trace summary content back to the transcript」（2026-10-20 发布；适用 App v4.0.x 及以上）。</dd></div>
+    <div><dt>等级</dt><dd><span class="g gA">A</span></dd></div>
+    <div><dt>不能用它说</dt><dd>它连的是摘要和录音转写，不是事后补进来的材料；文档写的是功能，没有使用数据。</dd></div>
+  </dl>
+  <p class="open"><a href="https://support.plaud.ai/hc/en-us/articles/63429908688153" target="_blank" rel="noopener">打开原文 ↗</a></p>
+</article><article class="card" id="card-32">
+  <div class="shotwrap"><figure class="shot" id="shot-32"><a class="close" href="#card-32">关闭大图 ✕</a><img src="img/32.webp" alt="原文截图，红框圈出被引用的那一句" width="900" height="344" loading="lazy" decoding="async" style="width:900px"></figure><a class="zoom" href="#shot-32">看大图</a></div>
+  <dl class="info">
+    <div><dt>支撑什么</dt><dd>录完能加图，但要用户自己先选中一段转写文字，把图挂上去。</dd></div>
+    <div><dt>出处和日期</dt><dd>Otter 帮助中心「Add images to your conversation」。</dd></div>
+    <div><dt>等级</dt><dd><span class="g gA">A</span></dd></div>
+    <div><dt>不能用它说</dt><dd>不能说成会把图自动对到某一刻：挂在哪一段要用户自己选。</dd></div>
+  </dl>
+  <p class="open"><a href="https://help.otter.ai/hc/en-us/articles/21557189457303-Add-images-to-your-conversation" target="_blank" rel="noopener">打开原文 ↗</a></p>
+</article><article class="card" id="card-33">
+  <div class="shotwrap"><figure class="shot" id="shot-33"><a class="close" href="#card-33">关闭大图 ✕</a><img src="img/33.webp" alt="原文截图，红框圈出被引用的那一句" width="900" height="382" loading="lazy" decoding="async" style="width:900px"></figure><a class="zoom" href="#shot-33">看大图</a></div>
+  <dl class="info">
+    <div><dt>支撑什么</dt><dd>笔记生成后，可以回到自己的文字笔记，改完再重新生成。</dd></div>
+    <div><dt>出处和日期</dt><dd>Granola 帮助中心「AI-enhanced notes」。</dd></div>
+    <div><dt>等级</dt><dd><span class="g gA">A</span></dd></div>
+    <div><dt>不能用它说</dt><dd>只限文字：改的是用户自己写的笔记，不是补进照片或文件。</dd></div>
+  </dl>
+  <p class="open"><a href="https://docs.granola.ai/help-center/taking-notes/ai-enhanced-notes" target="_blank" rel="noopener">打开原文 ↗</a></p>
+</article><article class="card" id="card-34">
+  <div class="shotwrap"><figure class="shot" id="shot-34"><a class="close" href="#card-34">关闭大图 ✕</a><img src="img/34.webp" alt="原文截图，红框圈出被引用的那一句" width="900" height="448" loading="lazy" decoding="async" style="width:900px"></figure><a class="zoom" href="#shot-34">看大图</a></div>
+  <dl class="info">
+    <div><dt>支撑什么</dt><dd>198 名在职者的问卷：自己参加过的会，只有 27% 表示可能回看录音。</dd></div>
+    <div><dt>出处和日期</dt><dd>一项关于会后笔记和录音怎么用的研究，arXiv 2402.03259（HTML 版第 4.1.2 节）。</dd></div>
+    <div><dt>等级</dt><dd><span class="g gA">A</span></dd></div>
+    <div><dt>不能用它说</dt><dd>它没有测「把材料对到某一刻」有没有用。</dd></div>
+  </dl>
+  <p class="open"><a href="https://arxiv.org/html/2402.03259" target="_blank" rel="noopener">打开原文 ↗</a></p>
+</article>
+</section>
+</main></body></html>
