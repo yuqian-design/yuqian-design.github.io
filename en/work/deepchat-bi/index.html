@@ -40,7 +40,7 @@
     <div class="ch3__main">
       <p class="case-eyebrow">Overview</p>
       <h1 class="case-title">DeepChat BI<span class="sr-only"> · </span><span class="case-title__s">The AI agent that reveals profit truth</span></h1>
-      <p class="ch3__meta"><span class="chip-o">Silicon Valley AI company</span><span class="chip-o">2025.09 – 2026.07</span><span class="chip-o">AI Product Designer · 0 to 1</span></p>
+      <p class="ch3__meta"><span class="chip-o">Silicon Valley AI company</span><span class="chip-o">2025.09 – 2026.07</span><span class="chip-o">Product Designer · 0 to 1</span></p>
       <p class="case-sub">An AI data-analysis product for DTC brand operators (Shopify stores). It reconciles several data sources into one profit number you can trace to its source. The agent finds problems, explains them and prepares the fix; nothing runs until a person confirms. My part: making it easy to read, trust and use with confidence.</p>
       <div class="tag-line"><span class="tag tag--fact">Shipped</span><span class="tag">Agent workflow</span><span class="tag">Human-in-the-loop</span><span class="tag">B2B data product</span><span class="tag">Remote</span></div>
     </div>
@@ -93,7 +93,7 @@
       <section class="csec" id="dc-abc">
         <p class="csec__eyebrow">Three options</p>
         <h2>One question, three clickable options compared side by side</h2>
-        <p>Should decisions happen in Chat or on the dashboard? I built all three approaches as clickable HTML prototypes (on v6 of the design system) and compared them. Switch with the tabs; each one works.</p>
+        <p>Should decisions happen in Chat or on the dashboard? I built all three approaches as clickable HTML prototypes (on v6 of the design system) and compared them. Switch with the tabs; each one works. The prototypes existed back then; the look you see now was redone in 2026.07.</p>
         <div class="dct" data-dct>
           <div class="dct__tabs" role="tablist" aria-label="Three options">
             <button type="button" class="dct__tab is-on" role="tab" aria-selected="true" id="dc-a"><b>Option A</b>Chat-first</button>
@@ -121,32 +121,32 @@
         <h2>Operators aren’t short of data. They’re short of the real profit figure and a next step</h2>
         <p>DeepChatBI is a Silicon Valley AI company, and its product is for people who run DTC brands. Here’s what they run into: ROAS (return on ad spend) on the ad platform looks healthy, but once you subtract the cost of goods (COGS), platform fees, shipping and refunds, the campaign that looks most profitable is actually losing money.</p>
         <p>The tools don’t connect. Finance tools only produce reports, attribution tools only produce analysis, and spotting a problem and fixing it happen in two different tabs. When the analysis is done you can save, export or share it, but you can’t act on it. And the operators who use these tools often cover three roles on their own, so seeing the problem, thinking it through and acting on it have to happen in one place.</p>
-        <figure class="fig"><img src="../../../assets/img/deepchat/s3-b-profit-world-model.webp" alt="Profit World Model" loading="lazy"><figcaption>Profit World Model: several data sources reconciled into one profit number you can trace back to its source. Real screenshot of the shipped product, redacted.</figcaption></figure>
+        <figure class="fig"><img src="../../../assets/img/deepchat/s3-b-profit-world-model.webp" alt="Profit World Model" loading="lazy"><figcaption>Profit World Model: several data sources reconciled into one profit number you can trace back to its source. Screenshot of the shipped product, test-environment data.</figcaption></figure>
       </section>
 
       <section class="csec" id="d2">
         <p class="csec__eyebrow">02 A real decision (anonymized)</p>
-        <h2>The agent finds the problem, explains it and prepares the fix; before real money is spent, a person makes the call</h2>
+        <h2>One real case from the live product, and the step I saw was missing</h2>
         <p>A US postpartum nutrition brand with a high average order value had fallen into the “ROAS trap”: its brand keywords were set to Broad Match, so it was paying for useless traffic every day while the ROAS in its reports still looked good. The Profit World Model raised a top-priority Critical Alert: deal with this first.</p>
         <div class="cgrid cgrid--3">
           <div class="callout callout--red"><p class="k">01 SPOT · Critical Alert</p><p>Broad Match is leaking money. It ranks first by impact on profit.</p></div>
-          <div class="callout"><p class="k">02 WHY · Visible reasoning</p><p>The decision, how confident the agent is (confidence) and how it got there (reasoning) are all on the card. No double-clicking to find them.</p></div>
-          <div class="callout callout--strong"><p class="k">03 ACT · Human sign-off</p><p>A card you can run directly, but only after a person confirms it. After it ran, ad spend stayed the same and daily profit roughly doubled (figures blurred).</p></div>
+          <div class="callout"><p class="k">02 WHY · Behind a double-click</p><p>The decision, how confident the agent is (confidence) and how it got there (reasoning) were all there. At the time they sat in a table, and you had to double-click a row to see them in full.</p></div>
+          <div class="callout callout--strong"><p class="k">03 ACT · Done by the customer</p><p>The customer made the change the agent recommended. Afterwards ad spend rose slightly and daily profit roughly doubled (figures blurred).</p></div>
         </div>
         <div class="cgrid cgrid--2">
-          <figure class="fig"><img src="../../../assets/img/deepchat/s3-a-meta-attribution.webp" alt="Meta attribution" loading="lazy"><figcaption>Meta module: the whole decision and its reasoning are visible.</figcaption></figure>
-          <figure class="fig"><img src="../../../assets/img/deepchat/s3-d-google-ads.webp" alt="Google Ads" loading="lazy"><figcaption>Google Ads: the action card for the Broad Match leak.</figcaption></figure>
+          <figure class="fig"><img src="../../../assets/img/deepchat/s3-a-meta-attribution.webp" alt="Meta attribution" loading="lazy"><figcaption>Meta module: the agent’s decision and its four reasons sit in two tables. A line above each table tells you to double-click a row for the full recommendation. An example of the interface, test-environment data.</figcaption></figure>
+          <figure class="fig"><img src="../../../assets/img/deepchat/s3-d-google-ads.webp" alt="Google Ads" loading="lazy"><figcaption>Google Ads module: optimization actions and attribution analysis are tables too. The attribution table says there is no conversion data. The first optimization action is to verify the Google Ads API connection. An example of the interface, test-environment data.</figcaption></figure>
         </div>
-        <p class="quote">“You’re not helping me look at data. You’re taking over my profit decisions.”<small>A customer, translated from Chinese · anonymized</small></p>
+        <p>What I took from this case was the missing step. The full recommendation sat behind a double-click. And once you had read it, the dashboard page had no review-before-run step, and you couldn’t run it from there.</p>
       </section>
 
       <section class="csec" id="d3">
         <p class="csec__eyebrow">03 Stage 3 · Designing for AI Agents · 2026.03 – 07</p>
         <h2>The agent was capable; trust and execution hadn’t caught up. 8 interface problems</h2>
-        <p>I went through the live product and found 8 interface problems. Only one was critical (P0): the path from spotting a problem to fixing it was broken. The agent had already prepared the action, but there was no review-before-run step, and you couldn’t run it from the page you were on.</p>
+        <p>I went through the live product and found 8 interface problems. Only one was critical (P0): the path from spotting a problem to fixing it was broken. The agent had already prepared the action, but the dashboard page had no review-before-run step, and you couldn’t run it from there.</p>
         <p>The other seven: the reasoning was buried too deep; the wording was model jargon; empty or failed data came with no explanation; actions and evidence were mixed together; decisions were spread across several places; details needed a double-click; and there was no clear next step.</p>
         <p>What users were missing wasn’t more analysis. It was something they could trust and act on. So I spent my effort on the two most urgent levels (P0 and P1): first make high-risk actions safe, then make the reasoning visible and turn the analysis into profit figures.</p>
-        <figure class="fig"><img src="../../../assets/img/deepchat/s1-after-annotated.webp" alt="Stage 3 After, annotated" loading="lazy"><figcaption>Annotated: where the 8 problems sit in the interface. Real screenshot of the shipped product, 2026.06, redacted.</figcaption></figure>
+        <figure class="fig"><img src="../../../assets/img/deepchat/s1-after-annotated.webp" alt="Annotated dashboard" loading="lazy"><figcaption>Annotated: three design points marked on the dashboard. The daily question is answered at first glance; metrics are grouped by source, key ones first; every chart is one reusable component. Screenshot of the shipped product, test-environment data.</figcaption></figure>
         <h3>Four design decisions, so people understand the agent, trust it and let it touch the budget</h3>
         <div class="cgrid cgrid--2">
           <article class="ccard"><p class="k">Card ①</p><h4>Today’s decision feed: everything that needs doing, in one list</h4><p>Recommendation cards are ranked by impact on profit, and you click Approve right on the card without leaving the page. Actions run in two ways: ad actions go straight through the platform’s API; email actions are labeled “will run in Klaviyo”. Klaviyo access is read-only for now, so write access has to be requested first, and human approval stays in place.</p><div class="foot"><span class="tag">Fixes #3 · #5 · #6 · #8</span></div></article>
@@ -161,11 +161,11 @@
         <p class="csec__eyebrow">04 Stage 2 · Designing AI Products · 2025.12 – 2026.03</p>
         <h2>Chat only explains; decisions are made on the dashboard</h2>
         <p>Reading the user feedback in our competitor research, I saw that getting to “what should I do” was slow either way, through Chat alone or through the dashboard alone. So I split the work: the dashboard is for making decisions, Chat is for explaining why. Users can keep asking follow-up questions about the data, each answer links back to the matching spot on the dashboard, and when they’re done asking they can go straight on to decide.</p>
-        <p>Two things backed this up. First, what internal testers said: "It's slow." "I never asked for all this." Second, 7 competitors pointed the same way: chat-first products stop once they’ve delivered an analysis, and the best of them fixed that by adding a separate action queue next to the chat, with human approval.</p>
+        <p>Two things backed this up. First, what users said during testing: "It's slow." "I never asked for all this information." Second, 7 competitors pointed the same way: chat-first products stop once they’ve delivered an analysis, and the best of them fixed that by adding a separate action queue next to the chat, with human approval.</p>
         <p>So I gave Chat limits: it explains first (Explain); it diagnoses only when asked (Diagnose); it acts only when the user asks it to (Act).</p>
         <div class="cgrid cgrid--2">
           <figure class="fig"><img src="../../../assets/img/deepchat/s2-before-test-env.webp" alt="Stage 2 Before" loading="lazy"><figcaption>Before · the real test environment.</figcaption></figure>
-          <figure class="fig"><img src="../../../assets/img/deepchat/s2-chat-insight-quotes.webp" alt="Internal testers’ words" loading="lazy"><figcaption>Internal testers’ words marked on the image (original English) · base image is a real screenshot of the 2026.02 version, redacted.</figcaption></figure>
+          <figure class="fig"><img src="../../../assets/img/deepchat/s2-chat-insight-quotes.webp" alt="Dashboard and Chat, 2026.02 version" loading="lazy"><figcaption>Screenshot of the 2026.02 version: the dashboard on the left; on the right, the Chat’s analysis of total ad spend and four follow-up questions. Test-environment data.</figcaption></figure>
         </div>
         <p class="small muted">You can click through the three options compared in this stage under <a class="link-u" href="#dc-abc">Three options</a> above.</p>
       </section>
@@ -175,7 +175,7 @@
         <h2>Turning a product built by engineers into a SaaS ordinary users can read and use</h2>
         <p>The first version built by the engineering team at this Silicon Valley AI company was hard for ordinary users to understand and hard to get started with. The information architecture and the logic of using it needed rethinking. I reordered the information hierarchy, turned complex business data into charts and put what users care about most each day at the top, so people without a technical background can read it quickly and keep going.</p>
         <p>Before (2025.10, the engineers’ version): a Chat home page showing raw database table names → a list of dashboards → hand-written SQL to get numbers → a cockpit overview. After (2026.02, shipped): dashboards organized by role and task.</p>
-        <figure class="fig"><img src="../../../assets/img/deepchat/s3-c-pwm-kpi.webp" alt="KPI dashboard" loading="lazy"><figcaption>The shipped KPI dashboard, redacted.</figcaption></figure>
+        <figure class="fig"><img src="../../../assets/img/deepchat/s3-c-pwm-kpi.webp" alt="Top of the Profit World Model page" loading="lazy"><figcaption>The image shows the top of the later Profit World Model page (the same page as in section 01, data dated 2026-06-27): two metric cards and the start of the AI actions. Test-environment data.</figcaption></figure>
       </section>
 
       <section class="csec" id="d6">
@@ -183,7 +183,7 @@
         <h2>The product’s results and what I delivered, written up separately</h2>
         <dl class="kv">
           <dt>Product results (anonymized)</dt><dd>One heavy user makes about nine in ten of their daily operating decisions with the product and accepts its recommendations every day. That’s a result for the product: it shows the interface I designed is used in real work, not that it’s my personal design result.</dd>
-          <dt>What I delivered</dt><dd>Defined a four-step flow with human confirmation (Human-in-the-loop): data intake → analysis → smart action → automatic execution. Redrew the split between Chat and the dashboard and designed the path for follow-up questions on the data. Built 30+ visualization components and a library of 50+ components shared by Web, iOS and Android. Made interactive prototypes with Figma Make and Claude Design; engineering worked from them during integration, and they shipped with the first version in 2026.03.</dd>
+          <dt>What I delivered</dt><dd>Defined a four-step flow with human confirmation (Human-in-the-loop): data intake → analysis → smart action → automatic execution. Redrew the split between Chat and the dashboard and designed the path for follow-up questions on the data. Built 30+ visualization components and a library of 50+ components shared by Web, iOS and Android. Made interactive prototypes with Figma Make; engineering worked from them during integration, and they shipped with the first version in 2026.03.</dd>
           <dt>Not shipped before I left</dt><dd>Cards ①②③ from stage 3 (decision feed, evidence on the card, review before it runs) are design explorations.</dd>
           <dt>Left out</dt><dd>I have no usage data or A/B numbers I can verify, so I don’t quote any.</dd>
         </dl>

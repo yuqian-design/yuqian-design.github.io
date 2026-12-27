@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '2026-12-21.5';
+  var VERSION = '2026-12-26.1';
   var QS = new URLSearchParams(location.search);
   var LANG = QS.get('lang') === 'en' ? 'en' : 'zh';
   var STUDY_KEY = QS.get('study') === 'verso' ? 'verso' : 'helpyou';
@@ -22,7 +22,8 @@
           success: ['40000772:186995'],
           firstOk: ['40000772:179097', '40000772:186995'],
           watch: { orig: ['40000793:555394', '40000793:548137'], panel: ['40000772:179097'], dismiss: ['40000772:197948'] },
-          answer: 0 },
+          answer: 0,
+          quiet: true },
         { start: '09b',
           success: ['40000772:192443', '40000772:168555'],
           firstOk: ['40000772:278848'],
@@ -72,8 +73,8 @@
       bg_h: '先了解一下你', bg_meta: '3 道单选',
       bg: [
         { q: '你的工作大类', o: ['法律、合规', '行政、助理、秘书', '产品、项目、运营', '设计', '研发、技术', '学生', '其他'] },
-        { q: '你一周大概开几次会（线上线下都算）', o: ['0–1 次', '2–5 次', '6–10 次', '10 次以上'] },
-        { q: '你最常用哪一类 AI 工具整理会议内容', o: ['没用过', '会议软件自带的（飞书妙记、腾讯会议、Zoom 等）', '专门的录音纪要工具（通义听悟、Plaud、Otter 等）', '通用 AI 聊天，自己粘贴整理（ChatGPT、Kimi、豆包等）'] }
+        { q: '最近一个月，你亲手把录音、文件或聊天记录整理成纪要、报告，大概有几次？', o: ['0 次', '1–2 次', '3–5 次', '6 次以上'] },
+        { q: '做这件事，你最常用哪一类 AI 工具', o: ['没用过', '会议软件自带的（飞书妙记、腾讯会议、Zoom 等）', '专门的录音纪要工具（通义听悟、Plaud、Otter 等）', '通用 AI 聊天，自己粘贴整理（ChatGPT、Kimi、豆包等）'] }
       ],
       dev_h: '检查一下屏幕',
       dev_ok: '屏幕够大，可以开始。',
@@ -98,7 +99,8 @@
       e_hard_ph: '卡在哪里？（选填）',
       e_keep_q: '如果这个产品只能留下一个设计，你最想留哪一个？为什么？',
       e_keep_ph: '比如某个按钮、某种提示、某个做法。',
-      e_use_q: '你自己开完会以后，会用这样的工具吗？', e_use_lo: '肯定不会', e_use_hi: '肯定会',
+      e_last_q: '上一次你整理这类材料，是怎么做的？大概花了多久？', e_last_ph: '比如：自己听录音边听边打字，花了一个下午。',
+      e_use_q: '如果它做出来了，你自己会用吗？', e_use_lo: '肯定不会', e_use_hi: '肯定会',
       e_why_q: '为什么？', e_why_ph: '一句话就行。',
       e_quote_q: '你写的话，可以匿名放进我的作品集吗？', e_quote_o: ['可以，不写名字就行', '不要引用，只给你自己看'],
       e_submit: '生成结果',
@@ -117,28 +119,31 @@
       studies: {
         helpyou: {
           name: '帮你理（Mac 应用里的 AI 整理功能）',
-          intro: '这是一个 Mac 应用里的功能：你把会议录音、照片、文件丢给它，AI 帮你整理成一份纪要，并且把它没把握的地方标出来让你确认。',
+          intro: '这是一个 Mac 应用里的功能：你把录音、照片、文件交给它，AI 帮你整理成一份纪要。',
           tasks: [
             { scene: '你是一家律所的助理。房客 Alvarez 女士说屋顶漏水，想和房东谈退租。你手上有她拍的几张照片、几份文件（租约、维修报价、检查报告）。另外，你之前在另一个 AI 聊天工具里和它聊过这件事。',
               goal: '把照片、文件，连同你在另一个 AI 里聊过的那段对话，一起交给这个应用去整理。',
               short: '把照片、文件和另一个 AI 里的聊天一起交给它整理',
-              gloss: [['Digest', '整理（这个应用里放材料、让 AI 整理的入口）'], ['Library', '资料库'], ['Try with Ms. Alvarez’s files', '用 Alvarez 女士的示例材料试试'], ['Add', '添加'], ['Photos / Files', '照片 / 文件'], ['Paste from another app', '从别的应用粘贴'], ['Bring in context', '带入上下文'], ['Found a Claude chat on your clipboard', '在剪贴板里发现一段 Claude 对话'], ['Add to Ms. Alvarez', '加到 Alvarez 女士这一份里'], ['didn’t upload / Retry', '没传上 / 重试'], ['Organize as Auto', '整理方式：自动'], ['Send', '发送'], ['View results', '查看结果']],
+              gloss: [['Home', '首页'], ['Library', '资料库'], ['Calendar', '日历'], ['Record', '录音'], ['Digest', '整理'], ['History', '历史记录'], ['What should I pull together?', '要我整理什么？'], ['Add photos and files, or paste from Claude, ChatGPT, Grok Bot or Notion.', '添加照片和文件，或者从 Claude、ChatGPT、Grok Bot、Notion 粘贴'], ['Try with Ms. Alvarez’s files', '用 Alvarez 女士的文件试试'], ['Add', '添加'], ['Photos / Files', '照片 / 文件'], ['Paste from another app', '从别的应用粘贴'], ['Bring in context', '带入上下文'], ['Found a Claude chat on your clipboard', '在剪贴板里发现一段 Claude 对话'], ['Add to Ms. Alvarez', '加到 Alvarez 女士'], ['didn’t upload / Retry', '没传上 / 重试'], ['Organize as Auto', '整理方式：自动'], ['Send', '发送'], ['View results', '查看结果']],
               cq: '刚才那段「在别的 AI 里的聊天」，是怎么进到这个应用里的？',
               co: ['应用在剪贴板里认出了它，我确认后加了进去', '要先把聊天导出成文件，再上传', '应用直接登录了我的 AI 聊天账号去读取', '没注意到 / 说不上来'] },
-            { scene: '整理结果出来了，是 Alvarez 女士这件事的纪要。AI 说其中有几处它自己也拿不准。',
-              goal: '找到 AI 拿不准的地方，看第一处，对照原始材料判断它说得对不对，然后让应用知道你已经核过这一处了。',
-              short: '找到 AI 拿不准的地方，核对第一处并让应用知道你核过了',
-              gloss: [['To check / 3 to check', '待核对 / 有 3 处待核对'],
+            { scene: '整理结果出来了，是 Alvarez 女士这件事的纪要。今天就要交给负责这个案子的律师，他会直接拿去用。',
+              goal: '交出去之前，像平时交一份重要文件那样检查一遍。觉得可以交了，就点「我做完了」。',
+              short: '交给律师之前，检查这份纪要',
+              gloss: [['Home', '首页'], ['Library', '资料库'], ['Calendar', '日历'], ['Record', '录音'], ['Digest', '整理'], ['History', '历史记录'], ['Original Note', '原始记录'], ['AI summary', 'AI 纪要'], ['Organize as', '整理方式'], ['View 5 sources', '查看 5 份来源'], ['Edit', '修改'],
+                ['Attorney–Client Meeting', '律师和客户的会面'], ['Internal memo', '内部备忘'], ['Jurisdiction not set', '还没设管辖地'], ['3 to check', '有 3 处待核对'], ['AI draft', 'AI 草稿'],
+                ['Key sections', '关键部分'], ['Executive summary (Key points)', '摘要（要点）'], ['From your files', '来自你的文件'], ['Follow-up actions', '后续要做的事'],
+                ['To check', '待核对'], ['AI legal analysis', 'AI 法律分析'], ['Unviewed', '还没看'],
                 ['The Apr 2 phone call may not satisfy §12.3’s written-notice requirement…', '4 月 2 日那通电话，可能不算 §12.3 要求的「书面通知」。没确认有书面通知之前，30 天的维修期限没法算'],
-                ['4/02 called property manager', '（手写便条）4 月 2 日给物业经理打了电话'],
-                ['12.3 Landlord shall repair… after written notice from Tenant', '（租约 12.3）房东应在收到租客书面通知后 30 天内维修屋顶和主体结构'], ['AI draft', 'AI 草稿'], ['Unviewed', '还没看'], ['written notice', '书面通知'], ['Open original', '打开原件'], ['evidence groups viewed', '组证据已看过'], ['Mark reviewed', '标为已核对'], ['Edit', '修改'], ['Dismiss', '忽略这条提醒'], ['Client instruction', '客户的指示'], ['Deadline or next step', '期限或下一步'], ['View 5 sources', '查看 5 份来源'], ['Organize as', '换一种整理方式']],
+                ['4/02 called property manager', '4 月 2 日给物业经理打了电话'],
+                ['12.3 Landlord shall repair… after written notice from Tenant', '12.3 房东应在收到租客书面通知后 30 天内维修屋顶和主体结构'], ['written notice', '书面通知'], ['Open original', '打开原件'], ['evidence groups viewed', '组证据已看过'], ['Mark reviewed', '标为已核对'], ['Dismiss', '忽略'], ['Client instruction', '客户的指示'], ['Deadline or next step', '期限或下一步']],
               cq: 'AI 标出来的那几处，是想让你做什么？',
               co: ['这几处 AI 拿不准，请我对照原始材料确认', '这几处是重点，提醒我记住', 'AI 发现了错误，已经自动改好了，告诉我一声', '没注意到 / 说不上来'] },
             { scene: '换一件事。今天下午有一场两小时的问话（Martin Larkin 的证词），录音已经由 AI 写成了纪要。会后，你又拿到了 1 张照片和 5 份文件。',
               goal: '把会后拿到的这些材料补进这场问话的纪要里，补完看看纪要变了什么。',
               short: '把会后拿到的材料补进这场问话的纪要',
-              gloss: [['Original Note', '原始记录（录音转写）'], ['AI summary', 'AI 纪要'], ['Digest', '整理（放材料、让 AI 整理的入口）'], ['Send', '发送'], ['Add these exhibits and show me what changes.', '把这些证物加进去，告诉我改了什么'], ['This photo and 5 files mention Larkin…', '这张照片和 5 份文件里提到了 Larkin 和 18 Dover Ln'], ['Add here', '加到这一场'],
-                ['Section 9 puts a full system replacement on the landlord… New', '（新补的）第 9 条写明：整套系统更换由房东承担，不论费用多少'], ['Cancel', '取消'], ['Added 1 photo · 5 files · 4 new points', '加了 1 张照片、5 份文件，新增 4 条'], ['New', '新加的'], ['2/2 ‹ ›', '第 2 版，共 2 版；左右箭头翻版本'], ['Your files / Placed by AI · check', '你的材料 / AI 放的位置，请核对'], ['Not in the summary', '纪要里没写']],
+              gloss: [['Home', '首页'], ['Library', '资料库'], ['Calendar', '日历'], ['Record', '录音'], ['Digest', '整理'], ['History', '历史记录'], ['Original Note', '原始记录'], ['AI summary', 'AI 纪要'], ['Transcript', '转写'], ['Send', '发送'], ['Add these exhibits and show me what changes.', '把这些证物加进去，告诉我改了什么'], ['This photo and 5 files mention Larkin…', '这张照片和 5 份文件里提到了 Larkin 和 18 Dover Ln'], ['Add here', '加到这里'],
+                ['Section 9 puts a full system replacement on the landlord… New', '第 9 条规定整套系统更换由房东承担，不论费用多少。新'], ['Cancel', '取消'], ['Added 1 photo · 5 files · 4 new points', '加了 1 张照片、5 份文件，新增 4 条'], ['New', '新'], ['Your files / Placed by AI · check', '你的文件 / 由 AI 放置 · 核对'], ['Not in the summary', '纪要里没写']],
               cq: '补完材料以后，补之前的那一版纪要怎么样了？',
               co: ['被新版覆盖了，找不回来', '还留着，可以翻回去看', '另存成了一个单独的文件', '没注意到 / 说不上来'] }
           ]
@@ -184,8 +189,8 @@
       bg_h: 'About you', bg_meta: '3 questions',
       bg: [
         { q: 'Your field of work', o: ['Legal or compliance', 'Admin, assistant or secretary', 'Product, project or operations', 'Design', 'Engineering or technical', 'Student', 'Other'] },
-        { q: 'Meetings per week (online or in person)', o: ['0–1', '2–5', '6–10', 'More than 10'] },
-        { q: 'Which AI tool do you use most for meeting notes?', o: ['None', 'Built into the meeting app (Zoom, Teams, Feishu…)', 'A dedicated note-taker (Otter, Plaud, Fireflies…)', 'A general AI chat, pasting in myself (ChatGPT, Claude…)'] }
+        { q: 'In the past month, about how many times did you turn recordings, files or chats into notes or a report yourself?', o: ['0 times', '1–2 times', '3–5 times', '6 times or more'] },
+        { q: 'Which AI tool do you use most for that?', o: ['None', 'Built into the meeting app (Zoom, Teams, Feishu…)', 'A dedicated note-taker (Otter, Plaud, Fireflies…)', 'A general AI chat, pasting in myself (ChatGPT, Claude…)'] }
       ],
       dev_h: 'Screen check',
       dev_ok: 'Your screen is large enough.',
@@ -205,12 +210,13 @@
       p_h: 'About that task',
       seq_q: 'Overall, how easy or difficult was this task?', seq_lo: 'Very difficult', seq_hi: 'Very easy',
       hes_q: 'Where did you hesitate?', hes_ph: 'One line is fine. Leave blank if nothing.', optional: 'optional',
-      e_h: 'Three last questions',
+      e_h: 'A few last questions',
       e_hard_q: 'Which task was hardest?', e_none: 'None in particular',
       e_hard_ph: 'What was hard? (optional)',
       e_keep_q: 'If only one part of this design could stay, which would you keep, and why?',
       e_keep_ph: 'A button, a hint, a way of doing something…',
-      e_use_q: 'Would you use a tool like this after your own meetings?', e_use_lo: 'Definitely not', e_use_hi: 'Definitely',
+      e_last_q: 'The last time you put together material like this, how did you do it, and about how long did it take?', e_last_ph: 'For example: I listened to the recording and typed as I went. It took an afternoon.',
+      e_use_q: 'If this were a real product, would you use it yourself?', e_use_lo: 'Definitely not', e_use_hi: 'Definitely',
       e_why_q: 'Why?', e_why_ph: 'One line is fine.',
       e_quote_q: 'May I quote what you wrote, without your name, in my portfolio?', e_quote_o: ['Yes, without my name', 'No, for your eyes only'],
       e_submit: 'Get my result',
@@ -228,25 +234,25 @@
       noframe: 'The prototype is on a different site, so clicks cannot be recorded (everything else still works).',
       studies: {
         helpyou: {
-          name: 'Digest (AI meeting notes in a Mac app)',
-          intro: 'A feature in a Mac app: you give it meeting recordings, photos and files, and AI turns them into notes, flagging the parts it is unsure about so you can confirm them.',
+          name: 'An AI notes feature in a Mac app',
+          intro: 'A feature in a Mac app: you give it recordings, photos and files, and AI turns them into a set of notes.',
           tasks: [
             { scene: 'You are an assistant at a law firm. A tenant, Ms. Alvarez, says her roof leaks and wants to negotiate leaving her lease. You have her photos and some files (the lease, repair estimates, an inspection report). You also discussed the case earlier in another AI chat tool.',
               goal: 'Give the photos, the files and that chat from the other AI to this app so it can organize them.',
               short: 'Give the photos, files and the other AI chat to the app',
-              gloss: [['Digest', 'where you add material for AI to organize'], ['Retry', 'try the upload again'], ['Organize as Auto', 'layout: automatic']],
+              gloss: [['Digest', 'organize'], ['Retry', 'try again'], ['Organize as Auto', 'layout: automatic']],
               cq: 'How did the chat from the other AI get into the app?',
               co: ['The app found it on my clipboard and I confirmed', 'I had to export it as a file and upload it', 'The app signed into my AI chat account', 'Didn’t notice / not sure'] },
-            { scene: 'The notes on Ms. Alvarez’s case are ready. The AI says there are a few places it is not sure about.',
-              goal: 'Find the places the AI is unsure about, check the first one against the original material, and let the app know you have checked it.',
-              short: 'Find what the AI is unsure about, check the first one, and record it',
-              gloss: [['Dismiss', 'ignore this flag'], ['Mark reviewed', 'record that you checked it']],
+            { scene: 'The notes on Ms. Alvarez’s case are ready. They go to the lawyer handling the case today, and the lawyer will use them as they are.',
+              goal: 'Before you hand them over, check them the way you would check any important document. When you think they are ready to go, press “I’m done”.',
+              short: 'Check these notes before they go to the lawyer',
+              gloss: [['Dismiss', 'ignore'], ['Mark reviewed', 'mark as checked']],
               cq: 'What do the flagged places ask you to do?',
               co: ['The AI is unsure; confirm against the originals', 'They are highlights to remember', 'The AI found errors and already fixed them', 'Didn’t notice / not sure'] },
             { scene: 'Something else. This afternoon there was a two-hour deposition of Martin Larkin; AI has already written notes from the recording. Afterwards you received 1 photo and 5 files.',
               goal: 'Add the new material to the notes of that deposition, then see what changed.',
               short: 'Add the new material to the deposition notes',
-              gloss: [['Original Note', 'transcript of the recording'], ['2/2 ‹ ›', 'version 2 of 2; arrows switch versions']],
+              gloss: [['Original Note', 'original record']],
               cq: 'After adding the material, what happened to the earlier version of the notes?',
               co: ['Overwritten and gone', 'Still there; I can go back to it', 'Saved as a separate file', 'Didn’t notice / not sure'] }
           ]
@@ -288,7 +294,7 @@
   }
   function load() {
     if (QS.get('reset') === '1') { try { localStorage.removeItem(KEY); } catch (e) {} }
-    try { var s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && s.study === STUDY_KEY) return s; } catch (e) {}
+    try { var s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && s.study === STUDY_KEY && s.v === VERSION) return s; } catch (e) {}
     return null;
   }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
@@ -491,7 +497,7 @@
     if (R.cfg.need && hit(R.cfg.need)) R.nd = 1;
     if (!R.s && !R.waiting && hit(R.cfg.success) && (!R.cfg.need || R.nd)) {
       R.s = 1; R.ts = now() - R.t0;
-      var n = $('#runNote'); n.textContent = T.reached; n.hidden = false;
+      if (!R.cfg.quiet) { var n = $('#runNote'); n.textContent = T.reached; n.hidden = false; }
     }
   }
 
@@ -582,13 +588,14 @@
       '<fieldset><legend>' + esc(T.e_hard_q) + '</legend>' + radios('hard', hardOpts, e.hd) +
         '<div style="margin-top:8px"><input type="text" id="hardT" maxlength="300" placeholder="' + esc(T.e_hard_ph) + '" value="' + esc(e.ht || '') + '"></div></fieldset>' +
       '<fieldset><legend>' + esc(T.e_keep_q) + '<span class="hint">' + esc(T.optional) + '</span></legend><textarea id="keep" maxlength="300" placeholder="' + esc(T.e_keep_ph) + '">' + esc(e.kp || '') + '</textarea></fieldset>' +
+      (STUDY_KEY === 'helpyou' ? '<fieldset><legend>' + esc(T.e_last_q) + '<span class="hint">' + esc(T.optional) + '</span></legend><textarea id="last" maxlength="300" placeholder="' + esc(T.e_last_ph) + '">' + esc(e.lt || '') + '</textarea></fieldset>' : '') +
       '<fieldset><legend>' + esc(T.e_use_q) + '</legend>' + scale('use', 5, T.e_use_lo, T.e_use_hi, e.u) + '</fieldset>' +
       '<fieldset><legend>' + esc(T.e_why_q) + '<span class="hint">' + esc(T.optional) + '</span></legend><textarea id="why" maxlength="300" placeholder="' + esc(T.e_why_ph) + '">' + esc(e.wy || '') + '</textarea></fieldset>' +
       '<fieldset><legend>' + esc(T.e_quote_q) + '</legend>' + radios('quote', T.e_quote_o, e.qt) + '</fieldset>' +
       '<div class="actions"><button type="button" class="btn btn--primary" id="go">' + esc(T.e_submit) + '</button></div>');
     var b = $('#go'); needAll(['hard', 'use', 'quote'], b);
     b.onclick = function () {
-      S.end = { hd: val('hard'), ht: txt('hardT'), kp: txt('keep'), u: val('use'), wy: txt('why'), qt: val('quote') };
+      S.end = { hd: val('hard'), ht: txt('hardT'), kp: txt('keep'), u: val('use'), wy: txt('why'), qt: val('quote'), lt: txt('last') };
       S.en = now(); go('result');
     };
   }
