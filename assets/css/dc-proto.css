@@ -7,6 +7,8 @@
 .dcp__veil:hover { background: rgba(12,12,12,.06); }
 .dcp__veil:focus-visible { outline: 2px solid var(--teal); outline-offset: -4px; }
 .dcp__hint { padding: 6px 14px; border-radius: 9999px; background: rgba(12,12,12,.8); color: var(--t100); font-size: var(--fs-small); line-height: 1.5; }
+.dcp__hint { transition: opacity .15s ease; }
+@media (hover: hover) { .dcp__veil[data-cue]:hover .dcp__hint { opacity: 0; } }   
 .dcp.is-live .dcp__veil { display: none; }
 .dcp.is-live .dcp__stage { border-color: var(--teal-35); }
 .dcp__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-top: 12px; }

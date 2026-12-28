@@ -438,7 +438,7 @@ body.is-full .embed-bar>:not(#enlarge){visibility:hidden}
 <body>
 <div class="embed" translate="no">
   <div class="embed-bar"><b>DeepChat BI</b> · 设计系统 · Design Tokens &amp; Components<span class="sp"></span>
-    <button class="chipbtn" id="enlarge">⛶ 放大体验</button>
+    <button class="chipbtn" id="enlarge">⛶ 全屏体验</button>
   </div>
   <div class="frame" id="frame">
     <div id="toast-host"></div>
@@ -1045,7 +1045,7 @@ scroller.addEventListener('scroll',function(){
 
 /* ---- enlarge ---- */
 var frame=document.getElementById('frame'),scrim=document.getElementById('scrim'),eb=document.getElementById('enlarge');
-function toggleFull(){frame.classList.toggle('full');scrim.classList.toggle('on');document.body.classList.toggle('is-full',frame.classList.contains('full'));eb.textContent=frame.classList.contains('full')?'✕ 退出放大':'⛶ 放大体验';}
+function toggleFull(){frame.classList.toggle('full');scrim.classList.toggle('on');document.body.classList.toggle('is-full',frame.classList.contains('full'));eb.textContent=frame.classList.contains('full')?'✕ 退出全屏':'⛶ 全屏体验';}
 eb.onclick=toggleFull;scrim.onclick=toggleFull;
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&frame.classList.contains('full'))toggleFull();});
 </script>

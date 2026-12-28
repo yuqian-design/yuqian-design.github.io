@@ -205,4 +205,10 @@
 .dv .x21__body .dv-note + .dv-note { margin-top: 4px; }   
 .dv .dv-kick { margin-top: 28px; font-size: 13px; line-height: 20px; color: var(--t50); }   
 .dv .dv-kick + .dv-big { margin-top: 6px; }   
-@media (max-width: 600px) { .dv .dct__pick { margin-left: 0; } }
+@media (max-width: 600px) { .dv .dct__pick { margin-left: 0; } }   
+.dv .crumb a, .dv .aiwf-go { position: relative; }
+.dv .crumb a::after { content: ""; position: absolute; inset: -11px -8px; }   
+.dv .aiwf-go::after { content: ""; position: absolute; inset: -7px -4px; }
+.clips__g > :nth-child(4) { background: linear-gradient(#fff 0 51.9%, #f1f5f4 0 52.9%, #fff 0 65.8%, #e6e8ea 0 66.4%, #f6f8fa 0); }
+.clips__g > :nth-child(4) img { transform: translateX(5%) scale(.92); transform-origin: 0 0; }
+.clips__g > :nth-child(4) .hl { left: 10.98% !important; top: 72.3% !important; width: 83.72% !important; height: 14.72% !important; }

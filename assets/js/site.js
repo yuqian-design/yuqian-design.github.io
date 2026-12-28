@@ -1,5 +1,6 @@
 (function () {
-  var nav = document.getElementById('nav');
+  var nav = document.getElementById('nav'), touched = false;
+  ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(function (t) { window.addEventListener(t, function () { touched = true; }, { passive: true, once: true, capture: true }); });
   function onScroll() { if (!nav) return; nav.classList.toggle('is-scrolled', window.scrollY > 24); }
   window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
   if (nav && window.matchMedia) (function () {
@@ -32,7 +33,7 @@
       var f = get(K), sec = document.getElementById('ai-workflow'), H = document.documentElement;
       if (sec && location.hash === '#ai-workflow') {
         H.style.scrollBehavior = 'auto'; sec.scrollIntoView();
-        window.addEventListener('load', function () { sec.scrollIntoView(); setTimeout(function () { H.style.scrollBehavior = ''; }, 60); });
+        window.addEventListener('load', function () { if (!touched) sec.scrollIntoView(); setTimeout(function () { H.style.scrollBehavior = ''; }, 60); });
       }
       if (location.hash !== '#ai-workflow') { try { SS.removeItem(K); } catch (x) {} }
       else if (f && f.u) {
@@ -46,7 +47,7 @@
       if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
       var ds = document.querySelectorAll('details'); (b.o || []).forEach(function (i) { if (ds[i]) ds[i].open = true; });
       var go = function () { try { window.scrollTo({ top: b.y, left: 0, behavior: 'instant' }); } catch (x) { window.scrollTo(0, b.y); } }; go();
-      window.addEventListener('load', function () { go(); setTimeout(go, 350); });
+      window.addEventListener('load', function () { if (touched) return; go(); setTimeout(function () { if (!touched) go(); }, 350); });
     }
   })();
   var q = new URLSearchParams(location.search).get('pos') || (location.hash === '#b' ? 'b' : '');

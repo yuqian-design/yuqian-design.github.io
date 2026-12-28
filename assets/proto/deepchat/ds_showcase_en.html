@@ -438,7 +438,7 @@ body.is-full .embed-bar>:not(#enlarge){visibility:hidden}
 <body>
 <div class="embed" translate="no">
   <div class="embed-bar"><b>DeepChat BI</b> · Design System · Design Tokens &amp; Components<span class="sp"></span>
-    <button class="chipbtn" id="enlarge">⛶ Enlarge</button>
+    <button class="chipbtn" id="enlarge">⛶ Full screen</button>
   </div>
   <div class="frame" id="frame">
     <div id="toast-host"></div>
@@ -1045,7 +1045,7 @@ scroller.addEventListener('scroll',function(){
 
 /* ---- enlarge ---- */
 var frame=document.getElementById('frame'),scrim=document.getElementById('scrim'),eb=document.getElementById('enlarge');
-function toggleFull(){frame.classList.toggle('full');scrim.classList.toggle('on');document.body.classList.toggle('is-full',frame.classList.contains('full'));eb.textContent=frame.classList.contains('full')?'✕ Exit enlarged view':'⛶ Enlarge';}
+function toggleFull(){frame.classList.toggle('full');scrim.classList.toggle('on');document.body.classList.toggle('is-full',frame.classList.contains('full'));eb.textContent=frame.classList.contains('full')?'✕ Exit full screen':'⛶ Full screen';}
 eb.onclick=toggleFull;scrim.onclick=toggleFull;
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&frame.classList.contains('full'))toggleFull();});
 </script>

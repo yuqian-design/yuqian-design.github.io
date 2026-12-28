@@ -818,7 +818,7 @@ button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:none;b
 </head>
 <body translate="no">
 <div class="embed" translate="no">
-  <div class="embed-bar"><b>DeepChat BI</b> · <span class="pbadge">Option B · Dashboard conclusion report</span><span class="sp"></span><button class="chipbtn" id="enlarge">⛶ Enlarge</button></div>
+  <div class="embed-bar"><b>DeepChat BI</b> · <span class="pbadge">Option B · Dashboard conclusion report</span><span class="sp"></span><button class="chipbtn" id="enlarge">⛶ Full screen</button></div>
   <div class="frame" id="frame">
     <div id="mini-toasts"></div>
     <div class="screen-panel active" data-panel="B1">
@@ -1255,7 +1255,7 @@ button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:none;b
               </label>
             </div>
           </div>
-          <div class="field"><span class="dlabel">Expected</span><span class="v pos">Stops ~£1.2k/day burn · <b>est. £8.4k protected / 7d</b></span></div>
+          <div class="field"><span class="dlabel">Expected</span><span class="v pos" id="cf-expected">Stops ~£1.04k/day burn · <b>est. £7.3k protected / 7d</b></span></div>
           <div class="field"><span class="dlabel">Risk</span><span class="v">May reduce short-term UK order volume.</span>
             <div class="cf-guard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span><b>AI watches UK orders for 48h</b> — alerts you and offers one-click resume if orders drop &gt;15%.</span></div>
           </div>
@@ -2262,7 +2262,7 @@ document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.pc
 
 /* ===== enlarge ===== */
 const scrimEl=document.getElementById('scrim'),eb=document.getElementById('enlarge');
-function toggleFull(){frame.classList.toggle('full');scrimEl.classList.toggle('on');document.body.classList.toggle('is-full',frame.classList.contains('full'));eb.textContent=frame.classList.contains('full')?'✕ Exit enlarged view':'⛶ Enlarge';}
+function toggleFull(){frame.classList.toggle('full');scrimEl.classList.toggle('on');document.body.classList.toggle('is-full',frame.classList.contains('full'));eb.textContent=frame.classList.contains('full')?'✕ Exit full screen':'⛶ Full screen';}
 eb.onclick=toggleFull;scrimEl.onclick=toggleFull;
 var __fullQ='.on,.open,.is-open,.mopen,.yopen,.confirming';
 function __closeTop(){var a=document.querySelectorAll('#drill-ov.on');if(!a.length)return false;a[a.length-1].click();return true;}
@@ -2647,7 +2647,7 @@ document.querySelectorAll('.dhero__spk[data-series]').forEach(function(box){
     st.className='applog__st applog__st--done';st.textContent='ROLLED BACK';
     row.querySelector('.applog__meta').innerHTML='Rolled back 0m ago · nothing executed · UK campaigns left running';
     rb.classList.add('done');rb.innerHTML='✓ Reverted';row.style.opacity='.62';
-    if(typeof miniToast==='function')miniToast('Action canceled','Pause cancelled — UK Google Ads left running. Nothing executed.',true);
+    if(typeof miniToast==='function')miniToast('Action canceled',cancelSub(' Nothing executed.'),true);b4Toast(false);
   });
   /* 「View in approval log」滚动+高亮 */
   frameEl.addEventListener('click',function(e){
@@ -2668,6 +2668,39 @@ document.querySelectorAll('.dhero__spk[data-series]').forEach(function(box){
     var iv=setInterval(function(){secs--;if(cnt)cnt.textContent=secs+'s';if(secs<=0){clearInterval(iv);host.innerHTML='';}},1000);
     undo.addEventListener('click',function(){clearInterval(iv);host.innerHTML='';if(onUndo)onUndo();});
   }
+  /* 1228：批准之后的提示、简报、日志都跟着选中的那一档走（名字和数用面板里三档原来的写法，算法和方案 C 一样） */
+  var SCOPE_INFO={
+    worst3:{label:'Pause worst 3 campaigns',rate:'£1.04k/day',exp:'Stops ~£1.04k/day burn · <b>est. £7.3k protected / 7d</b>'},
+    alluk:{label:'Pause all UK Google Ads',rate:'£1.2k/day',exp:'Stops ~£1.2k/day burn · <b>est. £8.4k protected / 7d</b>'},
+    reduce30:{label:'Reduce UK budgets −30%',rate:'£0.7k/day',exp:'Cuts ~£0.7k/day burn · <b>est. £4.9k protected / 7d</b>'}
+  };
+  var scopeKey='worst3',okKey='worst3',logRow0=null,briefTxt0=null;
+  function cancelSub(tail){
+    return okKey==='reduce30'?'“'+SCOPE_INFO.reduce30.label+'” was reversed before it ran. Nothing changed in your account.':'Pause cancelled — UK Google Ads left running.'+tail;
+  }
+  function okTitle(){return 'Approved · '+SCOPE_INFO[okKey].label+' · queued\u00a0to\u00a0run';}
+  function b4Toast(on){   /* 右边那条绿色提示：批准时写出是哪一档，撤回之后收起 */
+    var t=document.querySelector('.b4-toast');if(!t)return;
+    t.style.display=on?'':'none';if(!on)return;
+    t.querySelector('.tt').textContent=okTitle();
+    t.querySelectorAll('.sub')[1].textContent='AI will verify at 9am: realized vs est. −'+SCOPE_INFO[okKey].rate+'.';
+  }
+  function applyApproved(){
+    okKey=scopeKey;b4Toast(true);var s=SCOPE_INFO[okKey],b4=panelOf('B4'),row=document.querySelector('#b4-applog .applog__row');
+    if(row){
+      if(logRow0===null)logRow0=row.innerHTML;
+      row.innerHTML=logRow0;row.style.opacity='';   /* 撤回过再批准：这一行回到排队中 */
+      row.querySelector('.applog__ttl').textContent=s.label;
+      var v=row.querySelector('.applog__verify');v.innerHTML=v.innerHTML.replace('−£1.2k/day','−'+s.rate);
+    }
+    var tt=b4&&b4.querySelector('.raction--done .raction__title');if(tt)tt.textContent=s.label;
+    var bt=b4&&b4.querySelector('.aibrief__txt');
+    if(bt){
+      if(briefTxt0===null)briefTxt0=bt.innerHTML;
+      bt.innerHTML=briefTxt0;
+      if(okKey==='reduce30')bt.querySelector('b').textContent=s.label+' · queued to run.';
+    }
+  }
   /* A3+A7 · Confirm 决策空间:3 档 scope 单选 → data-checked 同步 + 逐档语义化批准按钮(随 scope 变) */
   (function(){
     var SCOPE_BTN={worst3:'Approve pause — save ~£1.04k/day',alluk:'Approve pause — stop £1.2k/day',reduce30:'Approve — cut burn ~£0.7k/day'};
@@ -2677,6 +2710,7 @@ document.querySelectorAll('.dhero__spk[data-series]').forEach(function(box){
       box.querySelectorAll('.cf-opt').forEach(function(o){o.setAttribute('data-checked','0');var r=o.querySelector('input');if(r)r.checked=false;});
       opt.setAttribute('data-checked','1');var r=opt.querySelector('input');if(r)r.checked=true;
       var sc=opt.getAttribute('data-scope')||'worst3';appr.textContent=SCOPE_BTN[sc]||SCOPE_BTN.worst3;
+      scopeKey=SCOPE_INFO[sc]?sc:'worst3';var ex=document.getElementById('cf-expected');if(ex)ex.innerHTML=SCOPE_INFO[scopeKey].exp;
     }
     box.addEventListener('click',function(e){var opt=e.target.closest('.cf-opt');if(opt)selectScope(opt);});
     var def=box.querySelector('.cf-opt[data-checked="1"]')||box.querySelector('.cf-opt');
@@ -2685,12 +2719,13 @@ document.querySelectorAll('.dhero__spk[data-series]').forEach(function(box){
   /* 确认抽屉「Review & approve」= 破坏性执行 → 6s 撤销 + 落 Approval log */
   frameEl.addEventListener('click',function(e){
     var btn=e.target.closest('.confirm__foot .btn.red');if(!btn)return;
+    applyApproved();
     setTimeout(function(){
-      undoToast('Pause approved — queued to run','Won’t execute until the 6-min gate clears. Undo now to cancel before anything runs.',function(){
+      undoToast(okTitle(),'Won’t execute until the 6-min gate clears. Undo now to cancel before anything runs.',function(){
         var st=document.querySelector('#b4-applog .applog__st');if(st){st.className='applog__st applog__st--done';st.textContent='CANCELLED';}
         var meta=document.querySelector('#b4-applog .applog__meta');if(meta)meta.textContent='Cancelled before execution · nothing ran · UK campaigns untouched';
         var roll=document.querySelector('#b4-applog .applog__roll');if(roll){roll.classList.add('done');roll.innerHTML='✓ Cancelled';}
-        if(typeof miniToast==='function')miniToast('Approval undone','Pause cancelled — UK Google Ads left running.',true);
+        if(typeof miniToast==='function')miniToast('Approval undone',cancelSub(''),true);b4Toast(false);
       });
     },60);
   });

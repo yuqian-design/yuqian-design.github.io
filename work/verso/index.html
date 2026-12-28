@@ -30,7 +30,7 @@
     <a href="../../#about">关于</a>
     <a href="../../#contact">联系</a>
   </div>
-  <div class="nav__lang"><a href="../../work/verso/" class="is-active">中文</a><span>｜</span><a href="../../en/">EN</a><span>｜</span><a href="../../de/">DE</a></div>
+  <div class="nav__lang"><a href="../../work/verso/" lang="zh-CN" hreflang="zh-CN" class="is-active">中文</a><span>｜</span><a href="../../en/" lang="en" hreflang="en">EN</a><span>｜</span><a href="../../de/" lang="de" hreflang="de">DE</a></div>
 </div></nav>
 <main>
 <div class="v2" data-app="verso" data-cover="full">
@@ -92,7 +92,7 @@
       <h1 class="hd__h1">Verso 名片 <small>Flowtica · iOS + 墨水屏 · 可点击原型</small></h1>
     </div>
     <div class="hd__r">
-      <p class="hd__lede">Verso 的产品定位是一块 <span>带有 Agent能力的</span> NFC 墨水屏设备：用户在 iOS App 里配置名片，对方在软硬件两端碰一碰或扫码就能看网页、开链接或存联系人。</p>
+      <p class="hd__lede">Verso 的产品定位是一块 <span>带有 Agent 能力的</span> NFC 墨水屏设备：用户在 iOS App 里配置名片，对方在软硬件两端碰一碰或扫码就能看网页、开链接或存联系人。</p>
       <p class="hd__note"><span>演示用的人名和联系方式为虚构，名片上的人像来自免费图库；产品实拍来自 Flowtica 官网。</span></p>
     </div>
     <ul class="hl" aria-label="亮点">
@@ -186,7 +186,7 @@
         <div class="vhead rv">
           <p class="gal__head"><span class="gal__no">02</span><span class="csec__eyebrow">多种信息输入</span></p>
           <h2 id="h-in-t">拍名片建卡</h2>
-          <p><b>功能点一</b>：在新产品的冷启动阶段，为了让用户快速上手，在软件设计多种信息输入的交互方式（<a class="vkw" href="#vFilm" data-film=".52">OCR图像识别</a>＋<a class="vkw" href="#vFilm" data-film=".25">卡片矫正</a>＋<a class="vkw" href="#vFilm" data-film=".76">字段结构化</a>、<a class="vkw" href="#vStripIn" data-shot="03j">语音输入</a>、<a class="vkw" href="#vStripIn" data-shot="04b">图像处理</a>）。</p>
+          <p><b>功能点一</b>：在新产品的冷启动阶段，为了让用户快速上手，在软件设计多种信息输入的交互方式（<a class="vkw" href="#vFilm" data-film=".52">OCR 图像识别</a>＋<a class="vkw" href="#vFilm" data-film=".25">卡片矫正</a>＋<a class="vkw" href="#vFilm" data-film=".76">字段结构化</a>、<a class="vkw" href="#vStripIn" data-shot="03j">语音输入</a>、<a class="vkw" href="#vStripIn" data-shot="04b">图像处理</a>）。</p>
         </div>
 
         <div class="vw vfilm" id="vFilm" aria-label="一张纸质名片变成 Verso 上的卡面">
@@ -210,10 +210,10 @@
             <div class="vfilm__cap">
               <p class="vfilm__c is-on"><b>拍一张纸质名片</b><span>四个角都在框里就能拍。</span></p>
               <p class="vfilm__c"><b>卡片矫正</b><span>Auto-Cut 自己找边、拉正、去掉背景。</span></p>
-              <p class="vfilm__c"><b>OCR图像识别</b><span>找名字、职位和公司，随时能取消。</span></p>
+              <p class="vfilm__c"><b>OCR 图像识别</b><span>找名字、职位和公司，随时能取消。</span></p>
               <p class="vfilm__c"><b>字段结构化</b><span>字各回各的格子，不对就 Undo。</span></p>
               <p class="vfilm__c"><b>换成 Verso 上的卡面</b><span>按 Update，它才印到墨水屏上。</span></p>
-              <div class="vfilm__dots" role="group" aria-label="五步"><button type="button" class="is-on" aria-label="拍一张纸质名片"></button><button type="button" aria-label="卡片矫正"></button><button type="button" aria-label="OCR图像识别"></button><button type="button" aria-label="字段结构化"></button><button type="button" aria-label="换成 Verso 上的卡面"></button></div>
+              <div class="vfilm__dots" role="group" aria-label="五步"><button type="button" class="is-on" aria-label="拍一张纸质名片"></button><button type="button" aria-label="卡片矫正"></button><button type="button" aria-label="OCR 图像识别"></button><button type="button" aria-label="字段结构化"></button><button type="button" aria-label="换成 Verso 上的卡面"></button></div>
             </div>
           </div>
         </div>
@@ -234,7 +234,7 @@
         <div class="vhead rv">
           <p class="gal__head"><span class="gal__no">03</span><span class="csec__eyebrow">硬件约束下的软件链路</span></p>
           <h2 id="h-pub-t">发布到墨水屏</h2>
-          <p><b>功能点二</b>：硬件约束下的软件链路：按照墨水屏和移动端的特性（<span>259 ppi 常亮电子纸触摸屏，续航时间长达 72 小时，64 GB</span>），为了减少刷新、灰阶等需要等待的交互摩擦，也为了给新技术的硬件产品减重，<a class="vkw" href="#vSync">把主要的操作链路放在移动端</a>。这是我在拿到的用户调研数据不足时，和PM一起基于产品直觉做的判断。</p>
+          <p><b>功能点二</b>：硬件约束下的软件链路：按照墨水屏和移动端的特性（<span>259 ppi 常亮电子纸触摸屏，续航时间长达 72 小时，64 GB</span>），为了减少刷新、灰阶等需要等待的交互摩擦，也为了给新技术的硬件产品减重，<a class="vkw" href="#vSync">把主要的操作链路放在移动端</a>。这是我在拿到的用户调研数据不足时，和 PM 一起基于产品直觉做的判断。</p>
         </div>
 
         <div class="vw on-sand vsync" id="vSync">
@@ -270,7 +270,7 @@
 
         <div class="vw on-sand vfour" id="vFour">
           <div class="vw__in">
-            <h3 class="vw__h rv">iOS端的名片Update 做成更新中&nbsp;/ 成功&nbsp;/ 失败三态，<br class="vbr">离线可编辑不可发布。</h3>
+            <h3 class="vw__h rv">iOS 端的名片 Update 做成更新中&nbsp;/ 成功&nbsp;/ 失败三态，<br class="vbr">离线可编辑不可发布。</h3>
             <div class="vfour__r">
               <button type="button" class="rv" data-proto="01c" style="--i:0"><span class="vfour__i"><img src="../../assets/img/work/verso/kp/01c__40000277-66064__800.webp" width="804" height="1748" loading="lazy" decoding="async" alt="更新中：Update 按钮变成 Updating…"></span><b>更新中</b><small>发布完成前不能再按。</small></button>
               <button type="button" class="rv" data-proto="01d" style="--i:1"><span class="vfour__i"><img src="../../assets/img/work/verso/kp/01d__40000277-66083__800.webp" width="804" height="1748" loading="lazy" decoding="async" alt="成功：顶部落下 Updated on Verso"></span><b>成功</b><small>两边是同一版了。</small></button>
@@ -287,7 +287,7 @@
         <div class="vhead rv">
           <p class="gal__head"><span class="gal__no">04</span><span class="csec__eyebrow">多种分享方式</span></p>
           <h2 id="h-share-t">递名片</h2>
-          <p><b>功能点三</b>：在新产品的冷启动阶段，在软硬件设置多种关于分享的交互方式（<a class="vkw" href="#vWays">NFC</a>、<a class="vkw" href="#vWays">AirDrop</a>、<a class="vkw" href="#vWays">二维码</a>、<a class="vkw" href="#vWays">网页名片（HTML）</a>），让用户自然地去推广Verso和Flowtica。</p>
+          <p><b>功能点三</b>：在新产品的冷启动阶段，在软硬件设置多种关于分享的交互方式（<a class="vkw" href="#vWays">NFC</a>、<a class="vkw" href="#vWays">AirDrop</a>、<a class="vkw" href="#vWays">二维码</a>、<a class="vkw" href="#vWays">网页名片（HTML）</a>），让用户自然地去推广 Verso 和 Flowtica。</p>
         </div>
 
         <div class="vw vtap" id="vTap">
@@ -501,7 +501,7 @@
   <div class="footer__name"><h2>程雨芊</h2><div class="row"><span>AI 产品设计师</span><span>等你来…</span></div></div>
 </div></footer>
 <button class="totop" type="button" aria-label="回到顶部" title="回到顶部" data-totop><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path d="M9 14.5v-11M4 8l5-4.5L14 8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-<script src="../../assets/js/site.js?v=7150d675"></script>
+<script src="../../assets/js/site.js?v=97e69813"></script>
 <script src="../../assets/js/chrome.js?v=6555a5d2"></script>
 <script src="../../assets/js/case-v2.js?v=29eb1870"></script>
 <script src="../../assets/js/verso-device.js?v=511e78f9"></script>

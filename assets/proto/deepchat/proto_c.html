@@ -789,6 +789,8 @@ body.is-full .embed-bar{color:transparent}
 @media (max-width:1240px){.betbar__lbl{display:none}}
 /* ② A1 · 窄屏(≤1200)保住 betbar 钱进第一眼：让位给低优先 masthead 项，不影响 1440 常宽 */
 @media (max-width:1200px){.top .dp-btn{display:none}.top [data-act="ask-ai-top"]{display:none}}
+/* 1228：最要紧的那张卡批准之后，顶栏不再写「1 approval pending」；撤回后再出来（和 snooze 同样的收法） */
+.top.crit-done .betbar__sep,.top.crit-done .betbar__pend{display:none}
 /* snoozed chip 在场时 betbar 收起次级尾巴，给右侧按钮腾位 */
 .top.snz-active .betbar__sep,.top.snz-active .betbar__pend{display:none}
 
@@ -1734,7 +1736,7 @@ body.is-full .embed-bar{color:transparent}
         <div class="drawer__hd"><span class="ai" data-ic="lock"></span><span class="tt">Approval log</span><span class="x" data-act="close-approval-log" data-ic="x"></span></div>
         <div class="drawer__body">
           <div class="applog__streak"><span class="lead">This month</span><span class="stat"><b>12</b> approved</span><span class="sep"></span><span class="stat"><b>11</b> correct</span><span class="sep"></span><span class="stat"><b>~£31k</b> protected <i>est.</i></span></div>
-          <div class="applog__verify"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg><span><b>AI verifies each pause at 9am</b> — realized vs est. −£1.2k/day, and posts the delta here.</span></div>
+          <div class="applog__verify"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg><span><b>AI verifies each pause at 9am</b> — realized vs est. <span id="apVerifyRate" style="white-space:nowrap">−£1.2k/day</span>, and posts the delta here.</span></div>
           <div class="apintro">Every action AI proposes is queued here for your approval. Nothing runs until the gate clears — and any executed action can be rolled back.</div>
           <div id="apList"></div>
         </div>
@@ -1863,12 +1865,17 @@ function setCardState(card,kind,text){
   var cls=kind==='queued'?'c1-statepill--queued':kind==='running'?'c1-statepill--running':'c1-statepill--done';
   var dots=(kind==='running')?'<span class="dots"><i></i><i></i><i></i></span>':'';
   wrap.innerHTML='<div class="c1-statepill '+cls+'">'+text+dots+'</div>';
-  card.classList.add('done');
+  card.classList.add('done');syncPend();
+}
+/* 1228：顶栏的待批数跟着最要紧的那张卡走 */
+function syncPend(){
+  var c=document.querySelector('#screenC1 .dcard--crit'),t=document.querySelector('#screenC1 .top');
+  if(c&&t)t.classList.toggle('crit-done',c.classList.contains('done'));
 }
 function restoreCard(card){
   if(!card)return;var wrap=card.querySelector('.dcard__cta-wrap');
   if(wrap&&wrap.dataset.orig){wrap.innerHTML=wrap.dataset.orig;delete wrap.dataset.orig;}
-  card.classList.remove('done');
+  card.classList.remove('done');syncPend();
 }
 
 /* ===== m-3/m-7 · 审批日志（B-3 撤销 / Rollback 落地）===== */
@@ -1876,6 +1883,9 @@ var apSeq=0, apLog=[];
 const apOv=document.getElementById('approvalLog');
 function renderApList(){
   var list=document.getElementById('apList');if(!list)return;
+  /* 1228：核对那一行的数，跟着最近批准的那一档走 */
+  var vr=document.getElementById('apVerifyRate'),live=apLog.filter(function(r){return r.rate&&r.status==='approved';})[0];
+  if(vr)vr.textContent='−'+(live?live.rate:'£1.2k/day');
   if(!apLog.length){list.innerHTML='<div class="apempty">No actions in your approval log yet.<br>Approved, queued, and completed actions appear here — each one reversible.</div>';return;}
   list.innerHTML=apLog.map(function(r){
     var stCls=r.status==='approved'?'apstatus--approved':r.status==='done'?'apstatus--done':r.status==='rolled'?'apstatus--rolled':'apstatus--pending';
@@ -1889,7 +1899,7 @@ function renderApList(){
 }
 function addApprovalRow(o){
   var id=++apSeq;
-  apLog.unshift({id:id,title:o.title,risk:o.risk||'Action',status:o.status||'approved',reversible:o.reversible!==false,time:o.time||'just now',card:o.card||null});
+  apLog.unshift({id:id,title:o.title,risk:o.risk||'Action',status:o.status||'approved',reversible:o.reversible!==false,time:o.time||'just now',card:o.card||null,rate:o.rate||''});
   renderApList();return id;
 }
 function openApprovalLog(){renderApList();apOv.classList.add('on');}
@@ -2862,12 +2872,13 @@ function wireSide(sideEl){
       var sc=SCOPE[cfState.scope];
       closeConfirm();
       var card=pendingCard||critCardEl();
-      setCardState(card,'queued','✓ Approved · queued to run');
-      var logId=addApprovalRow({title:sc.label,risk:'High risk · reversible · verify 9am',status:'approved',card:card,reversible:true});
+      setCardState(card,'queued','✓ Approved · '+sc.label+' · queued\u00a0to\u00a0run');/* 1228：写出批的是哪一档 */
+      var logId=addApprovalRow({title:sc.label,risk:'High risk · reversible · verify 9am',status:'approved',card:card,reversible:true,rate:sc.rate});
       /* 1227：提示条 6 秒后会收起，卡片上常驻一个取消入口 */
       (function(){var w=card&&card.querySelector('.dcard__cta-wrap');if(!w)return;var u=document.createElement('button');u.type='button';u.className='c1-undo';u.textContent='Cancel before it runs';u.addEventListener('click',function(ev){ev.stopPropagation();rollbackRow(logId);});w.appendChild(u);})();
-      toast('info','Pause approved — queued to run','Saves '+sc.save+'. AI will verify at 9am: realized vs est. −'+sc.rate+'. Cancel anytime before it runs.',
-        {label:'Undo',timeout:6000,fn:function(){restoreCard(card);var r=apLog.filter(function(x){return x.id===logId;})[0];if(r)r.status='rolled';renderApList();toast('info','Action canceled','The UK Google Ads pause was rolled back before it ran. Nothing changed.');}});
+      /* 1228：标题写出选中的那一档（名字和 Approval log 里一样，句式和卡片上那一条一样）；撤回也走同一句 */
+      toast('info','Approved · '+sc.label+' · queued\u00a0to\u00a0run','Saves '+sc.save.replace(/\.$/,'')+'. AI will verify at 9am: realized vs est. −'+sc.rate+'. Cancel anytime before it runs.',
+        {label:'Undo',timeout:6000,fn:function(){rollbackRow(logId);}});
       pendingCard=null;
     }
   });
