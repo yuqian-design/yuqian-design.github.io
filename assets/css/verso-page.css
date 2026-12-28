@@ -230,7 +230,7 @@ html:not(.js-v) .rv{ opacity:1; transform:none; }
 .vflip__in{ display:grid; grid-template-columns:minmax(0,1.04fr) minmax(0,1fr); gap:56px; align-items:center; height:min(900px, 100vh); min-height:640px; }
 .vflip__dev{ position:relative; display:flex; justify-content:center; }
 .vflip__dev .vd{ --w:min(clamp(360px, 37vw, 580px), calc((min(900px, 100vh) - 120px) * .74)); filter:drop-shadow(0 40px 60px rgba(0,0,0,.6)); }
-.vflip__dev::before{ content:""; position:absolute; left:50%; top:46%; width:150%; aspect-ratio:1; transform:translate(-50%,-50%); background:radial-gradient(closest-side, rgba(214,178,128,.26), rgba(214,178,128,0)); }
+.vflip__dev::before{ content:""; position:absolute; left:50%; top:46%; width:150%; aspect-ratio:1; transform:translate(-50%,-50%); background:radial-gradient(closest-side, rgba(214,178,128,.26), rgba(214,178,128,0)); pointer-events:none; }   
 .vflip__l{ margin:32px 0 0 !important; padding:0; max-width:none !important; list-style:none; }
 .v2 .vflip__l li{ position:relative; margin:0; padding:11px 0 11px 76px; font:400 15px/24px var(--sans); color:var(--lt2); opacity:.5; transition:opacity .2s ease; cursor:pointer; }
 .v2 .vflip__l li::before{ content:none; }
@@ -345,3 +345,18 @@ html:not(.js-v) .rv{ opacity:1; transform:none; }
 @media (max-width:899px){ .vbr{ display:none; } }
 .vfour .vw__h{ max-width:none; }
 .vw__h, .vend__t, .vfilm__c b{ word-break:keep-all; overflow-wrap:anywhere; }
+@media (max-width:767px){
+  .vtap__st{ height:clamp(520px, max(133.3vw, 94.5vw + 172px), 640px); margin-top:8px; }   
+  .vtap__dev{ --w:min(56vw, 269px); }
+  .vtap__ph{ --pw:min(42vw, 202px); margin-left:min(2vw, 10px); }
+  .v2 .vtap__toast{ transform:translate(-50%, 24px); }
+  .vtap.is-saved .vtap__toast{ transform:translate(-50%, 6px); }
+}
+.vtap__ph{ -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; } .vtap__ph img{ -webkit-user-drag:none; }
+.v2 #x-after{ margin-top:calc(var(--case-pt) - 24px); scroll-margin-top:24px; }
+@media (hover:none){ .v2 #x-after{ scroll-margin-top:calc(var(--v2-navh, 60px) + 24px); } }
+.v2 .vflip__src{ margin-top:16px; }
+@media (max-width:767px){ .vflip__in{ padding-bottom:56px; } }
+.v2 #vSync:target .kd3__back{ display:block; }
+@media (hover:none){ .v2 #vSync{ scroll-margin-top:var(--v2-navh, 60px); } }
+.v2 .kd3__back .lk{ display:inline-block; }

@@ -19,13 +19,13 @@
     function arrow(dir) {
       var b = D.createElement('button'); b.type = 'button'; b.className = 'car__ar car__ar--' + (dir < 0 ? 'prev' : 'next'); b.setAttribute('aria-label', T[dir < 0 ? 0 : 1]);
       b.innerHTML = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="' + (dir < 0 ? 'M12 4l-6 6 6 6' : 'M8 4l6 6-6 6') + '"/></svg>';
-      b.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); go(i + dir); rest(); }); car.appendChild(b);
+      b.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); if (dir < 0 && cover && i === 0) { nx.focus({ preventScroll: true }); return; } go(i + dir); rest(); }); car.appendChild(b); return b;
     }
-    arrow(-1); arrow(1); car.appendChild(nav);
+    var cover = !car.hasAttribute('data-car-zones'), pv = arrow(-1), nx = arrow(1); car.appendChild(nav);
     if (FINE && car.hasAttribute('data-car-zones')) {
       car.classList.add('car--zones'); var zNow = '';
       var zone = function (e) {
-        var t = e.target; if (!t || !t.closest || t.closest('button, .car__nav, [data-nozone]')) return '';
+        var t = e.target; if (!t || !t.closest || t.closest('button, .car__nav, [data-nozone], .fts__b')) return '';
         var r = car.getBoundingClientRect(), f = (e.clientX - r.left) / (r.width || 1);
         return f < 1 / 3 ? 'l' : f > 2 / 3 ? 'r' : 'c';
       };
@@ -41,6 +41,8 @@
       dots.forEach(function (d, k) { d.classList.toggle('is-on', k === i); d.setAttribute('aria-current', k === i ? 'true' : 'false'); });
       S.forEach(function (s, k) { s.classList.toggle('is-on', k === i); });
       car.setAttribute('data-at', i);
+      car.classList.toggle('is-first', i === 0);
+      if (cover && i === 0 && D.activeElement === pv) nx.focus({ preventScroll: true });
     }
     function go(k) { k = (k % n + n) % n; tr.scrollTo({ left: S[k].offsetLeft - S[0].offsetLeft, behavior: CALM ? 'auto' : 'smooth' }); }
     function at() { var x = tr.scrollLeft + tr.clientWidth / 2, b = 0, d = 1e9; S.forEach(function (s, k) { var c = s.offsetLeft - S[0].offsetLeft + s.offsetWidth / 2, v = Math.abs(c - x); if (v < d) { d = v; b = k; } }); return b; }
@@ -95,14 +97,17 @@
   each('[data-vhero]', function (h) {
     var a = h.querySelector('video[data-intro]'), b = h.querySelector('video[data-loop]'); if (!a || !b || CALM) return;
     var began = false, looped = false, on = false, cut = +(h.getAttribute('data-cut') || 2.85);
-    function toLoop() { if (looped) return; looped = true; h.classList.add('is-loop'); var p = b.play(); if (p && p.catch) p.catch(noop); }
+    function playLoop() { var p = b.play(); if (p && p.catch) p.catch(function (e) { if (!e || e.name !== 'AbortError') h.classList.add('is-still'); }); }
+    function toLoop() { if (looped) return; looped = true; h.classList.add('is-loop'); if (!IO || (on && !D.hidden)) playLoop(); }
     function start() {
-      if (!began) { began = true; a.src = a.getAttribute('data-src'); b.src = b.getAttribute('data-src'); b.load(); h.classList.add('is-live'); }
-      var v = looped ? b : a, p = v.play(); if (p && p.catch) p.catch(noop);
+      if (!began) { began = true; a.src = a.getAttribute('data-src'); b.src = b.getAttribute('data-src'); b.load(); h.classList.add('is-live'); setTimeout(toLoop, 4500); }
+      if (looped) { playLoop(); return; }
+      var p = a.play(); if (p && p.catch) p.catch(function (e) { if (!e || e.name !== 'AbortError') toLoop(); });
     }
     function stop() { a.pause(); b.pause(); }
     a.addEventListener('timeupdate', function () { if (a.currentTime >= cut) toLoop(); });
     a.addEventListener('ended', toLoop); a.addEventListener('error', toLoop);
+    b.addEventListener('playing', function () { h.classList.remove('is-still'); });
     if (!IO) { start(); return; }
     new IntersectionObserver(function (es) { var e = es[es.length - 1]; on = e.isIntersecting && e.intersectionRatio >= .4; if (on) start(); else stop(); }, { threshold: [0, .4, .75] }).observe(h);
     D.addEventListener('visibilitychange', function () { if (D.hidden) stop(); else if (on) start(); });

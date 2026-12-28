@@ -8,6 +8,7 @@ ul, ol { padding: 0; list-style: none; }
 .container { max-width: var(--container); margin: 0 auto; padding-left: var(--pad-x); padding-right: var(--pad-x); }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 50; transition: background-color var(--ease-nav); }
+@media (max-width: 767px) { html:not(.v2-nav-on) .nav.nav.is-hid:not(:focus-within) { transform: translateY(calc(-100% - 1px)); } }   
 .nav.is-scrolled { background: var(--nav-scrolled); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }  
 .nav__in { display: flex; align-items: center; justify-content: space-between; padding-top: 20px; padding-bottom: 20px; }
 .nav__brand { font-size: 15px; letter-spacing: .02em; color: var(--t100); line-height: 1.5; }
@@ -353,10 +354,13 @@ table.matrix td:first-child { color: var(--t100); white-space: nowrap; }
 .car__ar svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .car:hover .car__ar, .car__ar:focus-visible { opacity: 1; } .car__ar:hover { background: rgba(12,12,12,.88); }
 @media (hover: none) { .car__ar { display: none; } }
+.car:not([data-car-zones]).is-first .car__ar--prev { opacity: 0; visibility: hidden; transition: opacity 200ms ease, visibility 0s linear 1500ms; }   
+@media (prefers-reduced-motion: reduce) { .car:not([data-car-zones]).is-first .car__ar--prev { transition: visibility 0s linear 1500ms !important; } }   
 .vhero { container-type: inline-size; background: #1b1311; color: #fff; }
 .vhero > video { opacity: 0; transition: opacity 520ms ease; }
 .vhero.is-live > video[data-intro], .vhero.is-loop > video[data-loop] { opacity: 1; }
 .vhero.is-loop > video[data-intro] { opacity: 0; }
+.vhero.is-loop.is-still > video[data-loop] { opacity: 0; }   
 .vhero__t { position: absolute; left: 5.6%; top: 50%; z-index: 2; max-width: 48%; transform: translateY(-56%); transition: opacity 700ms ease 150ms; }
 .vhero.is-live:not(.is-loop) .vhero__t { opacity: 0; transition: none; }   
 .vhero__h { display: block; font-family: Marcellus, "PingFang SC", serif; font-weight: 400; font-size: clamp(22px, 3.2vw, 46px); font-size: clamp(20px, 5cqw, 72px); line-height: 1.05; white-space: nowrap; color: #fff; }

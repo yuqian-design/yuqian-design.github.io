@@ -33,7 +33,7 @@ html{ scroll-padding-top:24px; scroll-behavior:auto; }
 .nav a:focus-visible{ outline:2px solid #D4A92C; outline-offset:2px; }
 @media (max-width:767px){ .nav__links a{ letter-spacing:0; } }
 @media (hover:hover){
-  html.v2-hide:not(.v2-nav-on) .nav:not(:focus-within){ transform:translateY(-100%); }
+  html.v2-hide:not(.v2-nav-on) .nav:not(:focus-within){ transform:translateY(calc(-100% - 1px)); }   
 }
 .v2-peek{ position:fixed; left:0; right:0; top:0; height:24px; z-index:49; }
 @media (hover:none){ .v2-peek{ display:none; } }

@@ -12,12 +12,13 @@
 <meta property="og:title" content="Verso 名片 · iOS + 墨水屏（Flowtica）— 程雨芊作品集"><meta property="og:description" content="Verso 名片：拍名片建卡、发布到墨水屏、递名片。封面是可点击原型，正文里的墨水屏都能动手试。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230c0c0c'/%3E%3Ctext x='32' y='42' font-size='30' text-anchor='middle' fill='%23fff' font-family='Inter,system-ui'%3E雨%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="../../assets/css/tokens.css?v=a904e3cc">
-<link rel="stylesheet" href="../../assets/css/site.css?v=92253d3a">
+<link rel="stylesheet" href="../../assets/css/site.css?v=6158c6aa">
 <link rel="stylesheet" href="../../assets/css/chrome.css?v=0981684d">
-<link rel="stylesheet" href="../../assets/css/case-v2.css?v=f62ca435">
-<link rel="stylesheet" href="../../assets/css/verso-page.css?v=12cde738">
+<link rel="stylesheet" href="../../assets/css/case-v2.css?v=07a2e53b">
+<link rel="stylesheet" href="../../assets/css/verso-page.css?v=bfc85bff">
 <link rel="stylesheet" href="../../assets/css/cue.css?v=1a1c86f0">
 <link rel="stylesheet" href="../../assets/css/x1221.css?v=596130b0">
+<link rel="stylesheet" href="../../assets/css/kd-1228.css?v=98effe76">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -66,7 +67,7 @@
       <div class="pbar__btns">
         <button type="button" class="pstep" id="pPrev" aria-disabled="true" aria-label="上一屏"><span class="g" aria-hidden="true">‹</span><span class="t"></span></button>
         <button type="button" class="pstep" id="pNext" aria-disabled="true" aria-label="下一屏"><span class="t"></span><span class="g" aria-hidden="true">›</span></button>
-        <a class="pstep pstep--txt" id="pEnd" href="#h-pain" hidden><span class="t"><span class="t__pre">看完了，</span>往下读</span><span class="g" aria-hidden="true">↓</span></a>
+        <a class="pstep pstep--txt" id="pEnd" href="#h-dec" hidden><span class="t"><span class="t__pre">看完了，</span>往下读</span><span class="g" aria-hidden="true">↓</span></a>
         <button type="button" class="pstep pstep--txt pstep--full" data-act="full" hidden><span class="g" aria-hidden="true">⤢</span><span class="t">单独看</span></button>
         <button type="button" class="act act--night" data-act="reload" hidden><span>重新载入</span></button>
         <span class="pbar__div" aria-hidden="true" hidden></span>
@@ -96,17 +97,17 @@
     </div>
     <ul class="hl" aria-label="亮点">
       <li class="hl__row">
-        <div class="hl__txt"><p class="hl__t"><span class="hl__k">亮点 1</span><span class="hl__n" data-hla="多种信息输入" data-hlb="多种信息输入">多种信息输入</span><span class="hl__tag">拍名片建卡</span></p>
+        <div class="hl__txt"><p class="hl__t"><span class="hl__k">亮点 1</span><span class="hl__n" data-hla="多种信息输入" data-hlb="多种信息输入">多种信息输入</span><span class="hl__tag">拍名片建卡</span><span class="vtag vtag--mix">自动填字段是离开后加的</span></p>
           <p class="hl__d"><span>拍一张纸质名片，字段自己填好，不对能撤销。</span></p></div>
         <button type="button" class="act" data-go="key" data-ch="0" data-where="亮点「多种信息输入」"><span class="d">在上方看</span><span class="m">单独看</span><span class="g d" aria-hidden="true">↑</span><span class="g m" aria-hidden="true">⤢</span></button>
       </li>
       <li class="hl__row">
-        <div class="hl__txt"><p class="hl__t"><span class="hl__k">亮点 2</span><span class="hl__n" data-hla="硬件约束下的软件链路" data-hlb="硬件约束下的软件链路">硬件约束下的软件链路</span><span class="hl__tag">发布到墨水屏</span></p>
+        <div class="hl__txt"><p class="hl__t"><span class="hl__k">亮点 2</span><span class="hl__n" data-hla="硬件约束下的软件链路" data-hlb="硬件约束下的软件链路">硬件约束下的软件链路</span><span class="hl__tag">发布到墨水屏</span><span class="vtag vtag--live">交付版里有</span></p>
           <p class="hl__d"><span>改完再按一次 Update，墨水屏只刷新一次。</span></p></div>
         <button type="button" class="act" data-go="key" data-ch="1" data-where="亮点「硬件约束下的软件链路」"><span class="d">在上方看</span><span class="m">单独看</span><span class="g d" aria-hidden="true">↑</span><span class="g m" aria-hidden="true">⤢</span></button>
       </li>
       <li class="hl__row">
-        <div class="hl__txt"><p class="hl__t"><span class="hl__k">亮点 3</span><span class="hl__n" data-hla="多种分享方式" data-hlb="多种分享方式">多种分享方式</span><span class="hl__tag">递名片</span></p>
+        <div class="hl__txt"><p class="hl__t"><span class="hl__k">亮点 3</span><span class="hl__n" data-hla="多种分享方式" data-hlb="多种分享方式">多种分享方式</span><span class="hl__tag">递名片</span><span class="vtag vtag--mix"><span class="vnb">交付版从设备递，</span><span class="vnb">离开后加了手机递</span></span></p>
           <p class="hl__d"><span>NFC、二维码、AirDrop、网页名片，设备不在身边也能递。</span></p></div>
         <button type="button" class="act" data-go="key" data-ch="2" data-where="亮点「多种分享方式」"><span class="d">在上方看</span><span class="m">单独看</span><span class="g d" aria-hidden="true">↑</span><span class="g m" aria-hidden="true">⤢</span></button>
       </li>
@@ -127,8 +128,35 @@
 
   <div class="case-layout container">
     <nav class="toc" aria-label="目录"><p>目录</p>
-      <a href="#h-pain">01 痛点</a><a href="#h-in">02 拍名片建卡</a><a href="#h-pub">03 发布到墨水屏</a><a href="#h-share">04 递名片</a><a href="#h-five">05 过程</a></nav>
+      <a href="#h-dec">关键决策</a><a href="#h-pain">01 痛点</a><a href="#h-in">02 拍名片建卡</a><a href="#h-pub">03 发布到墨水屏</a><a href="#h-share">04 递名片</a><a href="#h-five">05 过程</a></nav>
     <div class="case-content">
+
+            <section class="csec kd3" id="h-dec" aria-labelledby="h-dec-t">
+        <p class="csec__eyebrow">关键决策</p>
+        <h2 id="h-dec-t"><span><span class="vnb">三个决定，</span><span class="vnb">为什么这么定</span></span></h2>
+        <ol class="kd3__l">
+          <li class="kd3__i" id="dec-1"><span class="kd3__n" aria-hidden="true">01</span>
+            <h3 class="kd3__t"><span class="kd3__c">改完按一次 Update，</span><span class="kd3__c kd3__c--no">不逐字同步</span></h3>
+            <p class="kd3__r"><b>因为</b><span><span class="vnb">墨水屏刷新慢、有残影。</span><span class="vnb">逐字同步，每打一个字都闪一次。</span></span></p>
+            <p class="kd3__r"><b>代价</b><span>没按之前，设备上还是上一版。</span></p>
+            <p class="kd3__f"><a class="lk" href="#vSync" aria-label="看依据：03 节的打字对比">看依据<span aria-hidden="true"> ↓</span></a></p>
+          </li>
+          <li class="kd3__i" id="dec-2"><span class="kd3__n" aria-hidden="true">02</span>
+            <h3 class="kd3__t">编辑放手机，设备只管显示和递</h3>
+            <p class="kd3__r"><b>因为</b><span><span class="vnb">墨水屏刷新、灰阶都要等，</span><span class="vnb">也给新硬件减重。</span></span></p>
+            <p class="kd3__r"><b>风险</b><span><span class="vnb">当时用户调研数据不足，</span><span class="vnb">是和 PM 凭产品直觉定的。</span></span></p>
+            <p class="kd3__r"><b>后来</b><span><span class="vnb">1 篇上手评测说，</span><span class="vnb">在设备的小键盘上</span><span class="vnb">输 Wi-Fi 密码很费劲。</span><span class="vnb">名片的编辑不在设备上。</span></span></p>
+            <p class="kd3__f"><a class="lk" href="#x-after" aria-label="看依据：上市以后的一篇评测">看依据<span aria-hidden="true"> ↓</span></a></p>
+          </li>
+          <li class="kd3__i" id="dec-3"><span class="kd3__n" aria-hidden="true">03</span>
+            <h3 class="kd3__t">去掉「拿回对方信息」这条链路</h3>
+            <p class="kd3__r"><b>没选</b><span><span class="vnb">像同类名片那样，</span><span class="vnb">在展会上让对方留下信息。</span></span></p>
+            <p class="kd3__r"><b>因为</b><span><span class="vnb">按产品定位，</span><span class="vnb">用户要的是介绍自己。</span></span></p>
+            <p class="kd3__r"><b>代价</b><span><span class="vnb">常跑展会的人可能需要，</span><span class="vnb">接着做的话先测这一条。</span></span></p>
+            <p class="kd3__f"><a class="lk" href="#x-after" aria-label="看依据：上市以后的一篇评测">看依据<span aria-hidden="true"> ↓</span></a></p>
+          </li>
+        </ol>
+      </section>
 
             <section class="csec csec--first" id="h-pain">
         <div class="vhead rv">
@@ -212,7 +240,7 @@
         <div class="vw on-sand vsync" id="vSync">
           <div class="vw__in">
             <div class="vsync__top rv">
-              <div><h3 class="vw__h"><span>逐字同步，每打一个字都闪一次</span></h3></div>
+              <div><h3 class="vw__h"><span>逐字同步，每打一个字都闪一次</span></h3><p class="kd3__back"><a class="lk" href="#dec-1">↑ 回到关键决策</a></p></div>
               <form class="vwall__form" autocomplete="off" onsubmit="return false"><label for="vSyncIn" style="color:#5f554b"><span>在这里打字，看两台的区别</span></label><span class="vfield"><input id="vSyncIn" name="vsync" type="text" maxlength="20" spellcheck="false" autocomplete="off" placeholder="Sarah Mitchell"><output for="vSyncIn">14/20</output></span></form>
             </div>
             <div class="vsync__g">
@@ -235,6 +263,7 @@
                 <li data-t="1.4"><b>1.4 s</b><span>定格，残影清掉</span></li>
               </ol>
               <div class="vflip__ctl"><button type="button" class="vflip__play" aria-label="慢放一遍"><svg viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z"/></svg></button><input type="range" min="0" max="1000" value="0" aria-label="拖动看刷新过程"><output>0.00 s</output></div>
+              <p class="vw__src vflip__src"><span>时间取自设计规格，不是真机实测。</span></p>
             </div>
           </div>
         </div>
@@ -292,7 +321,7 @@
         </div>
 
         <div class="vhead rv" style="margin-top:64px">
-          <p>基于产品定位和用户研究后的交互链路取舍：由于 Verso 用户（高管、律师、医生、销售、contractors）的需求是介绍自己而非索取对方的个人信息，而去掉名片竞品在展会场景共有的回传并在通讯录留资的链路。</p>
+          <p>基于产品定位的交互链路取舍：由于 Verso 用户（高管、律师、医生、销售、contractors）的需求是介绍自己而非索取对方的个人信息，而去掉名片竞品在展会场景共有的回传并在通讯录留资的链路。</p>
         </div>
 
         <div class="vstrip" id="vStripShare" data-strip="share"></div>
@@ -302,6 +331,17 @@
           <div class="vw__in vend__t"><h3 class="vw__h rv"><span>挂在身上的那一面，就是你的名片</span></h3></div>
         </div>
       </section>
+
+                  <details class="x21" id="x-after" data-x1221 open>
+        <summary><span class="x21__row"><span class="x21__t" role="heading" aria-level="3">上市以后，别人怎么用名片</span><span class="x21__s"><span class="x21__c">刚开始发货，</span><span class="x21__c">声音还不多。</span><span class="x21__c">先听第一篇评测</span></span><span class="x21__x" aria-hidden="true"></span></span></summary>
+        <div class="x21__body">
+          <p class="kd3__back"><a class="lk" href="#dec-2">↑ 回到关键决策</a></p>
+          <dl class="x21__dl" style="--kw:12em"><dt>一句话</dt><dd>按一下电源键切到名片，靠近对方手机，联系人就存下了。评测人说快、简单，也说了一句：手机本来就能做。</dd></dl>
+          <dl class="x21__dl" style="--kw:12em"><dt>对上了 · 编辑放手机</dt><dd>评测里嫌难用的是设备上的触屏和小键盘。名片的编辑，当时就放在了手机上。</dd><dt>没料到 · 展会</dt><dd>评测人建议常跑展会的人买。「拿回对方信息」这条链路，当时为了「介绍自己」去掉了。</dd><dt>还没讲清 · 卡面一直亮着</dt><dd>「手机本来就能做」，说明挂在身上就能被看见这件事，界面没说出来。</dd></dl>
+          <dl class="x21__dl" style="--kw:12em"><dt>下一版先测</dt><dd>展会上要不要留下对方信息 · 第一屏讲清和手机分享差在哪 · 要打字的设置都回手机</dd></dl>
+          <p class="x21__sm x21__foot x21__src">来源：1 篇上手评测（MakeUseOf，2026.12）。一篇够不上结论，等更多人用。 <a href="https://www.makeuseof.com/flowtica-verso-review/" target="_blank" rel="noopener">MakeUseOf 评测</a></p>
+        </div>
+      </details>
 
 <section class="csec five" id="h-five">
         <p class="csec__eyebrow">05 过程</p>
@@ -395,17 +435,8 @@
         <div class="aiwf-cta"><span class="aiwf-go__k">我和 AI 怎么分工</span><a class="aiwf-go" href="../../#ai-workflow" data-aiwf="Verso 名片" data-pv-img="../../assets/img/site/ai-workflow-pvw.webp" data-pv-t="My AI Workflows · 首页" data-pv-s="点开去首页看完整一节">My AI Workflows <i aria-hidden="true">→</i></a></div>
       </section>
 
-            <details class="x21" id="x-after" data-x1221>
-        <summary><span class="x21__row"><span class="x21__t" role="heading" aria-level="3">上市以后，别人怎么用名片</span><span class="x21__s"><span class="x21__c">刚开始发货，</span><span class="x21__c">声音还不多。</span><span class="x21__c">先听第一批</span></span><span class="x21__x" aria-hidden="true"></span></span></summary>
-        <div class="x21__body">
-          <dl class="x21__dl" style="--kw:12em"><dt>一句话</dt><dd>按一下电源键，靠近对方手机，联系人就存下了。评测人说快、简单，也说了一句：手机本来就能做。</dd></dl>
-          <dl class="x21__dl" style="--kw:12em"><dt>对上了 · 编辑放手机</dt><dd>评测里嫌难用的是设备上的触屏和小键盘。名片的编辑，当时就放在了手机上。</dd><dt>没料到 · 展会</dt><dd>评测人建议常跑展会的人买。「拿回对方信息」这条链路，当时为了「介绍自己」去掉了。</dd><dt>还没讲清 · 卡面一直亮着</dt><dd>「手机本来就能做」，说明挂在身上就能被看见这件事，界面没说出来。</dd></dl>
-          <dl class="x21__dl" style="--kw:12em"><dt>下一版先测</dt><dd>展会上要不要留下对方信息 · 第一屏讲清和手机分享差在哪 · 要打字的设置都回手机</dd></dl>
-          <p class="x21__sm x21__foot x21__src">来源：1 篇上手评测（MakeUseOf，2026.12）。一篇够不上结论，等更多人用。 <a href="https://www.makeuseof.com/flowtica-verso-review/" target="_blank" rel="noopener">MakeUseOf 评测</a></p>
-        </div>
-      </details>
             <details class="x21" id="x-metrics" data-x1221>
-        <summary><span class="x21__row"><span class="x21__t" role="heading" aria-level="3">上线后，我盯这三个数</span><span class="x21__s"><span class="x21__c">发上去没有 ·</span> <span class="x21__c">对方打开没有 ·</span> <span class="x21__c">Update 卡不卡</span></span><span class="x21__x" aria-hidden="true"></span></span></summary>
+        <summary><span class="x21__row"><span class="x21__t" role="heading" aria-level="3">如果接着做，我会盯这三个数</span><span class="x21__s"><span class="x21__c">发上去没有 ·</span> <span class="x21__c">对方打开没有 ·</span> <span class="x21__c">Update 卡不卡</span></span><span class="x21__x" aria-hidden="true"></span></span></summary>
         <div class="x21__body">
           <div class="x21__ms">
           <div class="x21__m">
@@ -421,7 +452,7 @@
             <p>失败几成，重试成功几成，离线时还去点的有多少次。</p>
           </div>
           </div>
-          <p class="x21__sm x21__foot">刚开始发货，先攒两周数据再定基线。</p>
+          <p class="x21__sm x21__foot">刚开始发货，要先攒两周数据才能定基线。</p>
         </div>
       </details>
     </div>
@@ -443,6 +474,22 @@
 </div>
 <div class="pvw on-night" role="tooltip" id="pvw" hidden></div>
 </div>
+<script>
+(function () {
+  function reveal(id) {
+    var el = null, n;
+    if (!id) return;
+    try { el = document.getElementById(decodeURIComponent(id)); } catch (e) {}
+    for (n = el; n; n = n.parentElement) if (n.tagName === 'DETAILS' && !n.open) n.open = true;
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (a && !e.defaultPrevented) reveal(a.getAttribute('href').slice(1));
+  });
+  window.addEventListener('hashchange', function () { reveal(location.hash.slice(1)); });
+  reveal(location.hash.slice(1));
+})();
+</script>
 
 </main>
 <footer class="footer"><div class="container">
@@ -459,6 +506,6 @@
 <script src="../../assets/js/case-v2.js?v=7c2ab703"></script>
 <script src="../../assets/js/verso-device.js?v=511e78f9"></script>
 <script src="../../assets/js/verso-page.js?v=3e0e4845"></script>
-<script src="../../assets/js/cue.js?v=16c4d003"></script>
+<script src="../../assets/js/cue.js?v=4917f7e6"></script>
 </body>
 </html>

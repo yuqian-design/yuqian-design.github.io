@@ -200,7 +200,7 @@
       var hit = find(e.target); S.tx = e.clientX; S.ty = e.clientY; S.t = null;
       if (hit && hit.s && hit.n.hasAttribute('data-cue-x')) {
         var cr = hit.n.getBoundingClientRect(), cp = hit.n.getAttribute('data-cue-x').split(','), cf = (e.clientX - cr.left) / (cr.width || 1);
-        if (cf < +cp[0] || cf > +cp[1]) hit = null;
+        if ((cf < +cp[0] || cf > +cp[1]) && !(e.target.closest && e.target.closest('.fts__b'))) hit = null;
       }
       var zn = !hit || hit.zone ? (hit && hit.n) || zoneAt(e.clientY) : null;
       if (zn) { pic(''); zoneMove(zn, e); return; }
