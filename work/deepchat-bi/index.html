@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="../../assets/css/dc-proto.css?v=be2d7c73">
 <link rel="stylesheet" href="../../assets/css/cue.css?v=1a1c86f0">
 <link rel="stylesheet" href="../../assets/css/x1221.css?v=596130b0">
-<link rel="stylesheet" href="../../assets/css/dc-v2.css?v=558214c3">
+<link rel="stylesheet" href="../../assets/css/dc-v2.css?v=97228f02">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -50,7 +50,7 @@
       <ol class="kd">
         <li><span class="kd__n">01</span><span class="kd__t">把三组重复的操作列表，合成一条按紧急程度排序的决策流</span></li>
         <li><span class="kd__n">02</span><span class="kd__t">把 Agent 的推理过程摆到明面上，模型术语换成对利润的影响</span></li>
-        <li><span class="kd__n">03</span><span class="kd__t">高风险的操作都要先复核、再执行，24 小时内可以撤回</span><span class="kd__s">广告类执行后 24 小时内可撤回；邮件类在发送前可以取消。</span></li>
+        <li><span class="kd__n">03</span><span class="kd__t">高风险的操作都要先复核、再执行，执行后还能撤回</span><span class="kd__s">广告类执行后 24 小时内可撤回；邮件类在发送前可以取消。</span></li>
       </ol>
       <div class="ch3__didw">
         <p class="ch3__k">我做的</p>
@@ -62,7 +62,7 @@
         </ul>
       </div>
       <div class="details">
-        <div class="details__row details__row--long"><span class="details__k">设计系统</span><span class="details__v details__v--soft"><a class="link-u" href="#dc-ds">一起讨论出来的，我整理成一页能点的规范 ↓</a></span></div>
+        <div class="details__row details__row--long"><span class="details__k">设计系统</span><span class="details__v details__v--soft"><a class="link-u" href="#dc-ds">看那一页规范 ↓</a></span></div>
         <div class="details__row details__row--long"><span class="details__k">结果</span><span class="details__v details__v--soft"><span class="nb">真实上线，</span><span class="nb">客户在亚洲、欧洲、北美</span></span></div>
       </div>
       <details class="ch3__more">
@@ -96,7 +96,8 @@
       <section class="dvs" id="dv1">
         <p class="dv-k"><b>01</b><i class="dv-dot dv-dot--on" aria-hidden="true"></i>上线版</p>
         <h2 class="dv-h"><span class="nb">线上真实发生的一次，</span><span class="nb">我从里面看到缺了哪一步</span></h2>
-        <p class="dv-big"><b>大约翻倍</b><span>单日利润。客户照这一次的建议做了调整，之后广告花费略有上升。数字已模糊处理。</span></p>
+        <p class="dv-note dv-kick">上线产品的一次真实结果</p>
+<p class="dv-big"><b>大约翻倍</b><span>单日利润。客户照这一次的建议做了调整，之后广告花费略有上升。数字已模糊处理。</span></p>
         <ol class="tl">
           <li class="tl__i"><span class="tl__k">看到</span><div class="tl__b"><p class="tl__v">一个美国的高客单价产后营养品牌掉进了「ROAS 陷阱」：品牌词用了广泛匹配（Broad Match），每天在为无效流量付钱，报表上的 ROAS 却依然好看。Profit World Model 发出最高优先级的警报（Critical Alert）：先处理这一条。</p></div></li>
           <li class="tl__i"><span class="tl__k">想明白</span><div class="tl__b"><p class="tl__v">结论（decision）、把握程度（confidence）、推理过程（reasoning）都有。当时它们列在表格里，要双击那一行才看得全。</p>
@@ -130,7 +131,7 @@
             <figure class="pl"><div class="pl__mat"><img src="../../assets/img/deepchat/v2/m-card.webp" width="620" height="1566" alt="警报卡展开理由之后：归因、证据、建议、预期、风险，下面是 Review &amp; approve 按钮" loading="lazy"></div><figcaption>警报卡，理由展开之后。原型里的数是示例。</figcaption></figure>
             <figure class="pl"><div class="pl__mat"><img src="../../assets/img/deepchat/v2/m-confirm.webp" width="768" height="2000" alt="复核面板：为什么、三档范围、预期、风险、数据源多久前更新，最下面是批准按钮" loading="lazy"></div><figcaption>点 Review &amp; approve 之后滑出来的复核面板。</figcaption></figure>
           </div>
-          <p class="lv__foot"><span><span class="dv-d">这块就是页面最上面那个原型（方案 C）的同一份文件，只露出警报卡这一块，可以直接点。里面的数是示例。</span><span class="dv-m">手机上放的是截图，用电脑打开可以直接点。里面的数是示例。</span></span><button type="button" class="lv__again" data-lv-again>重来一遍</button></p>
+          <p class="lv__foot"><span><span class="dv-d">这块是页面最上面那个原型（方案 C）的一部分，可以直接点。里面的数是示例。</span><span class="dv-m">手机上放的是截图，用电脑打开可以直接点。里面的数是示例。</span></span><button type="button" class="lv__again" data-lv-again>重来一遍</button></p>
         </div>
       </section>
 
@@ -148,7 +149,7 @@
         <p class="dv-lead">这两句，是我提这个分工的直接原因。</p>
         <h3 class="dv-h3" id="dc-abc"><span class="nb">三种放法都做成了能点的原型，</span><span class="nb">最后选了 C</span></h3>
         <p class="dv-lead dv-lead--s">看板是行动导向的，按任务的紧急程度排。所以默认只呈现对这个任务最有用的信息，帮人更快做决定；其他信息默认不出现。</p>
-        <p class="dv-note">设计探索 · 离开前未上线。点标签切换<span class="dv-d">，每个都可以直接操作</span>。原型 2026.03 就有，现在的样子是 2026.07 修的。</p>
+        <p class="dv-note">设计探索 · 离开前未上线。点标签切换<span class="dv-d">，每个都可以直接操作</span>。</p>
         <div class="dct" data-dct>
           <div class="dct__tabs" role="tablist" aria-label="三个方案">
             <button type="button" class="dct__tab is-on" role="tab" aria-selected="true" id="dc-a"><b>方案 A</b>Chat 主角</button>
@@ -164,7 +165,7 @@
             <div class="dcp" data-src="../../assets/proto/deepchat/proto_b.html" data-title="方案 B · 看板结论报告 · 可点击原型"><div class="dcp__stage"><img class="dcp__poster" src="../../assets/img/deepchat/proto-b-poster.webp" alt="方案 B 原型首屏：AI 每日简报和三张优先决策卡" loading="lazy"><button type="button" class="dcp__veil" data-cue="点一下，试试方案 B" aria-label="在本页试用方案 B 原型"><span class="dcp__hint">点一下开始</span></button></div><div class="dcp__bar"><p></p><div class="dcp__acts"><button type="button" class="dcp__act" data-dcp-reset>重新开始</button><a class="dcp__act" href="../../assets/proto/deepchat/proto_b.html" target="_blank" rel="noopener">单独打开 ↗</a></div></div></div>
           </div>
           <div class="dct__pane" role="tabpanel" aria-labelledby="dc-c" hidden>
-            <p class="dct__say">看板直接给结论，Cockpit 退到后面，只当证据用。页面最上面那个就是它。</p>
+            <p class="dct__say">看板直接给结论，原来那页完整的 Cockpit 退到后面，只当证据用。页面最上面那个就是它。</p>
             <div class="dcp" data-src="../../assets/proto/deepchat/proto_c.html" data-title="方案 C · 行动型 Cockpit · 可点击原型"><div class="dcp__stage"><img class="dcp__poster" src="../../assets/img/deepchat/proto-c-poster.webp" alt="方案 C 原型首屏" loading="lazy"><button type="button" class="dcp__veil" data-cue="点一下，试试方案 C" aria-label="在本页试用方案 C 原型"><span class="dcp__hint">点一下开始</span></button></div><div class="dcp__bar"><p></p><div class="dcp__acts"><button type="button" class="dcp__act" data-dcp-reset>重新开始</button><a class="dcp__act" href="../../assets/proto/deepchat/proto_c.html" target="_blank" rel="noopener">单独打开 ↗</a></div></div></div>
           </div>
         </div>
@@ -190,7 +191,7 @@
         <dl class="dv-facts">
           <div><dt>真实上线</dt><dd>客户在亚洲、欧洲、北美。</dd></div>
           <div><dt>九成</dt><dd>一位重度使用的客户：大约九成的日常经营决策都用到了这个产品，每天都有建议被采纳。这是产品的成果，说明我设计的界面用在了真实的场景里。</dd></div>
-          <div><dt>未上线</dt><dd>决策流、卡片里的证据、先复核再执行，是设计探索，我离开前没有上线。</dd></div>
+          <div><dt>未上线</dt><dd>决策流、卡片里的证据、卡片上的复核面板，是设计探索，我离开前没有上线。</dd></div>
         </dl>
         <details class="x21" id="x-who" data-x1221>
           <summary><span class="x21__row"><span class="x21__t" role="heading" aria-level="3">谁定的，我做的</span><span class="x21__s"><span class="x21__c">分工是我提的 ·</span> <span class="x21__c">流程和先后是负责人定的 ·</span> <span class="x21__c">设计系统一起讨论</span></span><span class="x21__x" aria-hidden="true"></span></span></summary>
@@ -200,17 +201,18 @@
               <tbody>
                 <tr><td>看板做决定，Chat 只解释</td><td data-k="谁定的"><span class="dv-me">我提</span>，负责人点头</td><td data-k="我做的">落成设计</td></tr>
                 <tr><td>四段 Agent 流程<small>数据接入 → 洞察分析 → 智能行动 → 自动执行</small></td><td data-k="谁定的">负责人</td><td data-k="我做的">落成设计</td></tr>
-                <tr><td>界面问题先解决哪个</td><td data-k="谁定的">负责人</td><td data-k="我做的">落成设计</td></tr>
+                <tr><td>8 个界面问题先解决哪个</td><td data-k="谁定的">负责人</td><td data-k="我做的">落成设计</td></tr>
                 <tr><td>设计系统和组件库</td><td data-k="谁定的">一起讨论</td><td data-k="我做的">整理成一页能点的规范</td></tr>
               </tbody>
             </table>
-            <p class="dv-note">设计团队一共 4 个人。</p>
+            <p class="dv-note">自动执行：人批准之后，由 Agent 去执行。</p>
+<p class="dv-note">设计团队一共 4 个人。</p>
           </div>
         </details>
       <details class="x21" id="x-metrics" data-x1221>
         <summary><span class="x21__row"><span class="x21__t" role="heading" aria-level="3">如果上线，我会盯这三个数</span><span class="x21__s"><span class="x21__c">敢不敢点 ·</span> <span class="x21__c">多久动手 ·</span> <span class="x21__c">有没有点错</span></span><span class="x21__x" aria-hidden="true"></span></span></summary>
         <div class="x21__body">
-          <p>决策流、卡片里的证据、先复核再执行，这三处我离开前还没上线。</p>
+          <p>决策流、卡片里的证据、卡片上的复核面板，这三处我离开前还没上线。</p>
           <div class="x21__ms">
           <div class="x21__m">
             <p class="x21__mh" role="heading" aria-level="4"><span class="x21__n">01</span>敢不敢点</p>
@@ -262,6 +264,6 @@
 <script src="../../assets/js/dc-proto.js?v=192b1c02"></script>
 <script src="../../assets/js/cue.js?v=4917f7e6"></script>
 <script src="../../assets/js/pv.js?v=ddd39e27"></script>
-<script src="../../assets/js/dc-v2.js?v=99e0a813"></script>
+<script src="../../assets/js/dc-v2.js?v=175eaa1b"></script>
 </body>
 </html>

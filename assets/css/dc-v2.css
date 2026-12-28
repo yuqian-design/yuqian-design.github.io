@@ -201,5 +201,8 @@
 .dcp__also a { white-space: nowrap; }   
 .dcp__also a::after, .details__v .link-u::after, .pl figcaption .link-u::after { content: ""; position: absolute; inset: -12px -4px; }   
 .dv .kd__h span { color: var(--t50); }   
-.dv .x21__body .dv-led + .dv-note { margin-top: 16px; }   
+.dv .x21__body .dv-led + .dv-note { margin-top: 16px; }
+.dv .x21__body .dv-note + .dv-note { margin-top: 4px; }   
+.dv .dv-kick { margin-top: 28px; font-size: 13px; line-height: 20px; color: var(--t50); }   
+.dv .dv-kick + .dv-big { margin-top: 6px; }   
 @media (max-width: 600px) { .dv .dct__pick { margin-left: 0; } }

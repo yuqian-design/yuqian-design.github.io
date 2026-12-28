@@ -1897,7 +1897,7 @@ function closeApprovalLog(){apOv.classList.remove('on');}
 function rollbackRow(id){
   var r=apLog.filter(function(x){return x.id===id;})[0];if(!r||r.status==='rolled')return;
   r.status='rolled';if(r.card)restoreCard(r.card);renderApList();
-  toast('info','Action rolled back','“'+r.title+'” was reversed before it ran. Nothing changed in your account.');
+  toast('info','Action canceled','“'+r.title+'” was reversed before it ran. Nothing changed in your account.');
 }
 if(apOv)apOv.addEventListener('click',function(e){
   var rb=e.target.closest('[data-rollback]');if(rb){rollbackRow(+rb.getAttribute('data-rollback'));return;}
@@ -2867,7 +2867,7 @@ function wireSide(sideEl){
       /* 1227：提示条 6 秒后会收起，卡片上常驻一个取消入口 */
       (function(){var w=card&&card.querySelector('.dcard__cta-wrap');if(!w)return;var u=document.createElement('button');u.type='button';u.className='c1-undo';u.textContent='Cancel before it runs';u.addEventListener('click',function(ev){ev.stopPropagation();rollbackRow(logId);});w.appendChild(u);})();
       toast('info','Pause approved — queued to run','Saves '+sc.save+'. AI will verify at 9am: realized vs est. −'+sc.rate+'. Cancel anytime before it runs.',
-        {label:'Undo',timeout:6000,fn:function(){restoreCard(card);var r=apLog.filter(function(x){return x.id===logId;})[0];if(r)r.status='rolled';renderApList();toast('info','Action reverted','The UK Google Ads pause was rolled back before it ran. Nothing changed.');}});
+        {label:'Undo',timeout:6000,fn:function(){restoreCard(card);var r=apLog.filter(function(x){return x.id===logId;})[0];if(r)r.status='rolled';renderApList();toast('info','Action canceled','The UK Google Ads pause was rolled back before it ran. Nothing changed.');}});
       pendingCard=null;
     }
   });

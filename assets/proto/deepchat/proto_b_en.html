@@ -2647,7 +2647,7 @@ document.querySelectorAll('.dhero__spk[data-series]').forEach(function(box){
     st.className='applog__st applog__st--done';st.textContent='ROLLED BACK';
     row.querySelector('.applog__meta').innerHTML='Rolled back 0m ago · nothing executed · UK campaigns left running';
     rb.classList.add('done');rb.innerHTML='✓ Reverted';row.style.opacity='.62';
-    if(typeof miniToast==='function')miniToast('Action rolled back','Pause cancelled — UK Google Ads left running. Nothing executed.',true);
+    if(typeof miniToast==='function')miniToast('Action canceled','Pause cancelled — UK Google Ads left running. Nothing executed.',true);
   });
   /* 「View in approval log」滚动+高亮 */
   frameEl.addEventListener('click',function(e){
