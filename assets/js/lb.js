@@ -18,6 +18,7 @@
 
   var dlg, stage, img, num, cap, sr, err, errA, bx, bp, bn;
   var items = [], at = 0, tok = 0, swipe = null, mute = 0;
+  var HI = W.history, inHist = false, leaving = false, sr0 = 'auto', srT = 0;
 
   function build() {
     dlg = D.createElement('dialog'); dlg.className = 'lb'; dlg.setAttribute('aria-label', T.dlg);
@@ -114,17 +115,40 @@
     stage.classList.remove('is-zoomed');
     H.classList.add('lb-on');
     dlg.showModal();
+    enter();
     go(Math.max(0, links.indexOf(a)));
     try { bx.focus({ preventScroll: true }); } catch (x) { bx.focus(); }
   }
 
+  function enter() {
+    if (inHist || leaving) return;
+    if (srT) { clearTimeout(srT); srT = 0; } else sr0 = HI.scrollRestoration || 'auto';
+    HI.scrollRestoration = 'manual';
+    HI.pushState({ lb: 1 }, '');
+    HI.scrollRestoration = sr0;
+    inHist = true;
+  }
+  function srBack() { srT = setTimeout(function () { srT = 0; HI.scrollRestoration = sr0; }, 120); }
+  W.addEventListener('popstate', function (e) {
+    if (inHist) {
+      inHist = false; srBack();
+      if (dlg && dlg.open) dlg.close();
+    } else if (leaving) {
+      leaving = false; srBack();
+      if (dlg && dlg.open) enter();
+    } else if (e.state && e.state.lb) { leaving = true; HI.back(); }
+  });
+
   function closed() {
+    if (inHist) { inHist = false; leaving = true; HI.back(); }
     H.classList.remove('lb-on'); tok++; swipe = null;
     var back = items[at] && items[at].el; if (!back) return;
     try { back.focus({ preventScroll: true }); } catch (x) { back.focus(); }
     var r = back.getBoundingClientRect();
     if (r.bottom < 0 || r.top > (W.innerHeight || H.clientHeight)) back.scrollIntoView({ block: 'center', behavior: CALM ? 'auto' : 'smooth' });
   }
+
+  if (HI.state && HI.state.lb) { leaving = true; sr0 = HI.scrollRestoration || 'auto'; HI.back(); }
 
   D.addEventListener('click', function (e) {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;

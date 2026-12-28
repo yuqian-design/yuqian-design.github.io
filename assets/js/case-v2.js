@@ -802,6 +802,7 @@
       var sc = hitsContent(ret.getBoundingClientRect(), dy);
       if (sc === 0) return;
       if (sc < bestScore) { bestScore = sc; best = offs[i]; }
+      if (i === 2 && bestScore === 2) offs.push(60, 72, 84, 96, 108, 120, 132);
     }
     ret.style.bottom = best + 'px';
   }
