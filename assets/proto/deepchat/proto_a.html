@@ -935,6 +935,7 @@ button:focus-visible,input:focus-visible,[tabindex]:focus-visible,.ni:focus-visi
 .screen[data-screen="A1"] .top .updchip{display:none}
 @media (max-width:1280px){.screen[data-screen="A1"] .top .topsub{display:none}
   .screen[data-screen="A1"] .betbar__pend{display:none}}
+.top.crit-done .betbar__sep,.top.crit-done .betbar__pend{display:none}   /* 1228：批准后收起待批数，撤回后再出来，和方案 C 一样 */
 
 /* ① CRITICAL 压场 — triage 改纵向:crit hero 全宽 + watch/ok 折叠单行 strip */
 #triage.grid3{display:flex;flex-direction:column;gap:var(--sp-12)}
@@ -2451,9 +2452,9 @@ document.addEventListener('keydown',function(e){if(e.key!=='Escape'||!frame.clas
   };
   /* A3+A7 · gate 3 档 scope（数字取口径表·表三），按钮语义随选择变化 */
   const SCOPES={
-    worst3:{btn:'Approve pause — save ~£1.04k/day',log:'Pause worst 3 UK campaigns (~£1.04k/day est.)'},
-    alluk:{btn:'Approve pause — stop £1.2k/day',log:'Pause all UK Google Ads (£1.2k/day)'},
-    reduce:{btn:'Approve — cut burn ~£0.7k/day',log:'Reduce UK budgets −30% (~£0.7k/day est.)'}
+    worst3:{btn:'Approve pause — save ~£1.04k/day',log:'Pause worst 3 UK campaigns (~£1.04k/day est.)',rate:'£1.04k/day'},
+    alluk:{btn:'Approve pause — stop £1.2k/day',log:'Pause all UK Google Ads (£1.2k/day)',rate:'£1.2k/day'},
+    reduce:{btn:'Approve — cut burn ~£0.7k/day',log:'Reduce UK budgets −30% (~£0.7k/day est.)',rate:'£0.7k/day'}   /* 1228：rate 是面板里三档原来的数，批准之后提示和日志里核对的数照它写 */
   };
   let gateScope='worst3';
   /* Data sources 变放行条件：逐源新鲜度检查（全部 Fresh → 可批准；任一 stale → 按钮降级） */
@@ -2480,13 +2481,14 @@ document.addEventListener('keydown',function(e){if(e.key!=='Escape'||!frame.clas
   const LOG=[]; let logSeq=0;
   const STREAK='<div class="applog__streak"><span class="lead">This month</span><span class="stat"><b>12</b> approved</span><span class="sep"></span><span class="stat"><b>11</b> correct</span><span class="sep"></span><span class="stat"><b>~£31k</b> protected <i>est.</i></span></div>';
   function renderLog(){
-    apLogCount.textContent=LOG.filter(e=>e.status==='queued').length;
+    const queued=LOG.filter(e=>e.status==='queued').length;apLogCount.textContent=queued;
+    document.getElementById('btn-betbar').closest('.top').classList.toggle('crit-done',queued>0);
     if(!LOG.length){apLogBody.innerHTML=STREAK+'<div class="aplog__empty">No actions yet. High-impact actions you approve will appear here — with who approved, when, and a rollback control.</div>';return;}
     apLogBody.innerHTML=STREAK+LOG.slice().reverse().map(e=>{
       const badge=e.status==='queued'?'<span class="aprow__badge queued">Queued</span>':e.status==='rolled'?'<span class="aprow__badge rolled">Rolled back</span>':'<span class="aprow__badge done">Executed</span>';
       const dot=e.status==='rolled'?'var(--ink-400)':'var(--warn-strong)';
       const rb=e.status==='queued'?`<button class="aprow__rb" data-rb="${e.id}">Rollback</button>`:'';
-      const verify=e.status==='queued'?'<div class="aprow__verify"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg><span><b>AI will verify at 9am</b> — realized vs est. −£1.2k/day, posts the delta here.</span></div>':'';
+      const verify=e.status==='queued'?'<div class="aprow__verify"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg><span><b>AI will verify at 9am</b> — realized vs est. −'+e.rate+', posts the delta here.</span></div>':'';
       return `<div class="aprow"><span class="aprow__st" style="background:${dot}"></span>
         <span class="aprow__main"><span class="aprow__t">${e.title}</span>
         <span class="aprow__meta">${badge} · Approved by ${e.by} · ${e.when}</span>${verify}</span>${rb}</div>`;
@@ -2537,11 +2539,11 @@ document.addEventListener('keydown',function(e){if(e.key!=='Escape'||!frame.clas
     const cfg=HIRISK[pending]; if(!cfg){closeGate();return;}
     if(!allFresh())return; /* stale sources block approval */
     /* M-1: reflect state on the source card */
-    const restore=markCardQueued(pending);
-    const entry={id:++logSeq,title:SCOPES[gateScope].log,status:'queued',by:'You (Director)',when:'just now',restore:restore};
+    const sc=SCOPES[gateScope],restore=markCardQueued(pending);
+    const entry={id:++logSeq,title:sc.log,rate:sc.rate,status:'queued',by:'You (Director)',when:'just now',restore:restore};
     LOG.push(entry); renderLog();
     closeGate();
-    showUndo(SCOPES[gateScope].log, entry);
+    showUndo(sc.log, entry);
   };
 
   /* ---- M-1: swap the crit card CTA to a persistent queued pill ---- */
@@ -2559,7 +2561,7 @@ document.addEventListener('keydown',function(e){if(e.key!=='Escape'||!frame.clas
   function showUndo(msg,entry){
     clearInterval(undoTick); clearTimeout(undoTimer);
     document.getElementById('undoMsg').textContent=msg||'Pause queued for UK Google Ads';
-    document.getElementById('undoSub').innerHTML='Undo within <span id="undoSec">6</span>s · AI will verify at 9am vs est. −£1.2k/day';
+    document.getElementById('undoSub').innerHTML='Undo within <span id="undoSec">6</span>s · AI will verify at 9am vs est. −'+entry.rate;
     const ring=document.getElementById('undoRing'); const C=53;
     undoDeadline=Date.now()+6000;
     undoToast.classList.add('on');

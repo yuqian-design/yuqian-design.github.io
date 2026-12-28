@@ -21,6 +21,7 @@
 @media (max-width:767px){
   .v2 .sync__stage{ grid-template-columns:minmax(0, 1fr); row-gap:24px; }
   .v2 .sync__mac{ order:-1; }
+.v2 .sync__mac .sync__lab{ height:21px; }
   .v2 .sync__dev{ width:min(287px, 76vw); margin:0 auto; }
 }
 .v2 .sync__ctl{ display:flex; align-items:center; justify-content:center; gap:12px; margin-top:12px; }

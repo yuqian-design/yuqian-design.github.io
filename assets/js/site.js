@@ -76,6 +76,12 @@
     }, { rootMargin: '-20% 0px -70% 0px' });
     Object.keys(map).forEach(function (id) { var s = document.getElementById(id); if (s) io.observe(s); });
   }
+  var inPage = '.toc a[href^="#"], .details a[href^="#"]';
+  if (document.querySelector(inPage)) document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest(inPage);
+    if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || !document.getElementById(a.hash.slice(1))) return;
+    e.preventDefault(); location.replace(a.hash);
+  });
   var verso = document.querySelector('.theme-verso');
   var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (verso && !calm && 'IntersectionObserver' in window) {

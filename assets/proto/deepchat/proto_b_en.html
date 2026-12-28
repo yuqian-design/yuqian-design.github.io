@@ -2609,10 +2609,18 @@ document.querySelectorAll('.dhero__spk[data-series]').forEach(function(box){
   });
 
   /* ---------- M-2 B4 审批后半更新一致化 ---------- */
+  var b4Swap=null;   /* 1228：简报和第 1 条建议，批准前、批准后各存一份；撤回时放回批准前那份，再批准时换回来 */
   (function(){
     var b4=panelOf('B4');if(!b4)return;
-    var bbtn=byId('btn-review-3-actions-b4');if(bbtn)bbtn.textContent='Review 2 actions';
-    var btxt=b4.querySelector('.aibrief__txt');
+    var bbtn=byId('btn-review-3-actions-b4'),btxt=b4.querySelector('.aibrief__txt'),ap0=byId('btn-approve-1-b4'),r0=ap0&&ap0.closest('.raction');
+    function snap(){return {btn:bbtn&&bbtn.innerHTML,txt:btxt&&btxt.innerHTML,hd:r0&&r0.querySelector('.raction__hd').innerHTML,cls:ap0&&ap0.className,ap:ap0&&ap0.innerHTML};}
+    var s0=snap(),s1=null;
+    b4Swap=function(on){
+      var s=on?s1:s0;if(bbtn)bbtn.innerHTML=s.btn;if(btxt)btxt.innerHTML=s.txt;
+      if(r0){r0.classList.toggle('raction--done',on);r0.querySelector('.raction__hd').innerHTML=s.hd;ap0.className=s.cls;ap0.innerHTML=s.ap;
+        if(on)ap0.setAttribute('data-gotolog','1');else ap0.removeAttribute('data-gotolog');}
+    };
+    if(bbtn)bbtn.textContent='Review 2 actions';
     if(btxt)btxt.innerHTML='<b>Pause queued for UK <span class="brandico ico-gads" aria-hidden="true"></span>Google Ads.</b> Google Clicks dropped 75%, likely a tracking issue rather than demand decline. <b>2 actions remaining</b> before EOD.';
     var ap=byId('btn-approve-1-b4');
     if(ap){var r=ap.closest('.raction');
@@ -2622,6 +2630,7 @@ document.querySelectorAll('.dhero__spk[data-series]').forEach(function(box){
         ap.className='btn ghost sm';ap.setAttribute('data-gotolog','1');ap.innerHTML='Queued ✓ · View in approval log';
       }
     }
+    s1=snap();
     /* B-3 Approval log(带 Rollback)插在简报之后、Priority decisions 之前 */
     var wrap=b4.querySelector('.b-wrap');
     if(wrap&&!wrap.querySelector('.applog')){
@@ -2647,7 +2656,7 @@ document.querySelectorAll('.dhero__spk[data-series]').forEach(function(box){
     st.className='applog__st applog__st--done';st.textContent='ROLLED BACK';
     row.querySelector('.applog__meta').innerHTML='Rolled back 0m ago · nothing executed · UK campaigns left running';
     rb.classList.add('done');rb.innerHTML='✓ Reverted';row.style.opacity='.62';
-    if(typeof miniToast==='function')miniToast('Action canceled',cancelSub(' Nothing executed.'),true);b4Toast(false);
+    if(typeof miniToast==='function')miniToast('Action canceled',cancelSub(' Nothing executed.'),true);b4Undone();
   });
   /* 「View in approval log」滚动+高亮 */
   frameEl.addEventListener('click',function(e){
@@ -2658,15 +2667,19 @@ document.querySelectorAll('.dhero__spk[data-series]').forEach(function(box){
   });
 
   /* ---------- B-3 审批后 6s 撤销 toast(破坏性动作可逆) ---------- */
+  var stopUndo=null;   /* 1228：从日志里撤回时，顶上这一块不等倒数，当场收起 */
+  function b4Undone(){if(stopUndo)stopUndo();b4Toast(false);if(b4Swap)b4Swap(false);var v=document.querySelector('#b4-applog .applog__verify');if(v)v.style.display='none';}   /* 撤回了就不再核对，那一句收起；再批准时这一行会整行换新 */
   function undoToast(title,sub,onUndo){
+    if(stopUndo)stopUndo();
     var host=byId('undo-toasts');
     if(!host){host=document.createElement('div');host.id='undo-toasts';frameEl.appendChild(host);}
     var secs=6;
     host.innerHTML='<div class="utoast">'+CHECK+'<div class="utoast__tx"><div class="tt">'+title+'</div><div class="sub">'+sub+'</div></div>'
       +'<button class="utoast__undo" type="button">↩ Undo <span class="utoast__count">'+secs+'s</span></button></div>';
     var cnt=host.querySelector('.utoast__count');var undo=host.querySelector('.utoast__undo');
-    var iv=setInterval(function(){secs--;if(cnt)cnt.textContent=secs+'s';if(secs<=0){clearInterval(iv);host.innerHTML='';}},1000);
-    undo.addEventListener('click',function(){clearInterval(iv);host.innerHTML='';if(onUndo)onUndo();});
+    var iv=setInterval(function(){secs--;if(cnt)cnt.textContent=secs+'s';if(secs<=0)stopUndo();},1000);
+    stopUndo=function(){clearInterval(iv);host.innerHTML='';stopUndo=null;};
+    undo.addEventListener('click',function(){if(stopUndo)stopUndo();if(onUndo)onUndo();});
   }
   /* 1228：批准之后的提示、简报、日志都跟着选中的那一档走（名字和数用面板里三档原来的写法，算法和方案 C 一样） */
   var SCOPE_INFO={
@@ -2686,7 +2699,7 @@ document.querySelectorAll('.dhero__spk[data-series]').forEach(function(box){
     t.querySelectorAll('.sub')[1].textContent='AI will verify at 9am: realized vs est. −'+SCOPE_INFO[okKey].rate+'.';
   }
   function applyApproved(){
-    okKey=scopeKey;b4Toast(true);var s=SCOPE_INFO[okKey],b4=panelOf('B4'),row=document.querySelector('#b4-applog .applog__row');
+    okKey=scopeKey;b4Toast(true);if(b4Swap)b4Swap(true);var s=SCOPE_INFO[okKey],b4=panelOf('B4'),row=document.querySelector('#b4-applog .applog__row');
     if(row){
       if(logRow0===null)logRow0=row.innerHTML;
       row.innerHTML=logRow0;row.style.opacity='';   /* 撤回过再批准：这一行回到排队中 */
@@ -2725,7 +2738,7 @@ document.querySelectorAll('.dhero__spk[data-series]').forEach(function(box){
         var st=document.querySelector('#b4-applog .applog__st');if(st){st.className='applog__st applog__st--done';st.textContent='CANCELLED';}
         var meta=document.querySelector('#b4-applog .applog__meta');if(meta)meta.textContent='Cancelled before execution · nothing ran · UK campaigns untouched';
         var roll=document.querySelector('#b4-applog .applog__roll');if(roll){roll.classList.add('done');roll.innerHTML='✓ Cancelled';}
-        if(typeof miniToast==='function')miniToast('Approval undone',cancelSub(''),true);b4Toast(false);
+        if(typeof miniToast==='function')miniToast('Approval undone',cancelSub(''),true);b4Undone();
       });
     },60);
   });

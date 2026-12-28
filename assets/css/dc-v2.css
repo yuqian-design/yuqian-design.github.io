@@ -212,3 +212,5 @@
 .clips__g > :nth-child(4) { background: linear-gradient(#fff 0 51.9%, #f1f5f4 0 52.9%, #fff 0 65.8%, #e6e8ea 0 66.4%, #f6f8fa 0); }
 .clips__g > :nth-child(4) img { transform: translateX(5%) scale(.92); transform-origin: 0 0; }
 .clips__g > :nth-child(4) .hl { left: 10.98% !important; top: 72.3% !important; width: 83.72% !important; height: 14.72% !important; }
+.clips__g > :nth-child(3) { background: linear-gradient(#f1f7fa, #f1f8f8 23%, #f5f9fa 58%, #f8fafb 93%, #f9fbfc) 0 0 / 50% 100% no-repeat, linear-gradient(#f8fafb 23%, #fafcfe 58%, #fdfdfd 93%, #fefefe); }
+.clips__g > :nth-child(3) img { clip-path: inset(0 2.3% 0 2.9%); }
