@@ -39,7 +39,7 @@
     '@keyframes dvxp{0%{box-shadow:0 0 0 0 rgba(0,128,167,.7)}70%{box-shadow:0 0 0 12px rgba(0,128,167,0)}100%{box-shadow:0 0 0 0 rgba(0,128,167,0)}}' +
     '.dvx-next{animation:dvxp 1.9s ease-out infinite}' +
     'summary.dvx-next{animation:dvxp 1.9s ease-out infinite;border-radius:8px;outline:2px solid rgba(0,128,167,.95);outline-offset:4px}' +
-    '#cfScope.dvx-next{border-radius:10px;outline:2px solid rgba(0,128,167,.95);outline-offset:6px}' +
+    '#cfScope.dvx-next{border-radius:10px;outline:2px solid rgba(0,128,167,.95);outline-offset:2px}' +
     '@keyframes dvxf{0%{background:rgba(0,128,167,.26)}100%{background:rgba(0,128,167,0)}}' +
     '#cfExpected.dvx-flash{animation:dvxf 1.6s ease-out;border-radius:4px;box-shadow:0 0 0 4px rgba(0,128,167,0)}' +
     '@media (prefers-reduced-motion: reduce){.dvx-next,summary.dvx-next{animation:none;box-shadow:0 0 0 3px rgba(0,128,167,.9)}summary.dvx-next{box-shadow:none}#cfExpected.dvx-flash{animation:none}}';

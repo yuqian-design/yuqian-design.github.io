@@ -197,3 +197,9 @@
   .dv:lang(en) .dv-k > b, .dv:lang(de) .dv-k > b, .dv:lang(en) .dv-k > .dv-dot, .dv:lang(de) .dv-k > .dv-dot { flex: none; }
   .dv:lang(en) .dv-k > .dv-dot, .dv:lang(de) .dv-k > .dv-dot { align-self: flex-start; margin-top: 6.5px; }
 }
+.dcp__also a, .details__v .link-u, .pl figcaption .link-u { position: relative; }
+.dcp__also a { white-space: nowrap; }   
+.dcp__also a::after, .details__v .link-u::after, .pl figcaption .link-u::after { content: ""; position: absolute; inset: -12px -4px; }   
+.dv .kd__h span { color: var(--t50); }   
+.dv .x21__body .dv-led + .dv-note { margin-top: 16px; }   
+@media (max-width: 600px) { .dv .dct__pick { margin-left: 0; } }

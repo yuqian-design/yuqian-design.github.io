@@ -87,6 +87,10 @@ img{display:block}
 .frame.full{position:fixed;inset:var(--sp-16);max-width:none;height:auto;z-index:100;border-radius:var(--radius)}
 .scrim{display:none;position:fixed;inset:0;background:var(--embed-scrim);z-index:99}
 .scrim.on{display:block}
+body.is-full .frame.full{top:56px}
+body.is-full #enlarge{position:fixed;top:10px;right:var(--sp-16);z-index:101}
+body.is-full .embed-bar>:not(#enlarge){visibility:hidden}
+body.is-full .embed-bar{color:transparent}
 
 /* ===== sidebar ===== */
 .side{width:var(--dim-288);flex:none;background:var(--sidebar-bg);border-right:1px solid var(--border-soft);display:flex;flex-direction:column;transition:width .18s ease;overflow:hidden}
@@ -1824,8 +1828,11 @@ const show=showScreen;
 
 /* ===== 全屏体验（沿用 v5 实现） ===== */
 const frame=document.getElementById('frame'),scrim=document.getElementById('scrim'),eb=document.getElementById('enlarge');
-function toggleFull(){const on=frame.classList.toggle('full');scrim.classList.toggle('on',on);eb.textContent=on?'✕ 退出全屏':'⛶ 全屏体验';}
+function toggleFull(){const on=frame.classList.toggle('full');scrim.classList.toggle('on',on);document.body.classList.toggle('is-full',on);eb.textContent=on?'✕ 退出全屏':'⛶ 全屏体验';}
 eb.onclick=toggleFull;scrim.onclick=toggleFull;
+var __fullQ='.on,.open,.is-open,.mopen,.yopen,.confirming';
+function __closeTop(){var a=document.querySelectorAll('.dp-panel.on .dp-btn2.cancel');if(!a.length)return false;a[a.length-1].click();return true;}
+document.addEventListener('keydown',function(e){if(e.key!=='Escape'||!frame.classList.contains('full'))return;var n=document.querySelectorAll(__fullQ).length;setTimeout(function(){if(!frame.classList.contains('full'))return;if(document.querySelectorAll(__fullQ).length<n)return;if(__closeTop())return;toggleFull();},0);},true);
 
 /* ===== Toast ===== */
 const toaster=document.getElementById('cToaster'),tIcon=document.getElementById('cToastIc'),tT=document.getElementById('cToastT'),tS=document.getElementById('cToastS'),tAct=document.getElementById('cToastAct');

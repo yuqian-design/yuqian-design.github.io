@@ -12,7 +12,7 @@
 .dcp__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-top: 12px; }
 .dcp__bar p { flex: 1 1 240px; max-width: none; margin: 0; font-size: var(--fs-small); line-height: 1.6; color: var(--t55); }
 .dcp__acts { display: flex; flex-wrap: wrap; gap: 8px; }
-.dcp__act { display: inline-flex; align-items: center; padding: 6px 14px; border-radius: 9999px; border: 1px solid var(--b20); background: transparent; font: inherit; font-size: var(--fs-small); line-height: 1.5; color: var(--t80); cursor: pointer; transition: background var(--ease), color var(--ease), border-color var(--ease); }
+.dcp__act { display: inline-flex; align-items: center; min-height: 40px; padding: 6px 14px; border-radius: 9999px; border: 1px solid var(--b20); background: transparent; font: inherit; font-size: var(--fs-small); line-height: 1.5; color: var(--t80); cursor: pointer; transition: background var(--ease), color var(--ease), border-color var(--ease); }
 .dcp__act:hover { background: var(--t100); color: #000; border-color: var(--t100); }
 .dcp--hero { padding-bottom: 8px; }
 .dcp--hero .dcp__band { background: var(--surface-2); }
@@ -46,6 +46,7 @@
 .case-content--ff .csec .dct__say { max-width: 720px; color: var(--t80); }
 .dct__pane > .dcp { margin-top: 8px; }
 .case-content--ff .csec > .dct + p { margin-top: 20px; }
+@media (min-width: 601px) { .dct__tab { line-height: 22px; } }   
 @media (max-width: 600px) {   
   .dct__tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
   .dct__tab { flex-direction: column; align-items: flex-start; gap: 0; padding: 8px 10px; border-radius: 12px; font-size: 12px; text-align: left; }

@@ -70,6 +70,11 @@ body{font-family:var(--font);background:var(--stage-bg);color:var(--ink-900);-we
 .frame.full .ds-scroll{height:calc(100vh - 32px)}
 .scrim{display:none;position:fixed;inset:0;background:rgba(16,24,40,.45);z-index:99}
 .scrim.on{display:block}
+body.is-full .frame.full{top:56px}
+body.is-full .frame.full .ds-scroll{height:calc(100vh - 72px)}
+body.is-full #enlarge{position:fixed;top:10px;right:16px;z-index:101;color:#344054;background:#fff}
+body.is-full .embed-bar{color:transparent}
+body.is-full .embed-bar>:not(#enlarge){visibility:hidden}
 .ds-scroll{height:840px;overflow-y:auto;scroll-behavior:smooth}
 .ds-scroll::-webkit-scrollbar{width:10px}
 .ds-scroll::-webkit-scrollbar-thumb{background:#d3dade;border-radius:6px;border:3px solid var(--app-bg)}
@@ -1040,7 +1045,7 @@ scroller.addEventListener('scroll',function(){
 
 /* ---- enlarge ---- */
 var frame=document.getElementById('frame'),scrim=document.getElementById('scrim'),eb=document.getElementById('enlarge');
-function toggleFull(){frame.classList.toggle('full');scrim.classList.toggle('on');eb.textContent=frame.classList.contains('full')?'✕ 退出放大':'⛶ 放大体验';}
+function toggleFull(){frame.classList.toggle('full');scrim.classList.toggle('on');document.body.classList.toggle('is-full',frame.classList.contains('full'));eb.textContent=frame.classList.contains('full')?'✕ 退出放大':'⛶ 放大体验';}
 eb.onclick=toggleFull;scrim.onclick=toggleFull;
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&frame.classList.contains('full'))toggleFull();});
 </script>

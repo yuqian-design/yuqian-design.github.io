@@ -88,6 +88,10 @@ img{display:block}
 .frame.full{position:fixed;inset:var(--sp-16);max-width:none;height:auto;z-index:100;border-radius:var(--radius)}
 .scrim{display:none;position:fixed;inset:0;background:var(--embed-scrim);z-index:99}
 .scrim.on{display:block}
+body.is-full .frame.full{top:56px}
+body.is-full #enlarge{position:fixed;top:10px;right:var(--sp-16);z-index:101}
+body.is-full .embed-bar>:not(#enlarge){visibility:hidden}
+body.is-full .embed-bar{color:transparent}
 
 /* ===== sidebar ===== */
 .side{width:var(--dim-288);flex:none;background:var(--sidebar-bg);border-right:1px solid var(--border-soft);display:flex;flex-direction:column;transition:width .18s ease;overflow:hidden}
@@ -2082,8 +2086,11 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closePops();});
 
 /* 全屏体验 */
 const scrim=document.getElementById('scrim'),eb=document.getElementById('enlarge');
-function toggleFull(){const full=frame.classList.toggle('full');scrim.classList.toggle('on',full);eb.textContent=full?'✕ Exit full screen':'⛶ Full screen';}
+function toggleFull(){const full=frame.classList.toggle('full');scrim.classList.toggle('on',full);document.body.classList.toggle('is-full',full);eb.textContent=full?'✕ Exit full screen':'⛶ Full screen';}
 eb.onclick=toggleFull;scrim.onclick=toggleFull;
+var __fullQ='.on,.open,.is-open,.mopen,.yopen,.confirming';
+function __closeTop(){var a=document.querySelectorAll('#apGate.on,#apLogOvl.on');if(!a.length)return false;a[a.length-1].click();return true;}
+document.addEventListener('keydown',function(e){if(e.key!=='Escape'||!frame.classList.contains('full'))return;var n=document.querySelectorAll(__fullQ).length;setTimeout(function(){if(!frame.classList.contains('full'))return;if(document.querySelectorAll(__fullQ).length<n)return;if(__closeTop())return;toggleFull();},0);},true);
 
 /* ===== 日期选择器 · 4 态组件（收起 chip → 展开面板 → 范围日历 → 月份下拉） ===== */
 (function(){
