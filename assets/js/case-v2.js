@@ -1062,6 +1062,20 @@
     return m;
   }
 
+  var HOLD_MS = 400, holdT = 0, holdOn = false, holdDown = false;
+  function holdSet(on) {
+    holdOn = on;
+    qa('#pframe iframe, #pbar').forEach(function (e) { e.style.pointerEvents = on ? 'none' : ''; });
+  }
+  function holdTaps() {
+    holdSet(true); clearTimeout(holdT);
+    holdT = setTimeout(function () { if (!holdDown) holdSet(false); }, HOLD_MS);
+  }
+  window.addEventListener('pointerdown', function () { if (holdOn) holdDown = true; }, { capture: true, passive: true });
+  ['pointerup', 'pointercancel'].forEach(function (t) {
+    window.addEventListener(t, function () { if (holdDown) { holdDown = false; holdTaps(); } }, { capture: true, passive: true });
+  });
+
   function setup(sec) {
     var sc = q('[data-sc]', sec);
     var arts = qa('article.st', sc), N = arts.length;
@@ -1338,7 +1352,32 @@
       setTimeout(function () { if (forced && !anyOpen()) unflat(true); }, 700);
     });
 
-    if (window.matchMedia && window.matchMedia('(hover: hover)').matches) { stage.classList.add('is-click'); stage.addEventListener('click', function () { dockP.click(); }); }
+    var hov = !!(window.matchMedia && window.matchMedia('(hover: hover)').matches), tapOn = V.getAttribute('data-app') !== 'verso';
+    var TAP_PX = 10, TAP_MS = 400, STILL_MS = 120, tap = null, scrT = -1e4;
+    if (hov) stage.classList.add('is-click');
+    if (tapOn) {
+      stage.style.webkitTapHighlightColor = 'transparent';
+      window.addEventListener('scroll', function () { scrT = performance.now(); }, { passive: true });
+      window.addEventListener('pointerdown', function (e) { if (tap && !e.isPrimary) tap.bad = true; }, { capture: true, passive: true });
+      stage.addEventListener('pointerdown', function (e) {
+        if (!e.isPrimary) return;
+        var t = performance.now();
+        tap = e.pointerType === 'mouse' ? null : { x: e.clientX, y: e.clientY, t: t, bad: t - scrT < STILL_MS, ok: false };
+      }, { passive: true });
+      stage.addEventListener('pointermove', function (e) {
+        if (tap && e.isPrimary && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) > TAP_PX) tap.bad = true;
+      }, { passive: true });
+      stage.addEventListener('pointercancel', function () { if (tap) tap.bad = true; }, { passive: true });
+      stage.addEventListener('pointerup', function (e) {
+        if (tap && e.isPrimary) tap.ok = !tap.bad && performance.now() - tap.t <= TAP_MS && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) <= TAP_PX;
+      }, { passive: true });
+    }
+    if (hov || tapOn) stage.addEventListener('click', function () {
+      var g = tap; tap = null;
+      if (g && (NARROW.matches || (!hov && window.innerHeight < 500))) { if (!g.ok) return; holdTaps(); }
+      else if (!hov) return;
+      dockP.click();
+    });
 
     api.pinned = function () { return sec.classList.contains('is-pin'); };
     api.flat = function () { return sec.classList.contains('is-flat'); };

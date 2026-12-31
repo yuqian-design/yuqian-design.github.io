@@ -118,7 +118,7 @@
           <li><strong>Existing tools don’t fit</strong>: traditional OCR only produces a pile of unstructured text; general-purpose chatbots forget the format every turn, so you can’t build a stable process on them.</li>
           <li><strong>What they actually want</strong>: “Put this messy PDF into the Excel template our company already uses.” No existing tool could do that.</li>
         </ul>
-        <figure class="fig"><img src="../../../assets/img/financial-forms/ui-upload.webp" alt="Upload and detection" loading="lazy"><figcaption>Upload a document → the document type is detected and the matching standard template is selected (the document shown is a synthetic sample).</figcaption></figure>
+        <figure class="fig"><img src="../../../assets/img/financial-forms/ui-upload.webp" width="1600" height="1000" alt="Upload and detection" loading="lazy"><figcaption>Upload a document → the document type is detected and the matching standard template is selected (the document shown is a synthetic sample).</figcaption></figure>
       </section>
 
       <section class="csec" id="f2">
@@ -152,10 +152,10 @@
           <article class="ccard ccard--orange"><p class="k">3 Human-in-the-loop</p><h4>Edit Form: the final say goes back to a person before export</h4><p>After extraction you land on an edit page in three parts: company details, line items and totals. You can change values and add or delete rows. The extra step takes about a second, and users no longer have to worry that the AI will export wrong data.</p></article>
         </div>
         <div class="cgrid cgrid--2">
-          <figure class="fig"><img src="../../../assets/img/financial-forms/ui-processing.webp" alt="Processing" loading="lazy"><figcaption>Processing · shows what the agent is doing step by step; you can cancel at any time.</figcaption></figure>
-          <figure class="fig"><img src="../../../assets/img/financial-forms/ui-review.webp" alt="Review" loading="lazy"><figcaption>Review · the original and the extracted results side by side; uncertain fields are flagged.</figcaption></figure>
-          <figure class="fig"><img src="../../../assets/img/financial-forms/ui-review-next.webp" alt="Next field to check" loading="lazy"><figcaption>Review · click “Next” to jump straight to the next field to check.</figcaption></figure>
-          <figure class="fig"><img src="../../../assets/img/financial-forms/ui-export-success.webp" alt="Export" loading="lazy"><figcaption>Export · success panel; you can download again.</figcaption></figure>
+          <figure class="fig"><img src="../../../assets/img/financial-forms/ui-processing.webp" width="1600" height="1000" alt="Processing" loading="lazy"><figcaption>Processing · shows what the agent is doing step by step; you can cancel at any time.</figcaption></figure>
+          <figure class="fig"><img src="../../../assets/img/financial-forms/ui-review.webp" width="1600" height="1000" alt="Review" loading="lazy"><figcaption>Review · the original and the extracted results side by side; uncertain fields are flagged.</figcaption></figure>
+          <figure class="fig"><img src="../../../assets/img/financial-forms/ui-review-next.webp" width="1600" height="1000" alt="Next field to check" loading="lazy"><figcaption>Review · click “Next” to jump straight to the next field to check.</figcaption></figure>
+          <figure class="fig"><img src="../../../assets/img/financial-forms/ui-export-success.webp" width="1600" height="1000" alt="Export" loading="lazy"><figcaption>Export · success panel; you can download again.</figcaption></figure>
         </div>
       </section>
 
@@ -169,8 +169,8 @@
           <tr><td>Security and privacy: sensitive financial data</td><td>All AI calls are routed through backend proxy endpoints; the front end is never allowed to hit the API directly</td><td>Security should be there by default; it isn’t a selling point</td></tr>
         </table></div>
         <div class="cgrid cgrid--2">
-          <figure class="fig"><img src="../../../assets/img/financial-forms/ui-export-menu.webp" alt="Export menu" loading="lazy"><figcaption>Export menu · Excel / CSV / JSON; you get a reminder if some fields are still unchecked.</figcaption></figure>
-          <figure class="fig"><img src="../../../assets/img/financial-forms/ui-samples.webp" alt="Sample documents and standard templates" loading="lazy"><figcaption>The sample documents entry and 6 types of built-in standard templates.</figcaption></figure>
+          <figure class="fig"><img src="../../../assets/img/financial-forms/ui-export-menu.webp" width="1600" height="1000" alt="Export menu" loading="lazy"><figcaption>Export menu · Excel / CSV / JSON; you get a reminder if some fields are still unchecked.</figcaption></figure>
+          <figure class="fig"><img src="../../../assets/img/financial-forms/ui-samples.webp" width="1600" height="1000" alt="Sample documents and standard templates" loading="lazy"><figcaption>The sample documents entry and 6 types of built-in standard templates.</figcaption></figure>
         </div>
       </section>
 
@@ -185,9 +185,9 @@
         <h2>After I rejected the first reskin</h2>
         <p>In November 2026 I used AI to reskin the demo sandbox with the design system from the company website. The result looked worse than before. I rejected that version and had the AI first measure exactly where it looked bad before changing anything.</p>
         <div class="cgrid cgrid--3">
-          <figure class="fig"><img src="../../../assets/img/financial-forms/v0-review.webp" alt="Original review page" loading="lazy"><figcaption>The original review page.</figcaption></figure>
-          <figure class="fig"><img src="../../../assets/img/financial-forms/v1-review.webp" alt="Review page after the first reskin" loading="lazy"><figcaption>First reskin: well over half of the values visible on one screen were gone.</figcaption></figure>
-          <figure class="fig"><img src="../../../assets/img/financial-forms/ui-review.webp" alt="The current review page" loading="lazy"><figcaption>The current review page.</figcaption></figure>
+          <figure class="fig"><img src="../../../assets/img/financial-forms/v0-review.webp" width="638" height="398" alt="Original review page" loading="lazy"><figcaption>The original review page.</figcaption></figure>
+          <figure class="fig"><img src="../../../assets/img/financial-forms/v1-review.webp" width="638" height="398" alt="Review page after the first reskin" loading="lazy"><figcaption>First reskin: well over half of the values visible on one screen were gone.</figcaption></figure>
+          <figure class="fig"><img src="../../../assets/img/financial-forms/ui-review.webp" width="1600" height="1000" alt="The current review page" loading="lazy"><figcaption>The current review page.</figcaption></figure>
         </div>
         <div class="cgrid cgrid--2">
           <article class="ccard"><p class="k">Density</p><h4>The values visible on one screen of the review page dropped from 25 in the original to 6 (1440×900). The cause was carrying the website’s large sizes straight into a tool interface.</h4><p><strong>Fix</strong>: Compact sizes back in the tool interface; large sizes only on the login page.</p><p><strong>Measured after</strong>: Back to 25.</p></article>
@@ -214,15 +214,15 @@
         </table></div>
         <p>Billing is interface and states only: no real payments, no card numbers collected, every page is marked Demo; the prices are example numbers.</p>
         <div class="cgrid cgrid--3">
-          <figure class="fig"><img src="../../../assets/img/financial-forms/st-billing.webp" alt="Plans and usage" loading="lazy"><figcaption>Plans and usage.</figcaption></figure>
-          <figure class="fig"><img src="../../../assets/img/financial-forms/st-pay.webp" alt="Mock checkout" loading="lazy"><figcaption>Mock checkout · you can choose how this payment turns out.</figcaption></figure>
-          <figure class="fig"><img src="../../../assets/img/financial-forms/st-failed.webp" alt="Payment failed" loading="lazy"><figcaption>Payment failed · says nothing was charged; you can try again.</figcaption></figure>
+          <figure class="fig"><img src="../../../assets/img/financial-forms/st-billing.webp" width="1600" height="1000" alt="Plans and usage" loading="lazy"><figcaption>Plans and usage.</figcaption></figure>
+          <figure class="fig"><img src="../../../assets/img/financial-forms/st-pay.webp" width="1600" height="1000" alt="Mock checkout" loading="lazy"><figcaption>Mock checkout · you can choose how this payment turns out.</figcaption></figure>
+          <figure class="fig"><img src="../../../assets/img/financial-forms/st-failed.webp" width="1600" height="1000" alt="Payment failed" loading="lazy"><figcaption>Payment failed · says nothing was charged; you can try again.</figcaption></figure>
         </div>
         <p>Mobile is not the desktop version squeezed narrower: it keeps only one path, quick upload and quick download. The result page marks how many places need checking, and you can download right away.</p>
         <div class="cgrid cgrid--3 cgrid--phones">
-          <figure class="fig"><img src="../../../assets/img/financial-forms/m-upload.webp" alt="Mobile upload page" loading="lazy"><figcaption>Mobile · pick a document.</figcaption></figure>
-          <figure class="fig"><img src="../../../assets/img/financial-forms/m-result.webp" alt="Mobile result page" loading="lazy"><figcaption>Mobile · the result page marks 3 places to check; you can download right away.</figcaption></figure>
-          <figure class="fig"><img src="../../../assets/img/financial-forms/m-billing.webp" alt="Mobile plans and usage" loading="lazy"><figcaption>Mobile · remaining credits and the upgrade entry.</figcaption></figure>
+          <figure class="fig"><img src="../../../assets/img/financial-forms/m-upload.webp" width="780" height="1688" alt="Mobile upload page" loading="lazy"><figcaption>Mobile · pick a document.</figcaption></figure>
+          <figure class="fig"><img src="../../../assets/img/financial-forms/m-result.webp" width="780" height="1688" alt="Mobile result page" loading="lazy"><figcaption>Mobile · the result page marks 3 places to check; you can download right away.</figcaption></figure>
+          <figure class="fig"><img src="../../../assets/img/financial-forms/m-billing.webp" width="780" height="1688" alt="Mobile plans and usage" loading="lazy"><figcaption>Mobile · remaining credits and the upgrade entry.</figcaption></figure>
         </div>
       </section>
 

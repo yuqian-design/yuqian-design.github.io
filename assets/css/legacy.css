@@ -4,3 +4,9 @@
 [class*="mask-size-[958px_2077px]"]{-webkit-mask-size:100% 100%!important;mask-size:100% 100%!important}
 /* 12-28 G1-45：正文换成和顶栏一样的字形后，心语那台小手机里的「现在」在窄屏被挤成竖排；不许折行 */
 .ml-auto[class*="text-[7px]"]{white-space:nowrap;flex-shrink:0}
+/* 12-28 fix8：英文页的说明和段落，最后一个词不单独掉一行。只管英文页；按 16000 宽画的设计帧（缩放的那些）不动。
+   一般段落用 pretty，两三行的短说明用 balance；不改字号、行高、宽度 */
+:host(:lang(en)) p:not([style*="scale("] *),
+:host(:lang(en)) .border-t > .justify-between > span{text-wrap:pretty}
+:host(:lang(en)) p:is([class~="text-[14px]"],[class~="text-[15px]"],.t-13[class~="leading-[1.7]"],.t-13 + .t-13,.t-18[class~="leading-[1.8]"],.items-start > *,.p-7 > .leading-relaxed):not([style*="scale("] *){text-wrap:balance}
+@media (min-width:768px){:host(:lang(en)) p.leading-relaxed{text-wrap:balance}}
