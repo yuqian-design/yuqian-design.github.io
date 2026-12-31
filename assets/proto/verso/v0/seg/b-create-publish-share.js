@@ -517,7 +517,7 @@
           pillDark('40000334:73461', 16, 752, 106, { to: '40000334:72791', t: 'custom', fn: viaBlack, label: 'Library' }),
           closeX('40000334:73450', '40000334:72791', VIA_BLACK)
         ] },
-      { id: '40000770:160578', alias: '05-confirm', name: '05 确认页 · 统一写法 · 拍照 · 试点 1213', w: 402, h: 874, img: 'img/40000770-160578.webp', main: 42, group: G4P, dark: true,
+      { id: '40000770:160578', alias: '05-confirm', name: '05 确认页 · 统一写法 · 拍照 · 试点 1213', w: 402, h: 874, img: 'img/40000770-160578.jpg', main: 42, group: G4P, dark: true,
         fn: autoCut,
         layers: [ { id: 'card', node: '40000770:160587', x: 41, y: 340, w: 320, h: 213, img: 'img/40000770-160587.webp', hidden: true } ],
         hotspots: [
@@ -538,7 +538,7 @@
           { on: 'key', key: 'Escape', to: 'back', fallback: '40000334:72791', label: 'Esc = ✕（B5-17）' }
         ] },
 
-      { id: '40000334:73251', alias: '05-files', name: '05 Files · 浏览与页内选择', w: 402, h: 874, img: 'img/40000334-73251.webp', group: G4F, fn: withPick(),
+      { id: '40000334:73251', alias: '05-files', name: '05 Files · 浏览与页内选择', w: 402, h: 874, img: 'img/40000334-73251.jpg', group: G4F, fn: withPick(),
         hotspots: [
           { node: '40000334:73269', x: 16, y: 291, w: 370, h: 88, kind: 'row', radius: 16, to: '40000772:264775', t: 'swap', region: ROWS, label: 'Sarah Mitchell.jpg' },
           { node: '40000334:73277', x: 16, y: 391, w: 370, h: 88, kind: 'row', radius: 16, to: '40000772:264920', t: 'swap', region: ROWS, label: 'Flowtica card.png' },
@@ -547,7 +547,7 @@
           cancelHot({ node: '40000785:540689', x: 16, y: 74, w: 85, h: 44, kind: 'pill', to: C03C, t: 'fade', label: 'Cancel（回打开面板的那一页）' }),
           cancelHot({ on: 'key', key: 'Escape', to: C03C, t: 'fade', label: 'Esc = Cancel（B5-17）' })
         ] },
-      { id: '40000772:264775', alias: '05-files-picked-thumb', name: '05 Files · 已选择 · 缩略图', w: 402, h: 874, img: 'img/40000772-264775.webp', group: G4F, fn: withPick(),
+      { id: '40000772:264775', alias: '05-files-picked-thumb', name: '05 Files · 已选择 · 缩略图', w: 402, h: 874, img: 'img/40000772-264775.jpg', group: G4F, fn: withPick(),
         layers: [ { id: 'cancel', x: 13, y: 71, w: 104, h: 50, img: 'img/R3V_05_Cancel_Files.webp' } ],
         hotspots: [
           primary('40000772:264816', 778, { to: '40000772:264717', t: 'fade', label: 'Read card' }),
@@ -557,7 +557,7 @@
           tab('40000772:264785', 140, { to: '40000334:72791', t: 'swap', region: TABS, label: 'Photo Library' }),
           cancelHot({ node: '40000772:264780', x: 16, y: 74, w: 85, h: 44, kind: 'pill', to: C03C, t: 'fade', label: 'Cancel（回打开面板的那一页）' })
         ] },
-      { id: '40000772:264920', alias: '05-png-picked-thumb', name: '05 Files · PNG 已选择 · 缩略图', w: 402, h: 874, img: 'img/40000772-264920.webp', group: G4F, fn: withPick(),
+      { id: '40000772:264920', alias: '05-png-picked-thumb', name: '05 Files · PNG 已选择 · 缩略图', w: 402, h: 874, img: 'img/40000772-264920.jpg', group: G4F, fn: withPick(),
         layers: [ { id: 'cancel', x: 13, y: 71, w: 104, h: 50, img: 'img/R3V_05_Cancel_Files.webp' } ],
         hotspots: [
           primary('40000772:264956', 778, { to: '40000334:72904', t: 'fade', label: 'Read card → 05b 读卡 → 05k 只认出一部分（FV，V1-22 乙）' }),
@@ -567,7 +567,7 @@
           tab('40000772:264930', 140, { to: '40000334:72791', t: 'swap', region: TABS, label: 'Photo Library' }),
           cancelHot({ node: '40000772:264925', x: 16, y: 74, w: 85, h: 44, kind: 'pill', to: C03C, t: 'fade', label: 'Cancel（回打开面板的那一页）' })
         ] },
-      { id: '40000772:261838', alias: '05h', name: '05h Files · 选了不支持的文件', w: 402, h: 874, img: 'img/40000772-261838.webp', group: G4F,
+      { id: '40000772:261838', alias: '05h', name: '05h Files · 选了不支持的文件', w: 402, h: 874, img: 'img/40000772-261838.jpg', group: G4F,
         layers: [ { id: 'cancel', x: 13, y: 71, w: 104, h: 50, img: 'img/R3V_05h_Cancel_Files暗.webp' } ],
         hotspots: [
           { node: '40000772:261987', x: 48, y: 498, w: 306, h: 52, kind: 'primary', radius: 20, to: '40000334:73251', t: 'alert', panel: { x: 32, y: 286, w: 338, h: 288 }, reverse: true, label: 'Choose another file' },
@@ -597,7 +597,7 @@
           pillDark('40000772:277833', 145, 652, 112, { label: 'Flash off（只按下）' }),
           closeX('40000772:277821', '40000334:72791', VIA_BLACK)
         ] },
-      { id: '40000772:277884', alias: '05s', name: '05s LinkedIn QR · 已填进 LinkedIn 一栏', w: 402, h: 874, img: 'img/40000772-277884.webp', group: G4Q,
+      { id: '40000772:277884', alias: '05s', name: '05s LinkedIn QR · 已填进 LinkedIn 一栏', w: 402, h: 874, img: 'img/40000772-277884.jpg', group: G4Q,
         hotspots: [
           { node: 'I40000772:277885;40000046:75718;1042:47798', x: 0, y: 64, w: 56, h: 44, kind: 'icon', radius: 12, to: C03C, fallback: C03C, t: 'push', reverse: true, label: '返回 → 03 编辑页' },
           pill('40000772:277986', 279, 148, 95, { label: 'Undo（没有结果帧，只按下）' }),
@@ -622,7 +622,7 @@
           pillDark('40000334:72919', 160, 532, 82, { to: 'back', label: 'Cancel' }),
           backChev('40000334:72905', 'back')
         ] },
-      { id: '40000334:72939', alias: '05c', name: '05c 识别结果 · 已回填 + Undo', w: 402, h: 874, img: 'img/40000334-72939.webp', group: G4R,
+      { id: '40000334:72939', alias: '05c', name: '05c 识别结果 · 已回填 + Undo', w: 402, h: 874, img: 'img/40000334-72939.jpg', group: G4R,
         layers: [
           { id: 'banner', node: '40000334:72944', x: 16, y: 150, w: 370, h: 72, img: 'img/40000334-72944.webp' },
           { id: 'fName', node: '40000334:72950', x: 16, y: 246, w: 370, h: 74, img: 'img/40000334-72950.webp' },
@@ -655,14 +655,14 @@
           { node: 'I40000334:73467;40000046:75737', x: 346, y: 64, w: 44, h: 44, kind: 'icon', radius: 'half', tone: 'dark', label: '⋯（只按下）' }
         ] },
 
-      { id: K05, alias: '05k', name: '05k 识别结果 · 只认出一部分', w: 402, h: 874, img: 'img/40000772-273856.webp', group: G4R,
+      { id: K05, alias: '05k', name: '05k 识别结果 · 只认出一部分', w: 402, h: 874, img: 'img/40000772-273856.jpg', group: G4R,
         hotspots: [
           backChev('I40000772:273858;40000046:75718;1042:47798', H01B, 'fade'),
           pill('40000772:273865', 279, 170, 95, { to: '40000334:73475', t: 'fade', label: 'Undo' }),
           primary('40000772:273887', 788, { to: '40000334:73464', t: 'fade', label: 'View photo card' })
         ] },
-      { id: '40000772:277361', alias: '05m', name: '05m Auto-Cut · 没找到边', w: 402, h: 874, img: 'img/40000772-277361.webp', group: G4S },
-      { id: '40000334:73008', alias: '05e', name: '05e 从照片创建 · 处理失败', w: 402, h: 874, img: 'img/40000334-73008.webp', group: G4S },
+      { id: '40000772:277361', alias: '05m', name: '05m Auto-Cut · 没找到边', w: 402, h: 874, img: 'img/40000772-277361.jpg', group: G4S },
+      { id: '40000334:73008', alias: '05e', name: '05e 从照片创建 · 处理失败', w: 402, h: 874, img: 'img/40000334-73008.jpg', group: G4S },
       { id: '40000334:73025', alias: '05f', name: '05f 已有 4 张 · Toast', w: 402, h: 874, img: 'img/40000334-73025.webp', group: G4S },
       { id: '40000334:72972', alias: '05d-black', name: '05d 照片卡预览 · 黑底 · ⋯', w: 402, h: 874, img: 'img/40000334-72972.webp', group: G4S },
       { id: '40000334:73146', name: 'Card image · Saved successfully', w: 402, h: 874, img: 'img/40000334-73146.webp', group: G4S },
@@ -681,13 +681,13 @@
       { id: V4, alias: 'V4', shell: 'none', name: 'V4 设备 · 更新中（刷新）', w: 402, h: 874, img: 'img/40000277-66834.jpg', main: 50, group: G5,
         fn: v4Dots,
         hotspots: [ { on: 'timer', ms: 1800, to: V1, t: 'custom', fn: inkFlip, main: true, label: '刷完（Ink flip）' } ] },
-      { id: V1, alias: 'V1', shell: 'none', name: 'V1 设备 · 佩戴态 · 名片', w: 402, h: 874, img: 'img/40000277-66822.webp', main: 51, group: G5,
+      { id: V1, alias: 'V1', shell: 'none', name: 'V1 设备 · 佩戴态 · 名片', w: 402, h: 874, img: 'img/40000277-66822.jpg', main: 51, group: G5,
         hotspots: [
           { on: 'timer', ms: 2500, to: H01D, t: 'duo', duo: { step: 'back' }, dir: 'left', main: true, label: '停 2.5 秒回到手机（修补五 P3）' },
           hs(V1, { node: '40000277:66823', f: { x: 62, y: 58, w: 438, h: 656 }, kind: 'card', radius: 4, to: H01D, t: 'duo', duo: { step: 'back' }, dir: 'left', label: '回到手机（点墨水屏）' }),
           hs(V1, { node: '40000277:66825', f: { x: 550, y: 66, w: 50, h: 122 }, kind: 'icon', radius: 8, to: V2, t: 'fade', label: '短按侧键' })
         ] },
-      { id: '40000772:192413', alias: 'V4b', shell: 'none', name: 'V4b 设备 · 更新失败', w: 402, h: 874, img: 'img/40000772-192413.webp', group: G5 },
+      { id: '40000772:192413', alias: 'V4b', shell: 'none', name: 'V4b 设备 · 更新失败', w: 402, h: 874, img: 'img/40000772-192413.jpg', group: G5 },
       { id: '40000277:66838', alias: 'V5', shell: 'none', name: 'V5 联动分镜 · App 更新 → 设备刷新', w: 402, h: 874, img: 'img/40000277-66838.webp', group: G5 },
       { id: '40000277:66862', alias: 'V5b', shell: 'none', name: 'V5b 联动分镜 · 更新成功 → 设备新卡面', w: 402, h: 874, img: 'img/40000277-66862.webp', group: G5 },
       { id: '40000277:67127', alias: 'V8', shell: 'none', name: 'V8 设备链路图 · 侧键闭环 + 与 App 的联动节点', w: 402, h: 874, img: 'img/40000277-67127.webp', group: G5 },
@@ -701,7 +701,7 @@
           pill('40000277:66167', 207, 577, 160, { cursor: 'default', fn: function () {}, tab: false, tip: 'Opens the share sheet', tipPhone: true, label: 'Share…（系统分享面板有人脸照片，不放；只按下 + 名字提示）' }),
           backChev('I40000277:66148;40000046:75718;1042:47798', 'back')
         ] },
-      { id: '40000277:67078', alias: '02d', name: '02d Wallet 通行证 · 添加面板', w: 402, h: 874, img: 'img/40000277-67078.webp', group: G6,
+      { id: '40000277:67078', alias: '02d', name: '02d Wallet 通行证 · 添加面板', w: 402, h: 874, img: 'img/40000277-67078.jpg', group: G6,
         fn: function (ctx) {
           var e = ctx.el;
           e.addEventListener('click', function (ev) {
@@ -714,7 +714,7 @@
           { node: 'I40000277:67123;40000061:93539;40000277:67109;5553:33054;40000277:67106', x: 325, y: 78, w: 61, h: 44, kind: 'pill', tone: 'dark', vb: 'add', to: 'back', fallback: '40000277:66145', label: 'Add（收回到 02，按钮变 View in Wallet）' },
           ESC_BACK
         ] },
-      { id: V2, alias: 'V2', shell: 'none', name: 'V2 设备 · 扫码态', w: 402, h: 874, img: 'img/40000277-66826.webp', group: G6,
+      { id: V2, alias: 'V2', shell: 'none', name: 'V2 设备 · 扫码态', w: 402, h: 874, img: 'img/40000277-66826.jpg', group: G6,
         hotspots: [
           hs(V2, { node: '40000277:66827', f: { x: 62, y: 58, w: 438, h: 656 }, kind: 'card', radius: 4, to: V3, t: 'fade', label: '对方碰一下' }),
           hs(V2, { node: '40000277:66826', f: { x: 550, y: 66, w: 50, h: 122 }, kind: 'icon', radius: 8, to: V1, t: 'fade', label: '短按侧键' })
@@ -725,14 +725,14 @@
         hotspots: [
           hs(V3, { node: '40000277:66831', f: { x: 62, y: 58, w: 438, h: 656 }, kind: 'card', radius: 4, to: '40000277:67252', t: 'push', label: '对方手机打开' })
         ] },
-      { id: '40000277:67252', alias: 'L1', name: 'L1 加载 · 墨迹扩散', w: 402, h: 874, img: 'img/40000277-67252.webp', main: 61, group: G6,
+      { id: '40000277:67252', alias: 'L1', name: 'L1 加载 · 墨迹扩散', w: 402, h: 874, img: 'img/40000277-67252.jpg', main: 61, group: G6,
         shellStyle: OTHER_PHONE, fn: l1Ink,
         layers: [
           { id: 'blank', x: 0, y: 0, w: 402, h: 874, img: 'img/VB_L1_网页还没画出来.webp' },
-          { id: 'ink', x: 0, y: 0, w: 402, h: 874, img: 'img/40000277-67058.webp', hidden: true }
+          { id: 'ink', x: 0, y: 0, w: 402, h: 874, img: 'img/40000277-67058.jpg', hidden: true }
         ],
         hotspots: [ { on: 'timer', ms: 1600, to: '40000277:67058', t: 'fade', dur: M('replace', 200), main: true, label: '加载完' } ] },
-      { id: '40000277:67058', alias: '08', name: '08 Bio Page · 对方视角 · 手机网页', w: 402, h: 874, img: 'img/40000277-67058.webp', main: 62, group: G6,
+      { id: '40000277:67058', alias: '08', name: '08 Bio Page · 对方视角 · 手机网页', w: 402, h: 874, img: 'img/40000277-67058.jpg', main: 62, group: G6,
         shellStyle: OTHER_PHONE,
         hotspots: [
           primary('40000277:67069', 322, { to: H01J, t: 'custom', fn: savedThenHandoff, dir: 'left', main: true, label: 'Save Contact：回到自己的手机 01j 对方已打开' }),
@@ -743,8 +743,8 @@
           { node: 'I40000277:67071;40000091:15293', x: 24, y: 658, w: 354, h: 56, kind: 'row', radius: 12, cursor: 'default', fn: function () {}, tab: false, tip: 'Opens WhatsApp', tipPhone: true, label: 'WhatsApp（只按下 + 名字提示）' },
           { node: 'I40000277:67071;40000091:15314', x: 24, y: 722, w: 354, h: 56, kind: 'row', radius: 12, cursor: 'default', fn: function () {}, tab: false, tip: 'Opens Calendly', tipPhone: true, label: 'Calendly（只按下 + 名字提示）' }
         ] },
-      { id: '40000277:66172', alias: '02b', name: '02b Share card · Opens = Contact', w: 402, h: 874, img: 'img/40000277-66172.webp', group: G6 },
-      { id: '40000277:66201', alias: '02c', name: '02c Share card · Opens = Custom Link', w: 402, h: 874, img: 'img/40000277-66201.webp', group: G6 },
+      { id: '40000277:66172', alias: '02b', name: '02b Share card · Opens = Contact', w: 402, h: 874, img: 'img/40000277-66172.jpg', group: G6 },
+      { id: '40000277:66201', alias: '02c', name: '02c Share card · Opens = Custom Link', w: 402, h: 874, img: 'img/40000277-66201.jpg', group: G6 },
       { id: '40000277:67352', alias: '08b', name: '08b Bio Page · 旧链接失效', w: 402, h: 874, img: 'img/40000277-67352.webp', group: G6 }
     ]
   });

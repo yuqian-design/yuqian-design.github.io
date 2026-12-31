@@ -28,13 +28,13 @@
   function M(s, l) { return '400 ' + s + 'px/' + l + 'px var(--vf-serif)'; }
   var NW = 'white-space:nowrap;', ME = 'persona-eink.webp';
   var FACES = [
-    { id: 'portrait', n: 'Portrait', o: 'p', h: function () { return P(ME, 48, 48, 432, 432, 'object-fit:cover')
+    { id: 'portrait', n: 'Portrait', o: 'p', h: function () { return (CF.nophoto ? R(48, 48, 432, 432, '#C1B9B6') : P(ME, 48, 48, 432, 432, 'object-fit:cover'))
       + '<div class="vst" style="left:48px;top:496px;width:290px;gap:4px">' + FL('name', A(700, 58, 70), INK) + FL('title', A(700, 30, 30), INK, 'letter-spacing:-.6px') + '</div>' + Q(352, 519, 128, 105)
       + '<div class="vst" style="left:48px;top:686px;width:432px;gap:8px">' + FL('company', A(400, 26, 31), INK) + FL('slogan', A(400, 26, 31), INK) + '</div>'; } },
     { id: 'bc1', n: 'BC1', o: 'l', bg: 'var(--vpaper2)', h: function () { return P('bc1-spheres.webp', 554, 26, 238, 446)
       + X('TURNING CONVERSATIONS INTO DECISIONS', 40, 42, I(400, 14, 17), '#5a5a5a', 'letter-spacing:1.68px;' + NW)
       + T('company', 40, 116, I(600, 24, 29), '#1a1a1a', NW) + T('slogan', 40, 166, I(400, 18, 22), '#1a1a1a', NW) + T('name', 36, 254, M(52, 65), '#1a1a1a', 'max-width:500px;' + NW)
-      + R(40, 370, 300, 34, '#121212') + T('title', 50, 376, I(400, 18, 22), '#fff', 'letter-spacing:.72px;text-transform:uppercase;' + NW); } },
+      + (fv('title') ? R(40, 370, 300, 34, '#121212') : '') + T('title', 50, 376, I(400, 18, 22), '#fff', 'letter-spacing:.72px;text-transform:uppercase;' + NW); } },
     { id: 'text', n: 'Text', o: 'p', h: function () { return '<div class="vst" style="left:58px;top:48px;width:422px">' + FL('company', A(700, 24, 28), INK) + '<i style="height:68px"></i>' + FL('name', A(700, 96, 111), INK) + '<i style="height:24px"></i>'
       + FL('title', A(700, 36, 42), INK) + '<i style="height:12px"></i>' + FL('company', A(400, 28, 33), INK) + '<i style="height:36px"></i>' + FL('slogan', A(400, 30, 35), INK) + '</div>'
       + R(58, 600, 422, 2, INK) + X('Scan to<br>connect', 58, 652, A(700, 26, 31), INK) + Q(352, 619, 128, 105); } },
@@ -69,6 +69,7 @@
       + '<div class="vst" style="left:48px;top:420px;width:192px">' + FL('slogan', I(300, 22, 28), '#5a5a58') + '</div>' + Q(320, 584, 160, 160); } }
   ];
   var BY = {}; FACES.forEach(function (f) { BY[f.id] = f; });
+  BY.photo = { id: 'photo', n: 'Photo card', o: 'p', h: function () { return '<img class="vp" src="' + BASE + 'assets/proto/verso/v0/img/Y4_卡面_照片卡.jpg" alt="" draggable="false" style="left:0;top:0;width:528px;height:792px">'; } };
 
   function el(tag, cls, html) { var e = D.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
   function faceNode(id, flat, ff) {
@@ -153,10 +154,18 @@
       this.ring.style.display = o.ring ? 'block' : 'none'; if (o.ring) this.ring.style.setProperty('--r', o.ring + 'px');
     },
     commit: function () { if (this.pend) { this.cur.replaceChildren(this.pend); this.pend = null; } this.nw.replaceChildren(); this.ghk = ''; this.gh.replaceChildren(); this.paint({}); },
+    shrink: function () {
+      var n = this.pend && this.pend.querySelector('.vst [data-f="name"]'); if (!n || this.face !== 'portrait' || this.state !== 'card' || this.host.id !== 'vHero') return;
+      if (n._f && n._k && n._k !== 1) n.style.font = n._f[1] + ' ' + n._f[2] + 'px/' + n._f[3] + 'px var(' + n._f[4] + ')';
+      this.nw.style.display = 'block'; n.style.overflowWrap = 'normal';
+      for (var z = 58; z > (n.scrollWidth > 290 ? 24 : 30) && (n.offsetHeight > z * 2.5 || n.scrollWidth > 290); z -= 2) n.style.font = A(700, z - 2, Math.round((z - 2) * 1.2));
+      if (n.scrollWidth > 290) n.style.maxWidth = Math.ceil(n.scrollWidth * .55) + 'px';
+      n.style.overflowWrap = '';
+    },
     go: function (state, how, o) {
       o = o || {}; var me = this, id = ++this.n;
       this.commit(); if (o.face) this.face = o.face;
-      this.state = state; this.pend = this.node(state); this.nw.replaceChildren(this.pend); this.host.setAttribute('data-vd', state);
+      this.state = state; this.pend = this.node(state); this.nw.replaceChildren(this.pend); this.host.setAttribute('data-vd', state); this.shrink();
       var tl = TL[RM.matches && how !== 'cut' ? 'full' : how] || TL.full, sp = o.speed || 1, t0 = 0;
       if (how !== 'cut') this.flips++;
       return new Promise(function (res) {

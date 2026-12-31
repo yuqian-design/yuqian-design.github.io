@@ -64,25 +64,35 @@
   new MutationObserver(rig).observe(frameBox, { attributes: true, attributeFilter: ['class'] });
   W.addEventListener('load', hfit);
   var last = '', pub = false;
-  function heroTo(a) {
+  var PAIR = /^00(d|i)/, NOCONN = ['40000287:69599', '40000291:73085'], FIRST = ['00d-first', '01-first', '03-first'];
+  function heroTo(a, id) {
     if (a === last) return; var was = last; last = a;
-    if (a === '00d-first') pub = false; else if (a === 'V1' || a === '01d') pub = true;
-    if (pub && a === '00 第二层') return;
-    if (pub && a === '00') { if (hero.state !== 'card') hero.go('card', 'full'); return; }
-    if (/^00/.test(a)) { if (hero.state !== 'pair') hero.go('pair', 'full'); return; }
+    if (FIRST.indexOf(a) >= 0) pub = false; else if (a === 'V1' || a === '01d') pub = true;
+    if (PAIR.test(a) || NOCONN.indexOf(id) >= 0) { if (hero.state !== 'pair') hero.go('pair', 'full'); return; }
+    if (/^00/.test(a)) { var dev = unsent ? 'home' : 'card'; if (hero.state !== dev) hero.go(dev, 'full'); return; }
     if (a === 'V4') { hero.go('upd', 'full'); return; }
     if (a === 'V1') { hero.go('card', hero.state === 'qr' ? 'checker' : hero.state === 'upd' ? 'print' : 'full'); return; }
     if (a === 'V2') { hero.go('qr', 'checker'); return; }
     if (a === 'V3' || (a === 'L1' && was === 'V3')) { if (hero.state !== 'nfc') hero.go('nfc', 'ripple'); return; }
     if (a === '08' || a === 'L1' || a === '08b') return;
-    var done = ['01d', '01j', '02', '02b', '02c', '02d'].indexOf(a) >= 0, want = done || pub ? 'card' : 'home';
+    var done = ['01d', '01j', '02', '02b', '02c', '02d'].indexOf(a) >= 0, want = (done || pub) && !unsent ? 'card' : 'home';
     if (a === '01e' || a === '01f' || a === '01k' || a === '01i') want = hero.state === 'pair' || hero.state === 'upd' ? want : hero.state;
     if (hero.state !== want) hero.go(want, 'full');
+  }
+  var FACE = { port: 'portrait', bc1: 'bc1', photo: 'photo' }, heroKey = '', unsent = false;
+  function heroCard(c) {
+    unsent = !(c && c.d); if (unsent) { pub = false; return; }
+    var f = {}, k; for (k in VD.defaults) f[k] = VD.defaults[k];
+    f.name = c.d.name; f.title = c.d.job; f.company = c.d.co; f.slogan = c.d.slo; f.nophoto = !c.photo;
+    k = JSON.stringify([f, c.face]); if (k === heroKey) return; var first = !heroKey && c.face === 'port' && c.photo && f.name === VD.defaults.name && f.company === VD.defaults.company; heroKey = k;
+    hero.ff = f; hero.face = FACE[c.face] || 'portrait';
+    if (!first && (hero.state === 'card' || hero.state === 'qr')) hero.go(hero.state, 'full');
   }
   W.addEventListener('message', function (e) {
     if (!frame.contentWindow || e.source !== frame.contentWindow || !e.data || e.data.app !== 'verso') return;
     if (e.data.type === 'proto-rig-ready') rig();
-    else if (e.data.type === 'proto-step' && e.data.alias) { heroTo(e.data.alias); if (!rigOn) rig(); }
+    else if (e.data.type === 'proto-step' && e.data.alias) { heroTo(e.data.alias, e.data.id); if (!rigOn) rig(); }
+    else if (e.data.type === 'proto-card') heroCard(e.data.sent);
   });
 
   var backY = null, backEl = null, left = false, ret2 = el('div', 'ret on-night', '<button type="button" class="ret__go"></button><button type="button" class="ret__x" aria-label="关闭">✕</button>');
