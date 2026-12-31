@@ -15,6 +15,14 @@
   var IMG = VD.img, ROOT = IMG.replace('assets/img/work/verso/v3/', ''), KP = ROOT + 'assets/img/work/verso/kp/';
   function seen(elm, fn, opt) {
     if (!elm || !W.IntersectionObserver) { if (elm) fn(true); return; }
+    if (opt && opt.fit) {
+      var th = opt.threshold, was = null, steps = [th]; for (var s = 0; s <= 20; s++) steps.push(s / 20);
+      new IntersectionObserver(function (es) { es.forEach(function (e) {
+        var h = e.boundingClientRect.height, vh = W.innerHeight, on = e.isIntersecting && (th * h > vh * .9 ? e.intersectionRect.height >= vh * .6 : e.intersectionRatio >= th);
+        if (on !== was) { was = on; fn(on, e); }
+      }); }, { threshold: steps }).observe(elm);
+      return;
+    }
     new IntersectionObserver(function (es) { es.forEach(function (e) { fn(e.isIntersecting, e); }); }, opt || { threshold: .35 }).observe(elm);
   }
   function smooth(y) { W.scrollTo({ top: Math.max(0, Math.round(y)), behavior: CALM() ? 'instant' : 'smooth' }); }
@@ -55,17 +63,20 @@
   if (W.ResizeObserver) new ResizeObserver(hfit).observe(cover); else W.addEventListener('resize', hfit);
   new MutationObserver(rig).observe(frameBox, { attributes: true, attributeFilter: ['class'] });
   W.addEventListener('load', hfit);
-  var last = '';
+  var last = '', pub = false;
   function heroTo(a) {
     if (a === last) return; var was = last; last = a;
+    if (a === '00d-first') pub = false; else if (a === 'V1' || a === '01d') pub = true;
+    if (pub && a === '00 第二层') return;
+    if (pub && a === '00') { if (hero.state !== 'card') hero.go('card', 'full'); return; }
     if (/^00/.test(a)) { if (hero.state !== 'pair') hero.go('pair', 'full'); return; }
     if (a === 'V4') { hero.go('upd', 'full'); return; }
     if (a === 'V1') { hero.go('card', hero.state === 'qr' ? 'checker' : hero.state === 'upd' ? 'print' : 'full'); return; }
     if (a === 'V2') { hero.go('qr', 'checker'); return; }
     if (a === 'V3' || (a === 'L1' && was === 'V3')) { if (hero.state !== 'nfc') hero.go('nfc', 'ripple'); return; }
     if (a === '08' || a === 'L1' || a === '08b') return;
-    var done = ['01d', '01j', '02', '02b', '02c', '02d'].indexOf(a) >= 0, want = done ? 'card' : 'home';
-    if (a === '01e' || a === '01f' || a === '01k' || a === '01i') want = hero.state === 'pair' ? 'home' : hero.state === 'upd' ? 'home' : hero.state;
+    var done = ['01d', '01j', '02', '02b', '02c', '02d'].indexOf(a) >= 0, want = done || pub ? 'card' : 'home';
+    if (a === '01e' || a === '01f' || a === '01k' || a === '01i') want = hero.state === 'pair' || hero.state === 'upd' ? want : hero.state;
     if (hero.state !== want) hero.go(want, 'full');
   }
   W.addEventListener('message', function (e) {
@@ -74,20 +85,54 @@
     else if (e.data.type === 'proto-step' && e.data.alias) { heroTo(e.data.alias); if (!rigOn) rig(); }
   });
 
-  var backY = null, backEl = null, ret2 = el('div', 'ret on-night', '<button type="button" class="ret__go"></button><button type="button" class="ret__x" aria-label="关闭">✕</button>');
+  var backY = null, backEl = null, left = false, ret2 = el('div', 'ret on-night', '<button type="button" class="ret__go"></button><button type="button" class="ret__x" aria-label="关闭">✕</button>');
   ret2.hidden = true; V.appendChild(ret2);
+  var ret1 = V.querySelector('.ret'); if (ret1 === ret2) ret1 = null;
+  if (ret1 && W.MutationObserver) new MutationObserver(function () { if (!ret1.hidden) ret2.hidden = true; }).observe(ret1, { attributes: true, attributeFilter: ['hidden'] });
+  var area2 = 0;
+  function hit2(r, dy) {
+    function on(q, m) { return q.width > 0 && q.left < r.right + m && q.right > r.left - m && q.top + dy < r.bottom + m && q.bottom + dy > r.top - m; }
+    var els = V.querySelectorAll('button, a[href]'), i, n, pe, pr, rs, q, hit = false; area2 = 0;
+    for (i = 0; i < els.length; i++) {
+      if (ret2.contains(els[i]) || els[i].closest('[hidden]')) continue;
+      q = els[i].getBoundingClientRect(); if (!on(q, 4)) continue;
+      hit = true; area2 += Math.max(0, Math.min(q.right, r.right) - Math.max(q.left, r.left)) * Math.max(0, Math.min(q.bottom + dy, r.bottom) - Math.max(q.top + dy, r.top));
+    }
+    if (hit) return 2;
+    var tw = D.createTreeWalker(V, NodeFilter.SHOW_TEXT), rg = D.createRange();
+    while ((n = tw.nextNode())) {
+      pe = n.parentElement; if (!/\S/.test(n.textContent) || !pe || ret2.contains(n) || pe.closest('[hidden], #pvw')) continue;
+      pr = pe.getBoundingClientRect(); if (pr.bottom + dy < r.top - 4 || pr.top + dy > r.bottom + 4) continue;
+      rg.selectNodeContents(n); rs = rg.getClientRects();
+      for (i = 0; i < rs.length; i++) if (on(rs[i], 4)) return 1;
+    }
+    return 0;
+  }
+  function place2() {
+    var offs = [24, 12, 0], best = 24, bs = 9, ba = 0, dy = W.scrollY, i, s;
+    for (i = 0; i < offs.length; i++) {
+      ret2.style.bottom = offs[i] + 'px'; s = hit2(ret2.getBoundingClientRect(), dy);
+      if (s === 0) return;
+      if (s < bs || (s === 2 && bs === 2 && area2 < ba)) { bs = s; ba = area2; best = offs[i]; }
+      if (i === 2 && bs > 0) offs.push(60, 72, 84, 96, 108, 120, 132);
+    }
+    ret2.style.bottom = best + 'px';
+  }
   function openProto(alias, from, name) {
     var win = frame.contentWindow; if (!win) return;
     var full = $('[data-act="full"]', V);
-    backY = W.scrollY; backEl = from;
+    backY = W.scrollY; backEl = from; left = false;
     win.postMessage({ type: 'proto-go', to: alias }, '*');
     if (W.innerWidth < 768 && full && !full.hidden) { full.click(); return; }
-    $('.ret__go', ret2).textContent = '↩ 回到刚才读的地方' + (name ? ' · ' + name : '');
-    ret2.hidden = false; ret2.style.bottom = '72px'; smooth(0);
+    $('.ret__go', ret2).textContent = '↩ 回到刚才读的地方';
+    if (ret1 && !ret1.hidden) { var x1 = ret1.querySelector('.ret__x'); if (x1) x1.click(); }
+    ret2.hidden = false; place2(); smooth(0);
   }
   $('.ret__go', ret2).addEventListener('click', function () { ret2.hidden = true; if (backY != null) { W.scrollTo({ top: backY, behavior: 'instant' }); if (backEl) backEl.focus({ preventScroll: true }); } });
   $('.ret__x', ret2).addEventListener('click', function () { ret2.hidden = true; });
-  W.addEventListener('scroll', function () { if (!ret2.hidden && backY != null && W.scrollY > Math.max(W.innerHeight, backY - 200)) ret2.hidden = true; }, { passive: true });
+  var rz2 = 0;
+  W.addEventListener('resize', function () { if (ret2.hidden) return; clearTimeout(rz2); rz2 = setTimeout(function () { if (!ret2.hidden) place2(); }, 120); });
+  W.addEventListener('scroll', function () { if (ret2.hidden || backY == null) return; if (W.scrollY <= Math.max(W.innerHeight, backY - 200)) left = true; else if (left) ret2.hidden = true; }, { passive: true });
   V.addEventListener('click', function (e) { var b = e.target.closest('[data-proto]'); if (b) openProto(b.getAttribute('data-proto'), b, (b.querySelector('b') || {}).textContent); });
 
   W.CUE_PAGE = [
@@ -143,7 +188,7 @@
     function next() { clearTimeout(tmr); if (!auto || !vis) return; tmr = setTimeout(function () { show((q + 1) % 3); next(); }, 5600); }
     btns.forEach(function (b, i) { ['click', 'pointerenter', 'focus'].forEach(function (t) { b.addEventListener(t, function (e) { if (t === 'pointerenter' && e.pointerType !== 'mouse') return; auto = false; clearTimeout(tmr); if (q !== i || t === 'click') show(i); }); }); });
     setCut(50);
-    seen(sec, function (inn) { vis = inn; if (inn) { show(q); next(); } else { clearTimeout(tmr); clearTimeout(loop); } }, { threshold: .4 });
+    seen(sec, function (inn) { vis = inn; if (inn) { show(q); next(); } else { clearTimeout(tmr); clearTimeout(loop); } }, { threshold: .4, fit: true });
     W.addEventListener('resize', line);
   })();
 
@@ -166,6 +211,7 @@
       G.w = w; G.h = h; G.ks = m ? Math.min(w * .84 / 792, h * .3 / 528) : Math.min(w * .43 / 792, h * .47 / 528);
       G.kd = m ? Math.min(h * .33 / 540, .72) : Math.min(h * .63 / 540, w * .3 / 400);
       G.ox = obj.offsetLeft; G.oy = obj.offsetTop;
+      if (!m) { var cb = caps[4].parentNode; G.kd = Math.min(G.kd, (cb.offsetTop + caps[4].offsetTop - 12 - G.oy) / 270); }
       var ps = scr.getBoundingClientRect(), pr = pin.getBoundingClientRect();
       G.px = ps.left - pr.left; G.py = ps.top - pr.top; G.pw = ps.width; G.ph = ps.height; G.f = G.pw / 402;
       G.src = KEYS.map(function (k, i) {
@@ -230,7 +276,7 @@
     var sec = $('#vWall'); if (!sec) return;
     var row = $('#vWallRow'), dev = VD.make($('#vWallDev'), { state: 'card', face: 'portrait' }), lab = $('.vwall__ft p', sec), N = VD.faces.length, cur = 0, t = 0;
     var cards = VD.faces.map(function (f, i) {
-      var c = el('div', 'vwall__card' + (f.o === 'l' ? ' is-l' : '')); c.appendChild(VD.face(f.id, true)); c.setAttribute('role', 'button'); c.setAttribute('aria-label', f.n);
+      var c = el('div', 'vwall__card' + (f.o === 'l' ? ' is-l' : '')); c.appendChild(VD.face(f.id, true)); c.setAttribute('aria-hidden', 'true');
       c.addEventListener('click', function () { if (!moved) to(i); }); row.appendChild(c); return c;
     });
     function lay() {
@@ -255,7 +301,7 @@
     var x0 = 0, down = false, moved = false;
     row.addEventListener('pointerdown', function (e) { down = true; moved = false; x0 = e.clientX; stop(); });
     W.addEventListener('pointermove', function (e) { if (!down) return; var dx = e.clientX - x0; if (Math.abs(dx) > 8) { moved = true; row.classList.add('is-drag'); } if (Math.abs(dx) > 90) { to(cur + (dx < 0 ? 1 : -1)); x0 = e.clientX; } });
-    W.addEventListener('pointerup', function () { if (!down) return; down = false; row.classList.remove('is-drag'); setTimeout(function () { moved = false; }, 0); });
+    ['pointerup', 'pointercancel'].forEach(function (t) { W.addEventListener(t, function () { if (!down) return; down = false; row.classList.remove('is-drag'); setTimeout(function () { moved = false; }, 0); }); });
     var wx = 0, wt = 0;
     row.addEventListener('wheel', function (e) { if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return; e.preventDefault(); stop(); wx += e.deltaX; clearTimeout(wt); wt = setTimeout(function () { wx = 0; }, 160); if (Math.abs(wx) > 70) { to(cur + (wx > 0 ? 1 : -1)); wx = 0; } }, { passive: false });
     var auto = !CALM(), tm = 0, vis = false;
@@ -288,26 +334,32 @@
   (function () {
     var sec = $('#vSync'); if (!sec) return;
     var a = VD.make($('#vSyncA'), { state: 'card', face: 'text' }), b = VD.make($('#vSyncB'), { state: 'card', face: 'text' }), inp = $('#vSyncIn'), nA = $$('.vsync__n i', sec)[0], nB = $$('.vsync__n i', sec)[1], up = $('.vupd', sec), msg = $('.vsync__m', sec);
-    var ca = 0, cb = 0, dirty = false, demo = 0, used = false;
+    var ca = 0, cb = 0, dirty = false, demo = 0, used = false, mid = false, pre = '', full = '';
     function mark(d) { dirty = d; up.setAttribute('aria-disabled', d ? 'false' : 'true'); if (d) { msg.className = 'vsync__m'; msg.textContent = 'Changes not yet on Verso'; } }
-    function typed() { ca++; nA.textContent = ca; a.go('card', 'full'); mark(true); }
-    function update() { if (!dirty) return; mark(false); cb++; nB.textContent = cb; up.textContent = 'Updating…'; b.go('card', 'print').then(function () { up.textContent = 'Update on Verso'; msg.className = 'vsync__m is-ok'; msg.textContent = 'Updated on Verso'; }); }
-    up.addEventListener('click', function () { stop(); update(); });
+    function typed() { ca++; nA.textContent = ca; a.go('card', CALM() ? 'cut' : 'full'); mark(true); }
+    var nth = 0;
+    function update() { if (!dirty) return; mark(false); cb++; nB.textContent = cb; up.textContent = 'Updating…'; var k = ++nth; b.go('card', 'print').then(function (done) { if (k !== nth) return; up.textContent = 'Update on Verso'; if (!done || dirty) return; msg.className = 'vsync__m is-ok'; msg.textContent = 'Updated on Verso'; }); }
+    up.addEventListener('click', function () { stop(true); update(); });
     inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); update(); } });
-    onName.push(function (v, from) { if (from === inp || from === 'demo') { typed(); return; } if (used) return; a.set('card', 'text'); b.set('card', 'text'); ca = cb = 0; nA.textContent = nB.textContent = '0'; mark(false); msg.textContent = ''; });
-    function stop() { used = true; clearTimeout(demo); }
+    onName.push(function (v, from) { if (from === inp || from === 'demo') { typed(); return; } if (used) return; if (mid) { mid = false; clearTimeout(demo); } a.set('card', 'text'); b.set('card', 'text'); ca = cb = 0; nA.textContent = nB.textContent = '0'; mark(false); msg.textContent = ''; });
+    function stop(fin) {
+      used = true; clearTimeout(demo); if (!mid) return; mid = false;
+      if (fin === true) { if (VD.fields.name !== full) { inp.value = full; setName(full, 'demo'); ca = full.length; nA.textContent = ca; } return; }
+      setName(pre, 'back'); a.set('card', 'text'); b.set('card', 'text'); ca = cb = 0; nA.textContent = nB.textContent = '0'; mark(false); msg.textContent = '';
+    }
     inp.addEventListener('pointerdown', stop); inp.addEventListener('focus', function () { if (!used) { stop(); } });
+    D.addEventListener('focusin', function (e) { if (mid && e.target !== inp && names.indexOf(e.target) >= 0) { mid = false; clearTimeout(demo); setName(pre, 'back'); } });
     bindName(inp);
     function play() {
-      var txt = VD.fields.name, i = 0; ca = cb = 0; nA.textContent = nB.textContent = '0';
+      var txt = VD.fields.name, i = 0; pre = inp.value; full = txt; mid = true; ca = cb = 0; nA.textContent = nB.textContent = '0';
       (function ch() {
         if (used) return;
         if (i < txt.length) { i++; inp.value = txt.slice(0, i); VD.fields.name = inp.value; setName(inp.value, 'demo'); demo = setTimeout(ch, 440); }
-        else demo = setTimeout(function () { if (!used) { update(); demo = setTimeout(function () { if (!used) used = true; }, 100); } }, 700);
+        else demo = setTimeout(function () { if (!used) { mid = false; update(); demo = setTimeout(function () { if (!used) used = true; }, 100); } }, 700);
       })();
     }
     var once = false;
-    seen($('.vsync__g', sec), function (inn) { if (inn && !once && !used) { once = true; if (CALM()) { nA.textContent = '14'; nB.textContent = '1'; } else demo = setTimeout(play, 600); } }, { threshold: .6 });
+    seen($('.vsync__g', sec), function (inn) { if (inn && !once && !used) { once = true; if (CALM()) { nA.textContent = '14'; nB.textContent = '1'; } else demo = setTimeout(play, 600); } }, { threshold: .6, fit: true });
   })();
 
   (function () {
@@ -322,7 +374,7 @@
     function stop() { on = false; W.cancelAnimationFrame(raf); }
     rg.addEventListener('input', function () { stop(); set(rg.value / 1000); }); pb.addEventListener('click', play);
     li.forEach(function (l) { l.addEventListener('click', function () { stop(); set(+l.getAttribute('data-t') / 1.4 + .03); }); });
-    set(CALM() ? .42 : 0); var once = false; seen(sec, function (inn) { if (inn && !once && !CALM()) { once = true; setTimeout(play, 500); } if (!inn) stop(); }, { threshold: .55 });
+    set(CALM() ? .42 : 0); var once = false; seen(sec, function (inn) { if (inn && !once && !CALM()) { once = true; setTimeout(play, 500); } if (!inn) stop(); }, { threshold: .55, fit: true });
   })();
 
   (function () {

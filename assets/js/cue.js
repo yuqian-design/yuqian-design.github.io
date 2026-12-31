@@ -208,6 +208,8 @@
       if (!hit || !hit.s) { if (S.on) show(false); now = null; return; }
       pic(hit.img);
       if (!S.on) { S.x = S.tx; S.y = S.ty; S.ox = 16; S.oy = 18; }
+      var sl = hit.n.matches('.car__s') ? hit.n : hit.n.querySelector('.car__s.is-on'), bt = sl && sl.querySelector('.fts__b, .vhero__b');
+      if (bt) { var br = bt.getBoundingClientRect(); S.t = { x: br.left, y: br.top, w: br.width, h: br.height }; }
       var w = Array.isArray(hit.s) ? hit.s : [hit.s, ''];
       say(w[0], w[1] || ''); show(true); kick(); now = hit.n;
     };

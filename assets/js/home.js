@@ -8,7 +8,7 @@
 
   each('[data-car]', function (car) {
     var tr = car.querySelector('.car__track'); if (!tr) return;
-    var S = [].slice.call(tr.children), n = S.length, i = 0, seen = !IO, hold = false, timer = 0;
+    var S = [].slice.call(tr.children), n = S.length, i = 0, seen = !IO, hold = false, timer = 0, to = -1, far = 0, mv = 0, zt = 0;
     if (n < 2) { car.classList.add('is-one'); return; }
     var zh = (D.documentElement.lang || 'zh').slice(0, 2), T = zh === 'en' ? ['Previous', 'Next', 'Slide '] : zh === 'de' ? ['Zurück', 'Weiter', 'Bild '] : ['上一张', '下一张', '第 '], U = zh === 'zh' ? ' 张' : '';
     var nav = D.createElement('div'); nav.className = 'car__nav';
@@ -19,7 +19,7 @@
     function arrow(dir) {
       var b = D.createElement('button'); b.type = 'button'; b.className = 'car__ar car__ar--' + (dir < 0 ? 'prev' : 'next'); b.setAttribute('aria-label', T[dir < 0 ? 0 : 1]);
       b.innerHTML = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="' + (dir < 0 ? 'M12 4l-6 6 6 6' : 'M8 4l6 6-6 6') + '"/></svg>';
-      b.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); if (dir < 0 && cover && i === 0) { nx.focus({ preventScroll: true }); return; } go(i + dir); rest(); }); car.appendChild(b); return b;
+      b.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); if (dir < 0 && cover && i === 0) { nx.focus({ preventScroll: true }); return; } if (e.detail && (!e.pointerType || e.pointerType === 'mouse')) zt = Date.now(); go(i + dir); rest(); }); car.appendChild(b); return b;
     }
     var cover = !car.hasAttribute('data-car-zones'), pv = arrow(-1), nx = arrow(1); car.appendChild(nav);
     if (FINE && car.hasAttribute('data-car-zones')) {
@@ -30,23 +30,46 @@
         return f < 1 / 3 ? 'l' : f > 2 / 3 ? 'r' : 'c';
       };
       var setZ = function (z) { if (z === zNow) return; zNow = z; if (z) car.setAttribute('data-zone', z); else car.removeAttribute('data-zone'); };
-      car.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse') setZ(zone(e)); });
-      car.addEventListener('pointerleave', function () { setZ(''); });
+      var onBtn = function (e) {
+        if (Math.abs(tr.scrollLeft - (S[i].offsetLeft - S[0].offsetLeft)) > 2) return false;
+        return [].some.call(S[i].querySelectorAll('.fts__b, .prs__logo'), function (b) { var r = b.getBoundingClientRect(); return r.width && e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom; });
+      };
+      car.addEventListener('pointermove', function (e) { if (e.pointerType !== 'mouse') return; var o = onBtn(e); car.classList.toggle('is-onbtn', o); setZ(o ? '' : zone(e)); });
+      car.addEventListener('pointerleave', function () { car.classList.remove('is-onbtn'); setZ(''); });
       car.addEventListener('click', function (e) {
         if (!e.detail || (e.pointerType && e.pointerType !== 'mouse')) return;
-        var z = zone(e); if (z === 'l' || z === 'r') { e.preventDefault(); go(i + (z === 'l' ? -1 : 1)); rest(); }
+        var z = zone(e); if (z === 'l' || z === 'r') { e.preventDefault(); zt = Date.now(); go(i + (z === 'l' ? -1 : 1)); rest(); }
       });
+      car.addEventListener('click', function (e) {
+        if (!e.detail || (e.pointerType && e.pointerType !== 'mouse')) return;
+        var t = e.target, dt = Date.now() - zt; if (dt > 1500 || !t || !t.closest || !t.closest('.fts__b, .prs__logo')) return;
+        if (dt > 500 && Math.abs(tr.scrollLeft - (S[i].offsetLeft - S[0].offsetLeft)) <= 2 && Date.now() - mv > 250) return;
+        var r = car.getBoundingClientRect(), f = (e.clientX - r.left) / (r.width || 1); if (f >= 1 / 3 && f <= 2 / 3) return;
+        e.preventDefault(); e.stopPropagation(); zt = Date.now(); go(i + (f < 1 / 3 ? -1 : 1)); rest();
+      }, true);
     }
     function paint() {
       dots.forEach(function (d, k) { d.classList.toggle('is-on', k === i); d.setAttribute('aria-current', k === i ? 'true' : 'false'); });
       S.forEach(function (s, k) { s.classList.toggle('is-on', k === i); });
       car.setAttribute('data-at', i);
-      car.classList.toggle('is-first', i === 0);
+      car.classList.toggle('is-first', to < 0 ? i === 0 : to === 0);
+      if (cover) pv.tabIndex = i === 0 ? -1 : 0;
       if (cover && i === 0 && D.activeElement === pv) nx.focus({ preventScroll: true });
     }
-    function go(k) { k = (k % n + n) % n; tr.scrollTo({ left: S[k].offsetLeft - S[0].offsetLeft, behavior: CALM ? 'auto' : 'smooth' }); }
+    var fx = 0;
+    function settle(ms) { clearTimeout(fx); fx = setTimeout(function () { to = -1; car.classList.toggle('is-first', i === 0); }, ms); }
+    function go(k) {
+      k = (k % n + n) % n; to = k; far = 1e9;
+      car.classList.toggle('is-first', !k);
+      settle(400);
+      tr.scrollTo({ left: S[k].offsetLeft - S[0].offsetLeft, behavior: CALM ? 'auto' : 'smooth' });
+    }
     function at() { var x = tr.scrollLeft + tr.clientWidth / 2, b = 0, d = 1e9; S.forEach(function (s, k) { var c = s.offsetLeft - S[0].offsetLeft + s.offsetWidth / 2, v = Math.abs(c - x); if (v < d) { d = v; b = k; } }); return b; }
-    tr.addEventListener('scroll', function () { var k = at(); if (k !== i) { i = k; paint(); rest(); } }, { passive: true });
+    tr.addEventListener('scroll', function () {
+      var k = at(); mv = Date.now(); settle(160);
+      if (to >= 0) { var d = Math.abs(tr.scrollLeft - (S[to].offsetLeft - S[0].offsetLeft)); if (d < far) far = d; else if (d > far + 24) { to = -1; car.classList.toggle('is-first', i === 0); } }
+      if (k !== i) { i = k; paint(); if (k === to) to = -1; rest(); }
+    }, { passive: true });
     function rest() {
       clearTimeout(timer); if (CALM || car.hasAttribute('data-car-still')) return;
       timer = setTimeout(function () { if (seen && !hold && !D.hidden) go(i + 1); rest(); }, +(S[i].getAttribute('data-ms') || car.getAttribute('data-ms') || 5200));

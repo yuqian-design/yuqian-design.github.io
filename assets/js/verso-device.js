@@ -73,9 +73,20 @@
   function el(tag, cls, html) { var e = D.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
   function faceNode(id, flat, ff) {
     var f = BY[id] || FACES[0], c = el('div', 'vface vface--' + f.o + (flat ? ' is-flat' : ''), ff ? withF(ff, f.h) : f.h());
-    c.style.background = f.bg || 'var(--vpaper)'; c.setAttribute('data-face', f.id); return c;
+    c.style.background = f.bg || 'var(--vpaper)'; c.setAttribute('data-face', f.id); fitName(c); return c;
   }
-  function refresh(scope, skip) { [].forEach.call((scope || D).querySelectorAll('[data-f]'), function (n) { if (skip && skip.contains(n)) return; var v = fv(n.getAttribute('data-f')); if (n.textContent !== v) n.textContent = v; }); }
+  var NMW = { portrait: 290, text: 422, 'logo-signature': 440, badge: 464, monogram: 292, avatar: 288, 'logo-mark': 410, grid: 200 }, ctx = null;
+  function fitName(c) {
+    var n = c && c.querySelector('[data-f="name"]'), w = c && NMW[c.getAttribute('data-face')]; if (!n || !w) return;
+    var f = n._f || (n._f = /font:(\d+) ([\d.]+)px\/([\d.]+)px var\((--vf-\w+)\)/.exec(n.getAttribute('style') || '')), k = 1, host = D.querySelector('.v2[data-app="verso"]'); if (!f || !host) return;
+    if (n.textContent !== F0.name) {
+      ctx = ctx || el('canvas').getContext('2d'); ctx.font = f[1] + ' ' + f[2] + 'px ' + getComputedStyle(host).getPropertyValue(f[4]);
+      (n.textContent.match(/[^\s-]+-?/g) || []).forEach(function (s) { if (!/[\u2e80-\u9fff\uac00-\ud7af]/.test(s)) k = Math.min(k, (w - 2) / ctx.measureText(s).width); });
+      k = Math.max(k, .4);
+    }
+    if (k !== (n._k || 1)) { n._k = k; n.style.font = f[1] + ' ' + (f[2] * k).toFixed(1) + 'px/' + (f[3] * k).toFixed(1) + 'px var(' + f[4] + ')'; }
+  }
+  function refresh(scope, skip) { [].forEach.call((scope || D).querySelectorAll('[data-f]'), function (n) { if (skip && skip.contains(n)) return; var v = fv(n.getAttribute('data-f')); if (n.textContent !== v) { n.textContent = v; if (n.getAttribute('data-f') === 'name') fitName(n.closest('.vface')); } }); }
 
   var ARC = '<path d="M8 9.2a4 4 0 0 1 0 5.6M11.5 6.5a8 8 0 0 1 0 11M15 3.8a12 12 0 0 1 0 16.4"/>';
   var SCR = {

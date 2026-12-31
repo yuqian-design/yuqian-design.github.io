@@ -14,7 +14,7 @@
   var top = D.querySelector('[data-totop]');
   if (top) {
     var raf = 0;
-    var DODGE = ['.ret:not([hidden])', '.cuenext.is-on', '.footer__name .row'];
+    var DODGE = ['.ret:not([hidden])', '.cuenext.is-on', '.footer__name .row', '.varr[data-d="1"]', '.vflip__ctl output'];
     function away() {
       return H.classList.contains('v2-full') || !!D.fullscreenElement || !!D.webkitFullscreenElement ||
         !!D.querySelector('.pframe.is-fixed, .pfull:not([hidden])');
