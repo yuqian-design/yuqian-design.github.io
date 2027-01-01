@@ -113,7 +113,7 @@
         if (!g) g = c.main == null ? (G._side || ['这是旁边的一条支线', '按 › 回到主线']) : d ? ['点这里，下一步'] : null;
         if (g) say(hid ? (t.y + t.h / 2 > innerHeight / 2 ? '往下滚一点' : '往上滚一点') : g[0], g[1]); else { show(false); ringAt(null); tell('', '', null); return; }
         tell(S.say.split('|')[0], S.say.split('|')[1], t && !hid && !intro ? t : null, !d && wait ? 'wait' : !d && !nx ? 'end' : '');
-        cls('is-first', !!d && /^Click here/.test(g[0]));
+        cls('is-first', !!d && /^(?:Click here|点这里开始)/.test(g[0]));
         cls('is-wait', !d && !!wait); cls('is-end', !d && !wait && !nx); S.keep = !d;
         S.t = t; curT = t;
         if (moved) { stir(); }

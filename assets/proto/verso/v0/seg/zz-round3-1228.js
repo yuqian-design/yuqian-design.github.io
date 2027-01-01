@@ -69,7 +69,7 @@
   if (QC) add(H1E, [like(H1B, /^Update/, { main: false, label: 'Update on Verso（再试一次）' }), like(H1B, /^Share/), like(H1B, /^Edit/), like(H1B, /^NFC/), like(H1B, /^点卡面/), like(H1B, /^房子/)]);
   if (QB) add(H1F, [like(H1B, /^Update/, { to: D2, t: 'push', seq: false, region: null, label: 'Connect Verso' }), like(H01, /^Share/), like(H01, /^Edit/), like(H01, /^NFC/), like(H01, /^房子/, { to: H0D })]);
   if (QC) add(H1I, [like(H1B, /^Share/), like(H1B, /^Edit/), like(H1B, /^NFC/), like(H1B, /^房子/)]);
-  if (QC) add(H1K, [like(H1B, /^Share/), like(H1B, /^Edit/), like(H1B, /^NFC/), like(H1B, /^点卡面/), clone(BK, { to: H00 })]);
+  if (QC) add(H1K, [like(H1B, /^Share/), like(H1B, /^Edit/), like(H1B, /^NFC/), like(H1B, /^点卡面/), like(H1B, /^房子/)]);
   if (QC) add(FAIL, [
     { x: 16, y: 722, w: 370, h: 52, kind: 'primary', radius: 20, tone: 'light', to: CAM, t: 'fade', label: 'Try Again' },
     { x: 16, y: 786, w: 370, h: 52, kind: 'primary', radius: 20, tone: 'dark', to: P05, t: 'fade', label: 'Choose Another Photo' },
