@@ -17,6 +17,7 @@
   function TOUCH() { return !!touchQ.matches; }
   function MOBILE() { return !!mobQ.matches; }
   function FULLONLY() { return MOBILE() || (TOUCH() && W.innerHeight < 500); }
+  function MPFIT() { return MOBILE() && W.innerHeight >= W.innerWidth; }
   function now() { return Date.now(); }
   var BAR1 = { cover: 860, coverFull: 950, dock: 970, tight: 600 };
 
@@ -939,7 +940,7 @@
   var posterSrc = (startA === CFG.start && V.getAttribute('data-poster')) || thumb(startA, 2400) || thumb(CFG.start, 2400);
   poster.src = posterSrc; awayImg.src = posterSrc;
   var mpSrc = V.getAttribute('data-mposter'), mpEl = null;
-  S.mp = !!(mpSrc && MOBILE() && !P.state && startA === CFG.start);
+  S.mp = !!(mpSrc && MPFIT() && !P.state && startA === CFG.start);
   if (S.mp) {
     mpEl = D.createElement('div'); mpEl.className = 'pmp';
     mpEl.innerHTML = '<img class="pmp__img" alt="" decoding="async"><button type="button" class="pmp__btn">加载可点原型</button>';
@@ -956,10 +957,10 @@
   }
   function mpLoad() {
     if (!S.mp) return;
-    var t0 = content ? content.getBoundingClientRect().top : 1;
+    var ref = content || bar, t0 = ref.getBoundingClientRect().top;
     S.mp = false; V.classList.remove('is-mp'); if (mpEl) mpEl.hidden = true;
     frame.src = protoUrl(); armLoad(); place(); render();
-    if (t0 < 0) { var dt = content.getBoundingClientRect().top - t0; if (Math.abs(dt) >= 1) W.scrollBy({ top: dt, behavior: 'instant' }); }
+    var dt = ref.getBoundingClientRect().top - t0; if (Math.abs(dt) >= 1) W.scrollBy({ top: dt, behavior: 'instant' });
   }
   if (P.state === 'error') { S.failed = true; V.classList.add('is-failed'); }
   else if (P.state !== 'loading' && !S.mp) { frame.src = protoUrl(); armLoad(); }
@@ -982,7 +983,7 @@
   });
 
   function relayout() {
-    if (S.mp && !MOBILE()) mpLoad();
+    if (S.mp && !MPFIT()) mpLoad();
     if (docked()) {
       if (FULLONLY()) { collapse('stay'); }
       else SLOTS[S.slot].style.setProperty('--dockW', dockSize() + 'px');

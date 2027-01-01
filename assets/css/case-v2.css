@@ -436,7 +436,7 @@ html.v2-full .nav{ visibility:hidden; }
 .v2 .gal--phone .idx__it{ width:80px; }
 .v2 .gal--phone .idx__it img{ aspect-ratio:402 / 440; }
 .v2 .gal--phone .ixdock__slot .pslot__screen{ aspect-ratio:1512 / 982; }
-@media (max-width:767px){
+@media (max-width:767px) and (orientation:portrait){
   .v2[data-app="verso"] .pslot--cover > .pslot__screen{ aspect-ratio:402 / 600; }
 }
 @media (orientation:portrait){
