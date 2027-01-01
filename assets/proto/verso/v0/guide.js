@@ -1,5 +1,5 @@
 window.GUIDE = {
-  "00d-first": ["Click here to start", "先把手机和 Verso 连上"],
+  "00d-first": ["点这里开始", "先把手机和 Verso 连上"],
   "00i": ["正在连接", ""],
   "01-first": ["点 Create card", "连上了，还没有名片"],
   "03-first": ["点 Create from Photo", "不用打字，拍一张纸质名片"],

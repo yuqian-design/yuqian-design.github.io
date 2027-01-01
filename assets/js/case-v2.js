@@ -163,7 +163,7 @@
   else if (P.cover === 'fit' || P.cover === 'full') V.setAttribute('data-cover', P.cover);
   if (P.body === 'night' && article) { article.classList.remove('on-paper'); article.classList.add('on-night'); V.setAttribute('data-body', 'night'); }
   var hlAttr = P.hl === 'a' ? 'data-hla' : P.hl === 'b' ? 'data-hlb' : '';
-  if (hlAttr) $$('[' + hlAttr + ']', V).forEach(function (el) { el.textContent = el.getAttribute(hlAttr); });
+  if (hlAttr) $$('[' + hlAttr + ']', V).forEach(function (el) { el.textContent = el.getAttribute(hlAttr); if (P.hl === 'a') el.removeAttribute('data-short'); });
   if (P.hl === 'a') $$('[data-where-a]', V).forEach(function (el) { el.setAttribute('data-where', el.getAttribute('data-where-a')); });
   $$('.hl .act[data-where]', V).forEach(function (b) { var s = D.createElement('span'); s.className = 'gsr'; s.textContent = '：' + b.getAttribute('data-where'); b.appendChild(s); });
   if (P.gold === 'a') V.setAttribute('data-gold', 'a');
